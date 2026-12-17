@@ -54,7 +54,7 @@ inline SDL_HitTestResult SDLCALL invoke(SDL_Window * window,const SDL_Point * po
     auto * state=static_cast<SDL_HitTestBinding *>(userdata);
     if(!state || !point || state->active || !SDL_IsMainThread())return SDL_HITTEST_NORMAL;
     state->active=true;
-    auto result=das::das_invoke<SDL_HitTestResult>::invoke<SDL_Window *,int,int>(state->context,state->at,state->callback,window,point->x,point->y);
+    auto result=das::das_invoke<SDL_HitTestResult>::invoke<SDL_Window *,int,int>(state->context,state->at,*state->callback,window,point->x,point->y);
     state->active=false;return result>=SDL_HITTEST_NORMAL && result<=SDL_HITTEST_RESIZE_LEFT ? result : SDL_HITTEST_NORMAL;
 }
 }
@@ -63,7 +63,7 @@ inline SDL_HitTestBinding * SDL_SetWindowHitTestBlock(SDL_Window * window,const 
     const auto props=SDL_GetWindowProperties(window);if(!props)return nullptr;
     if(SDL_HasProperty(props,sdl3_hittest::key)){SDL_SetError("Hit test scope already active");return nullptr;}
     auto * state=new(std::nothrow) SDL_HitTestBinding;if(!state){SDL_SetError("Hit test allocation failed");return nullptr;}
-    state->window=window;state->callback=callback;state->context=ctx;state->at=at;
+    state->window=window;state->callback=&callback;state->context=ctx;state->at=at;
     if(!SDL_SetPointerPropertyWithCleanup(props,sdl3_hittest::key,state,sdl3_hittest::window_gone,state)){delete state;return nullptr;}
     if(!SDL_SetWindowHitTest(window,sdl3_hittest::invoke,state)){
         const std::string error=SDL_GetError();

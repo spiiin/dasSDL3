@@ -3,7 +3,7 @@
 #include "daScript/daScript.h"
 struct SDL_HitTestBinding {
     SDL_Window * window=nullptr;
-    das::Block callback;
+    const das::Block * callback=nullptr;
     das::Context * context=nullptr;
     das::LineInfoArg * at=nullptr;
     bool active=false;
