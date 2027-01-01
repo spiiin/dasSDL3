@@ -36,13 +36,18 @@ DECLARE_MODULE(Module_LiveHost);
 #endif
 using namespace das;
 
+// Where daslang's source tree and dasSDL3's scripts are: the build's own,
+// unless --das-root and --module-root name others holding the same commits.
+static std::string dasRoot = DASSDL3_DAS_ROOT;
+static std::string moduleRoot = DASSDL3_MODULE_ROOT;
+
 static int generate(const char *input, const char *output) {
     TextPrinter log;
     auto access = make_smart<FsFileAccess>();
-    access->addFsRoot("dassdl3", DASSDL3_MODULE_ROOT);
+    access->addFsRoot("dassdl3", moduleRoot);
 #ifdef DASSDL3_WITH_IMGUI
-    access->addFsRoot("imgui", std::string(DASSDL3_DAS_ROOT) + "/modules/dasImgui/widgets");
-    access->addFsRoot("live", std::string(DASSDL3_DAS_ROOT) + "/modules/dasLiveHost/live");
+    access->addFsRoot("imgui", dasRoot + "/modules/dasImgui/widgets");
+    access->addFsRoot("live", dasRoot + "/modules/dasLiveHost/live");
 #endif
     ModuleGroup scriptModules, compilerModules;
     CodeOfPolicies policy;
@@ -156,8 +161,15 @@ static bool applySdlEnumProfile(const char *path) {
 }
 
 int main(int argc, char **argv) {
+    // --das-root and --module-root read the scripts from another folder.
+    for (; argc > 2; argc -= 2, argv += 2) {
+        const std::string option = argv[1];
+        if (option == "--das-root") dasRoot = argv[2];
+        else if (option == "--module-root") moduleRoot = argv[2];
+        else break;
+    }
     if (argc != 3 && (argc != 5 || std::string(argv[3]) != "--sdl-enum-profile")) return 7;
-    setDasRoot(DASSDL3_DAS_ROOT);
+    setDasRoot(dasRoot);
     NEED_ALL_DEFAULT_MODULES;
 #ifdef DASSDL3_AOT_DASCRIPT_MODULES
     // daslang's built-in modules beyond the default ones.

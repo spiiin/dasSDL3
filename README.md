@@ -94,6 +94,9 @@ The host AOT emitters, `dasSDL3_macos_aot_tool`,
 module their build enables. `-DDASSDL3_BUILD_WINDOWS_AOT_TOOL=ON` builds the
 Windows one. An app that adds dasSDL3 as a subdirectory gets its libraries
 alone, and compiles its scripts with an emitter from a build of its own.
+An emitter reads daslang's source tree and `dassdl3/` where its build had
+them; `--das-root <folder>` and `--module-root <folder>` name copies
+elsewhere, of the same commits.
 
 SDL and daScript are linked statically; no SDL3.dll is needed. The development runner uses script modules and the standard library from the source checkout. For applications outside the repository, use the [installed SDK](docs/sdk.md).
 
