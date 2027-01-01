@@ -9,11 +9,17 @@ concurrency:
   group: ios-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  iphoneos:
+  ios:
+    name: ${{ matrix.sdk }}
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: [iphoneos, iphonesimulator]
     runs-on: macos-15
     timeout-minutes: 60
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
+      DASSDL3_IOS_CI_SDK: ${{ matrix.sdk }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,6 +33,6 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: ios-arm64-logs
+          name: ios-${{ matrix.sdk }}-logs
           path: build/ios-ci/logs/
           if-no-files-found: ignore

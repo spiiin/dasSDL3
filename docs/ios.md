@@ -3,6 +3,8 @@
 This experimental source build targets physical arm64 iPhones (iOS 15+ for
 this profile). SDL 3.4.16 documents Metal GPU support on iOS 13+ with A9+
 hardware. SDL GPU's Metal backend does not support the iOS simulator.
+The same profile also builds for the arm64 iOS simulator; see
+[iOS simulator](#ios-simulator).
 Verified on iPhone 16 with iOS 27.0.1: all three Metal examples passed in the
 interpreter and in strict AOT with fallback disabled. The negative test also
 confirmed rejection of a script without AOT code. The on-screen triangle
@@ -120,11 +122,13 @@ and run with development signing. The device must trust the Mac and have
 Developer Mode enabled. The same target also builds an unsigned device app
 with Ninja and `-DCMAKE_BUILD_TYPE=Release`; use Xcode signing for installation.
 The iOS GitHub Actions workflow runs `bash tools/verify_ios_ci.sh` on macOS
-arm64. It builds the host AOT emitter, the `iphoneos` smoke app with SDL_image, SDL_ttf,
-SDL_mixer, SDL_sound and SDL_net, and a separate core consumer project.
+arm64, once for `iphoneos` and once with `DASSDL3_IOS_CI_SDK=iphonesimulator`.
+Each run builds the host AOT emitter, the smoke app for that SDK with
+SDL_image, SDL_ttf, SDL_mixer, SDL_sound and SDL_net, and a separate core
+consumer project.
 It checks both Mach-O binaries, the consumer's bundle ID, AOT generation
 and bundled resources. Installation and rendering checks run
-separately on a device.
+separately on a device or a simulator.
 
 ## SDL motion sensors
 
@@ -320,6 +324,44 @@ and set `DASSDL3_SOURCE_DIR` to the absolute path to the dasSDL3 checkout.
 The project links the core binding with `add_subdirectory` and
 `target_link_libraries`. The same checkout supplies the runtime's script
 library and the bundle file loader.
+
+## iOS simulator
+
+The smoke app and the small app also build for the arm64 iOS simulator.
+Configure either one as above with `-DCMAKE_OSX_SYSROOT=iphonesimulator` in
+place of `iphoneos`, without a development team. A Ninja build installs
+unsigned.
+
+A simulator build leaves out, by name, each check that needs SDL GPU's
+Metal backend, a camera, a microphone, motion sensors or a multi-touch
+screen, and logs the name of each one it leaves out. The default launch
+leaves out examples 44, 46, 48 and 49 and shows the status screen after its
+remaining checks. `--ttf-smoke` leaves out `tests/ttf_gpu.das` and example
+05. The `--gpu-renderer`, `--gpu-renderer-smoke`, `--gpu-renderer-layout`,
+`--camera-*`, `--microphone-*`, `--sensors-*` and `--multi-input-*` modes
+exit with a failure. Every other mode reports the same PASS lines as on a
+phone. Install the app on a booted simulator and launch each mode with its
+console attached:
+
+```sh
+xcrun simctl install booted build/iphone-simulator/src/dasSDL3_iphone.app
+xcrun simctl launch --console-pty booted org.dassdl3.iphone-smoke \
+  --gamepad-smoke
+```
+
+Touches, typing and the Home Screen come from the Simulator window or from
+XCUITest. A simulator run does not establish device support.
+
+Verified on an iPhone 17 simulator with iOS 27.0 on an arm64 Mac. In the
+interpreter and in strict AOT, the default launch passed the file system
+and missing-AOT checks, and the gamepad, image, ttf, mixer, sound and net
+suites passed. Persistence and storage read back in strict AOT what a
+separate interpreter process wrote. Both input modes saw a drag from one
+direct touch and received `42` from the on-screen number pad, which then
+dismissed. After a return from the Home Screen, the audio stream consumed
+newly queued data in both modes; audibility was not checked. The clipboard
+check read `café` copied in another app once paste was allowed, and wrote
+`SDL: café` back. The small app launched and ran without errors.
 
 ## Smoke app behavior
 
