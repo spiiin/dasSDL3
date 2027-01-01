@@ -135,6 +135,9 @@ if(DASSDL3_PACKAGE_IMGUI)
     set(_imgui_library "${DASLANG_DIR}/lib/dasModuleImgui.lib")
     if(APPLE)
         set(_imgui_library "${_imgui}/dasModuleImgui.shared_module")
+    elseif(NOT EXISTS "${_imgui_library}")
+        # Installed SDKs keep the import library beside the module.
+        set(_imgui_library "${_imgui}/dasModuleImgui.lib")
     endif()
     foreach(required "${_imgui_library}" "${_imgui}/dasModuleImgui.shared_module"
             "${_imgui_source}/imgui.h")
@@ -142,10 +145,32 @@ if(DASSDL3_PACKAGE_IMGUI)
             message(FATAL_ERROR "GUI profile needs a built SDK dasImgui: missing ${required}")
         endif()
     endforeach()
+    set(_imgui_backends "${_imgui_source}/backends")
+    if(NOT EXISTS "${_imgui_backends}/imgui_impl_sdl3.cpp")
+        # Installed SDKs lack ImGui's backends: fetch those of their release.
+        file(STRINGS "${_imgui_source}/imgui.h" _imgui_version
+            REGEX "^#define IMGUI_VERSION ")
+        if(NOT _imgui_version MATCHES "\"([0-9.]+)\"")
+            message(FATAL_ERROR
+                "SDK dasImgui names no Dear ImGui release: ${_imgui_version}")
+        endif()
+        set(_imgui_tag "v${CMAKE_MATCH_1}")
+        file(STRINGS "${_imgui_source}/imgui.h" _imgui_docking
+            REGEX "^#define IMGUI_HAS_DOCK")
+        if(_imgui_docking)
+            string(APPEND _imgui_tag "-docking")
+        endif()
+        include(FetchContent)
+        FetchContent_Declare(imgui_backends
+            GIT_REPOSITORY https://github.com/ocornut/imgui.git
+            GIT_TAG ${_imgui_tag} GIT_SHALLOW TRUE)
+        FetchContent_MakeAvailable(imgui_backends)
+        set(_imgui_backends "${imgui_backends_SOURCE_DIR}/backends")
+    endif()
     target_sources(dasSDL3_package PRIVATE "${DASSDL3_SOURCE_DIR}/libraries/module_imgui_sdl.cpp"
-        "${_imgui_source}/backends/imgui_impl_sdl3.cpp"
-        "${_imgui_source}/backends/imgui_impl_sdlrenderer3.cpp"
-        "${_imgui_source}/backends/imgui_impl_sdlgpu3.cpp")
+        "${_imgui_backends}/imgui_impl_sdl3.cpp"
+        "${_imgui_backends}/imgui_impl_sdlrenderer3.cpp"
+        "${_imgui_backends}/imgui_impl_sdlgpu3.cpp")
     target_include_directories(dasSDL3_package PRIVATE "${DASSDL3_SOURCE_DIR}/libraries"
         "${_imgui_source}")
     if(WIN32)
