@@ -1,4 +1,5 @@
 #include "daScript/daScript.h"
+#include "daScript/simulate/aot_builtin.h"
 #include <fstream>
 #include <iostream>
 #include <set>
@@ -181,6 +182,8 @@ int main(int argc, char **argv) {
     NEED_MODULE(Module_LiveHost);
 #endif
     Module::Initialize();
+    // run_aot reads the symbol tables, which newer daScript keeps in AOT mode alone.
+    set_aot();
     int result = argc == 5 && !applySdlEnumProfile(argv[4]) ? 7 : generate(argv[1], argv[2]);
     Module::Shutdown();
     return result;

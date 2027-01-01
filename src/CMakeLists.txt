@@ -52,8 +52,8 @@ elseif(APPLE)
 endif()
 target_include_directories(dasSDL3 PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
-    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/third_party/daScript/include>
-    $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/third_party/daScript/3rdparty/fmt/include>
+    $<BUILD_INTERFACE:${DASSDL3_DASCRIPT_SOURCE_DIR}/include>
+    $<BUILD_INTERFACE:${DASSDL3_DASCRIPT_SOURCE_DIR}/3rdparty/fmt/include>
     $<INSTALL_INTERFACE:include/dasSDL3>
     $<INSTALL_INTERFACE:include>)
 target_link_libraries(dasSDL3 PUBLIC libDaScript SDL3::SDL3)
@@ -86,7 +86,7 @@ if(DASSDL3_BUILD_ANDROID_AOT_TOOL)
     add_executable(dasSDL3_android_aot_tool "${PROJECT_SOURCE_DIR}/tests/clangbind_parity/aot_tool.cpp")
     target_link_libraries(dasSDL3_android_aot_tool PRIVATE dasSDL3)
     target_compile_definitions(dasSDL3_android_aot_tool PRIVATE
-        DASSDL3_DAS_ROOT="${PROJECT_SOURCE_DIR}/third_party/daScript"
+        DASSDL3_DAS_ROOT="${DASSDL3_DASCRIPT_SOURCE_DIR}"
         DASSDL3_MODULE_ROOT="${PROJECT_SOURCE_DIR}/dassdl3")
     foreach(feature IMAGE TTF NET MIXER SOUND)
         if(DASSDL3_WITH_${feature})
@@ -103,14 +103,14 @@ endif()
 add_executable(dasSDL3_language_server language_server.cpp)
 target_link_libraries(dasSDL3_language_server PRIVATE dasSDL3)
 target_compile_definitions(dasSDL3_language_server PRIVATE
-    DASSDL3_DAS_ROOT="${CMAKE_SOURCE_DIR}/third_party/daScript"
+    DASSDL3_DAS_ROOT="${DASSDL3_DASCRIPT_SOURCE_DIR}"
     DASSDL3_MODULE_ROOT="${CMAKE_SOURCE_DIR}/dassdl3")
 set_target_properties(dasSDL3_language_server PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 
 add_executable(dasSDL3_runner runner.cpp)
 target_link_libraries(dasSDL3_runner PRIVATE dasSDL3)
-target_compile_definitions(dasSDL3_runner PRIVATE DASSDL3_DAS_ROOT="${CMAKE_SOURCE_DIR}/third_party/daScript")
+target_compile_definitions(dasSDL3_runner PRIVATE DASSDL3_DAS_ROOT="${DASSDL3_DASCRIPT_SOURCE_DIR}")
 target_compile_definitions(dasSDL3_runner PRIVATE DASSDL3_MODULE_ROOT="${CMAKE_SOURCE_DIR}/dassdl3")
 set_target_properties(dasSDL3_runner PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 file(MAKE_DIRECTORY "${CMAKE_BINARY_DIR}/bin/assets")
@@ -287,7 +287,7 @@ if(BUILD_TESTING)
                 -- ${sdl3_SOURCE_DIR}/include ${PATH_TO_LIBCLANG})
         add_test(NAME sdl3_clangbind_preprocessor
             COMMAND $<TARGET_FILE:daslang>
-                ${CMAKE_SOURCE_DIR}/third_party/daScript/modules/dasClangBind/tests/test_const_preproc.das)
+                ${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/dasClangBind/tests/test_const_preproc.das)
         set_tests_properties(sdl3_clangbind_probe sdl3_clangbind_preprocessor PROPERTIES TIMEOUT 60 WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
     endif()
     add_test(NAME sdl3_audio COMMAND dasSDL3_runner ${CMAKE_SOURCE_DIR}/tests/audio.das --smoke-test)
@@ -599,7 +599,7 @@ if(BUILD_TESTING)
 endif()
 
 if(BUILD_TESTING)
-    target_include_directories(dasSDL3 PRIVATE "${CMAKE_SOURCE_DIR}/third_party/daScript/modules/dasVulkan/vendor/Vulkan-Headers/include")
+    target_include_directories(dasSDL3 PRIVATE "${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/dasVulkan/vendor/Vulkan-Headers/include")
     foreach(script tests/vulkan_metal tests/vulkan_surface examples/90_vulkan_extensions)
         string(REPLACE "/" "_" name "${script}")
         add_test(NAME vm_${name} COMMAND dasSDL3_runner ${CMAKE_SOURCE_DIR}/${script}.das --smoke-test)

@@ -319,7 +319,10 @@ color. To use the example from a different directory, copy its four files
 and set `DASSDL3_SOURCE_DIR` to the absolute path to the dasSDL3 checkout.
 The project links the core binding with `add_subdirectory` and
 `target_link_libraries`. The same checkout supplies the runtime's script
-library and the bundle file loader.
+library and the bundle file loader. To build against another daScript
+checkout, pass the same `-DDASSDL3_DASCRIPT_SOURCE_DIR=<checkout>` to the
+host emitter's build and to this project; the app then bundles that
+checkout's script library.
 
 ## Smoke app behavior
 

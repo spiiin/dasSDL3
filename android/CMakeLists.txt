@@ -20,7 +20,7 @@ if(DASSDL3_WITH_IMGUI)
     foreach(pair "dasImgui/widgets;imgui" "dasLiveHost/live;modules/dasLiveHost/live")
         list(GET pair 0 moduleDir)
         list(GET pair 1 mount)
-        install(DIRECTORY "${root}/third_party/daScript/modules/${moduleDir}/"
+        install(DIRECTORY "${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/${moduleDir}/"
             DESTINATION "assets/app/${mount}" COMPONENT android-apk FILES_MATCHING PATTERN "*.das")
     endforeach()
     install(FILES "${root}/examples/libraries/01_imgui.das" "${root}/tests/imgui_widgets.das"
@@ -31,7 +31,7 @@ if(DASSDL3_WITH_IMGUI)
             DESTINATION assets/assets/libraries COMPONENT android-apk)
     endforeach()
     foreach(notice IMGUI FREETYPE_FTL MD4C)
-        install(FILES "${root}/third_party/daScript/modules/dasImgui/licenses/${notice}.txt"
+        install(FILES "${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/dasImgui/licenses/${notice}.txt"
             DESTINATION assets/notices/ImGui COMPONENT android-apk)
     endforeach()
 endif()
@@ -65,7 +65,7 @@ endif()
 foreach(asset IN LISTS imageAssets fontAssets audioAssets)
     install(FILES "${root}/examples/libraries/assets/${asset}" DESTINATION assets/assets/libraries COMPONENT android-apk)
 endforeach()
-file(GLOB daslib CONFIGURE_DEPENDS "${root}/third_party/daScript/daslib/*.das")
+file(GLOB daslib CONFIGURE_DEPENDS "${DASSDL3_DASCRIPT_SOURCE_DIR}/daslib/*.das")
 set(pending ${scripts})
 set(inputs)
 while(pending)
@@ -109,7 +109,7 @@ if(ANDROID_STL STREQUAL "c++_shared")
 endif()
 install(DIRECTORY "${sdl3_SOURCE_DIR}/android-project/app/src/main/java/"
     DESTINATION java COMPONENT android-apk FILES_MATCHING PATTERN "*.java")
-install(DIRECTORY "${root}/third_party/daScript/daslib/"
+install(DIRECTORY "${DASSDL3_DASCRIPT_SOURCE_DIR}/daslib/"
     DESTINATION assets/app/daslib COMPONENT android-apk FILES_MATCHING PATTERN "*.das")
 install(DIRECTORY "${root}/dassdl3/"
     DESTINATION assets/app/dassdl3 COMPONENT android-apk FILES_MATCHING PATTERN "*.das")

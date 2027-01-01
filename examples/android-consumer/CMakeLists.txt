@@ -21,5 +21,5 @@ install(TARGETS android_consumer SDL3-shared RUNTIME DESTINATION . COMPONENT con
     LIBRARY DESTINATION . COMPONENT consumer)
 install(FILES "${CMAKE_SYSROOT}/usr/lib/${CMAKE_LIBRARY_ARCHITECTURE}/libc++_shared.so" DESTINATION . COMPONENT consumer)
 install(FILES hello.das DESTINATION app COMPONENT consumer)
-install(DIRECTORY "${root}/third_party/daScript/daslib/" DESTINATION app/daslib COMPONENT consumer
+install(DIRECTORY "${DASSDL3_DASCRIPT_SOURCE_DIR}/daslib/" DESTINATION app/daslib COMPONENT consumer
     FILES_MATCHING PATTERN "*.das")

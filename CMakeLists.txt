@@ -75,7 +75,11 @@ endif()
 if(DASSDL3_WITH_IMGUI AND (IOS OR ANDROID))
     set(DAS_LIVE_HOST_DISABLED OFF)
 endif()
-add_subdirectory(third_party/daScript EXCLUDE_FROM_ALL)
+set(DASSDL3_DASCRIPT_SOURCE_DIR
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/daScript"
+    CACHE PATH "daScript source checkout")
+add_subdirectory("${DASSDL3_DASCRIPT_SOURCE_DIR}" third_party/daScript
+    EXCLUDE_FROM_ALL)
 if(IOS OR ANDROID)
     if(CMAKE_GENERATOR STREQUAL "Xcode")
         # Xcode enables these diagnostics even though Ninja does not.
@@ -100,8 +104,8 @@ if(MSVC)
     # MSVC 19.38 diagnoses intentional assignments in upstream's type inference.
     # Keep upstream /WX, suppress only this warning in the affected translation unit.
     set_source_files_properties(
-        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/daScript/src/ast/ast_infer_type.cpp"
-        DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/third_party/daScript"
+        "${DASSDL3_DASCRIPT_SOURCE_DIR}/src/ast/ast_infer_type.cpp"
+        DIRECTORY "${DASSDL3_DASCRIPT_SOURCE_DIR}"
         PROPERTIES COMPILE_OPTIONS /wd4706)
 endif()
 

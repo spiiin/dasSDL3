@@ -36,7 +36,7 @@ function(bundle_resource path directory)
 endfunction()
 
 set(script "${CMAKE_CURRENT_SOURCE_DIR}/hello.das")
-set(dasroot "${DASSDL3_SOURCE_DIR}/third_party/daScript")
+set(dasroot "${DASSDL3_DASCRIPT_SOURCE_DIR}")
 file(GLOB_RECURSE daslib CONFIGURE_DEPENDS "${dasroot}/daslib/*.das")
 foreach(file IN LISTS daslib)
     file(RELATIVE_PATH relative "${dasroot}" "${file}")

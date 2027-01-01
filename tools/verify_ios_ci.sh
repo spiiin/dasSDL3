@@ -9,6 +9,11 @@ logs="$root/logs"
 mkdir -p "$logs"
 common=(-G Ninja -DCMAKE_BUILD_TYPE=Release -DDAS_LLVM_DISABLED=ON
         -DDASSDL3_ENABLE_GENERATORS=OFF -DDASSDL3_BINDING_BACKEND=python)
+dascript=third_party/daScript
+if [[ -n "${DASSDL3_CI_DASCRIPT_SOURCE:-}" ]]; then
+  dascript="$DASSDL3_CI_DASCRIPT_SOURCE"
+  common+=("-DDASSDL3_DASCRIPT_SOURCE_DIR=$dascript")
+fi
 
 companions=(-DDASSDL3_WITH_IMAGE=ON -DDASSDL3_WITH_TTF=ON -DDASSDL3_WITH_MIXER=ON
             -DDASSDL3_WITH_SOUND=ON -DDASSDL3_WITH_NET=ON)
@@ -42,6 +47,7 @@ plutil -lint "$app/Info.plist"
 test "$(plutil -extract CFBundleIdentifier raw -o - "$app/Info.plist")" = org.dassdl3.ci.hello
 cmp examples/ios-consumer/hello.das "$app/scripts/hello.das"
 cmp examples/ios-consumer/color.txt "$app/assets/color.txt"
+cmp "$dascript/daslib/aot_cpp.das" "$app/daslib/aot_cpp.das"
 test -s "$consumer/hello.aot.cpp"
 echo "PASS: standalone CMake consumer with custom bundle ID, AOT unit and resources"
 
@@ -53,6 +59,7 @@ cmake --build "$device" --target dasSDL3_iphone --parallel 6 \
 app="$device/src/dasSDL3_iphone.app"
 check_device_binary "$app/dasSDL3_iphone" "$logs/device-platform.log"
 cmp examples/86_gpu_renderer.das "$app/examples/86_gpu_renderer.das"
+cmp "$dascript/daslib/aot_cpp.das" "$app/daslib/aot_cpp.das"
 cmp examples/assets/shaders/render_state.frag.msl "$app/assets/shaders/render_state.frag.msl"
 test -s "$device/src/iphone_examples_86_gpu_renderer.das.aot.cpp"
 for script in image ttf mixer sound net; do

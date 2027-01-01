@@ -1,6 +1,7 @@
 # Keep source selection local; the shared list also serves Windows parity.
 function(dassdl3_add_macos_shader_dsl_aot)
     set(ROOT "${PROJECT_SOURCE_DIR}")
+    set(DAS "${DASSDL3_DASCRIPT_SOURCE_DIR}")
     set(DASSDL3_TEST_SHADERCROSS ON)
     set(DASSDL3_TEST_TTF ${DASSDL3_WITH_TTF})
     include("${ROOT}/cmake/ShaderDSLAOTSources.cmake")
@@ -15,8 +16,8 @@ function(dassdl3_add_macos_shader_dsl_aot)
     set_target_properties(dasSDL3_macos_shader_dsl_aot_runner PROPERTIES
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
     file(GLOB_RECURSE dependencies CONFIGURE_DEPENDS
-        "${ROOT}/dassdl3/*.das" "${ROOT}/third_party/daScript/daslib/*.das"
-        "${ROOT}/third_party/daScript/modules/dasSpirv/spirv/*.das"
+        "${ROOT}/dassdl3/*.das" "${DAS}/daslib/*.das"
+        "${DAS}/modules/dasSpirv/spirv/*.das"
         "${ROOT}/examples/gpu_port_bgfx/*.das" "${ROOT}/examples/gpu_dsl/*.das"
         "${ROOT}/tests/shader_dsl*.das" "${ROOT}/tests/bgfx*.das")
     # Include shared boost imports, including optional backend selection imports.

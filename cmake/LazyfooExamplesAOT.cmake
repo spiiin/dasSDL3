@@ -7,7 +7,7 @@ add_executable(lazyfoo_aot_runner "${PROJECT_SOURCE_DIR}/tests/clangbind_parity/
 foreach(target lazyfoo_aot_tool lazyfoo_aot_runner)
     target_link_libraries(${target} PRIVATE dasSDL3 dasSDL3_image dasSDL3_ttf dasSDL3_mixer)
     target_compile_definitions(${target} PRIVATE DASSDL3_WITH_IMAGE=1 DASSDL3_WITH_TTF=1 DASSDL3_WITH_MIXER=1
-        DASSDL3_DAS_ROOT="${PROJECT_SOURCE_DIR}/third_party/daScript" DASSDL3_MODULE_ROOT="${PROJECT_SOURCE_DIR}/dassdl3")
+        DASSDL3_DAS_ROOT="${DASSDL3_DASCRIPT_SOURCE_DIR}" DASSDL3_MODULE_ROOT="${PROJECT_SOURCE_DIR}/dassdl3")
     target_compile_options(${target} PRIVATE /bigobj)
     set_target_properties(${target} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 endforeach()

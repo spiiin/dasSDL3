@@ -2,7 +2,7 @@
 if(NOT DASSDL3_WITH_IMGUI OR NOT (APPLE OR (WIN32 AND MSVC)))
     message(FATAL_ERROR "Live pilot requires macOS or Windows/MSVC and DASSDL3_WITH_IMGUI=ON")
 endif()
-set(_das ${PROJECT_SOURCE_DIR}/third_party/daScript)
+set(_das ${DASSDL3_DASCRIPT_SOURCE_DIR})
 set(_imgui ${_das}/modules/dasImgui)
 set(_live_output ${CMAKE_BINARY_DIR}/live)
 add_executable(dasSDL3_live ${_das}/utils/daslang-live/main.cpp)

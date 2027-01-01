@@ -38,17 +38,17 @@ endif()
 add_executable(dasSDL3_macos_aot_tool "${CMAKE_SOURCE_DIR}/tests/clangbind_parity/aot_tool.cpp")
 target_link_libraries(dasSDL3_macos_aot_tool PRIVATE dasSDL3)
 target_compile_definitions(dasSDL3_macos_aot_tool PRIVATE
-    DASSDL3_DAS_ROOT="${CMAKE_SOURCE_DIR}/third_party/daScript"
+    DASSDL3_DAS_ROOT="${DASSDL3_DASCRIPT_SOURCE_DIR}"
     DASSDL3_MODULE_ROOT="${CMAKE_SOURCE_DIR}/dassdl3")
 add_executable(dasSDL3_macos_aot_runner "${CMAKE_SOURCE_DIR}/tests/clangbind_parity/aot_runner.cpp")
 target_link_libraries(dasSDL3_macos_aot_runner PRIVATE dasSDL3)
 target_compile_definitions(dasSDL3_macos_aot_runner PRIVATE
-    DASSDL3_DAS_ROOT="${CMAKE_SOURCE_DIR}/third_party/daScript"
+    DASSDL3_DAS_ROOT="${DASSDL3_DASCRIPT_SOURCE_DIR}"
     DASSDL3_MODULE_ROOT="${CMAKE_SOURCE_DIR}/dassdl3")
 set_target_properties(dasSDL3_macos_aot_tool dasSDL3_macos_aot_runner PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 file(GLOB_RECURSE _macos_aot_dependencies CONFIGURE_DEPENDS
-    "${CMAKE_SOURCE_DIR}/dassdl3/*.das" "${CMAKE_SOURCE_DIR}/third_party/daScript/daslib/*.das")
+    "${CMAKE_SOURCE_DIR}/dassdl3/*.das" "${DASSDL3_DASCRIPT_SOURCE_DIR}/daslib/*.das")
 foreach(script tests/peripherals tests/filesystem tests/macos_msl
         tests/gpu_transfer tests/gpu_texture_transfer tests/gpu_formats
         tests/gpu_native_fences tests/gpu_swapchain tests/gpu_volume

@@ -28,7 +28,7 @@ endif()
 add_executable(dasSDL3_libraries_runner ../runner.cpp)
 target_link_libraries(dasSDL3_libraries_runner PRIVATE dasSDL3)
 target_compile_definitions(dasSDL3_libraries_runner PRIVATE
-    DASSDL3_DAS_ROOT="${PROJECT_SOURCE_DIR}/third_party/daScript"
+    DASSDL3_DAS_ROOT="${DASSDL3_DASCRIPT_SOURCE_DIR}"
     DASSDL3_MODULE_ROOT="${PROJECT_SOURCE_DIR}/dassdl3")
 set_target_properties(dasSDL3_libraries_runner PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
 if(DASSDL3_WITH_TTF)
@@ -48,7 +48,7 @@ if(DASSDL3_WITH_TTF)
         add_executable(dasSDL3_ttf_io_test ${PROJECT_SOURCE_DIR}/tests/ttf_io.cpp)
         target_link_libraries(dasSDL3_ttf_io_test PRIVATE dasSDL3_ttf)
         target_compile_definitions(dasSDL3_ttf_io_test PRIVATE
-            DASSDL3_DAS_ROOT="${PROJECT_SOURCE_DIR}/third_party/daScript"
+            DASSDL3_DAS_ROOT="${DASSDL3_DASCRIPT_SOURCE_DIR}"
             DASSDL3_TTF_IO_SCRIPT="${PROJECT_SOURCE_DIR}/tests/ttf_io.das"
             DASSDL3_TTF_FONT="${PROJECT_SOURCE_DIR}/examples/libraries/assets/JetBrainsMono-Regular.ttf")
         add_test(NAME sdl3_ttf_io COMMAND dasSDL3_ttf_io_test)
@@ -85,7 +85,7 @@ if(DASSDL3_WITH_IMAGE)
         add_executable(dasSDL3_image_io_test ${PROJECT_SOURCE_DIR}/tests/image_io.cpp)
         target_link_libraries(dasSDL3_image_io_test PRIVATE dasSDL3_image)
         target_compile_definitions(dasSDL3_image_io_test PRIVATE
-            DASSDL3_DAS_ROOT="${PROJECT_SOURCE_DIR}/third_party/daScript"
+            DASSDL3_DAS_ROOT="${DASSDL3_DASCRIPT_SOURCE_DIR}"
             DASSDL3_IMAGE_IO_SCRIPT="${PROJECT_SOURCE_DIR}/tests/image_io.das"
             DASSDL3_IMAGE_ASSETS="${PROJECT_SOURCE_DIR}/examples/libraries/assets")
         add_test(NAME sdl3_image_io COMMAND dasSDL3_image_io_test)
@@ -98,7 +98,7 @@ if(DASSDL3_WITH_IMAGE)
     endif()
 endif()
 if(DASSDL3_WITH_IMGUI)
-set(_imgui ${PROJECT_SOURCE_DIR}/third_party/daScript/modules/dasImgui)
+set(_imgui ${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/dasImgui)
 add_library(dasSDL3_imgui STATIC module_imgui_sdl.cpp
     ${_imgui}/imgui/backends/imgui_impl_sdl3.cpp
     ${_imgui}/imgui/backends/imgui_impl_sdlrenderer3.cpp
@@ -111,7 +111,7 @@ if(BUILD_TESTING)
     add_executable(dasSDL3_imgui_input_test ${PROJECT_SOURCE_DIR}/tests/imgui_input.cpp)
     target_link_libraries(dasSDL3_imgui_input_test PRIVATE dasSDL3_imgui)
     target_compile_definitions(dasSDL3_imgui_input_test PRIVATE
-        DASSDL3_DAS_ROOT="${PROJECT_SOURCE_DIR}/third_party/daScript"
+        DASSDL3_DAS_ROOT="${DASSDL3_DASCRIPT_SOURCE_DIR}"
         DASSDL3_IMGUI_INPUT_SCRIPT="${PROJECT_SOURCE_DIR}/tests/imgui_input.das")
     add_test(NAME sdl3_imgui_input COMMAND dasSDL3_imgui_input_test)
     set_tests_properties(sdl3_imgui_input PROPERTIES TIMEOUT 60)

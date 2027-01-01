@@ -1,6 +1,6 @@
 include(FetchContent)
-set(_das_imgui "${PROJECT_SOURCE_DIR}/third_party/daScript/modules/dasImgui")
-set(_clipboard "${PROJECT_SOURCE_DIR}/third_party/daScript/modules/dasClipboard/src")
+set(_das_imgui "${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/dasImgui")
+set(_clipboard "${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/dasClipboard/src")
 FetchContent_Declare(ios_imgui
     URL https://github.com/ocornut/imgui/archive/refs/tags/v1.92.6-docking.tar.gz
     URL_HASH SHA256=5e84cdaa6a6041586a0d11a3071b749734a0439d66fdbdad37ae5b27e37d396c
