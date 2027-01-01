@@ -1,4 +1,4 @@
-"""Run the installed dasSDL3 smoke APK on one ADB device."""
+"""Run the installed smoke APK, or the consumer APK, on one ADB device."""
 import argparse
 import re
 import subprocess
@@ -9,6 +9,7 @@ from pathlib import Path
 
 PACKAGE = "org.dassdl3.smoke"
 ACTIVITY = PACKAGE + "/.SmokeActivity"
+CONSUMER = "org.dassdl3.consumer/.HelloActivity"
 
 
 class Device:
@@ -20,12 +21,15 @@ class Device:
         return subprocess.check_output([*self.prefix, *args], text=True,
                                        encoding="utf-8", errors="replace", timeout=timeout).strip()
 
-    def launch(self, mode):
-        self.adb("shell", "am", "force-stop", PACKAGE)
+    def launch(self, mode, activity=ACTIVITY):
+        self.adb("shell", "am", "force-stop", activity.partition("/")[0])
         self.marker = uuid.uuid4().hex
         self.adb("shell", "log", "-t", "dasSDL3Launch", self.marker)
-        arguments = ("--es", "mode", mode) if mode != "smoke" else ()
-        result = self.adb("shell", "am", "start", "-W", "-n", ACTIVITY, *arguments)
+        arguments = ()
+        if activity == ACTIVITY and mode != "smoke":
+            arguments = ("--es", "mode", mode)
+        result = self.adb("shell", "am", "start", "-W", "-n", activity,
+                          *arguments)
         if "Status: ok" not in result:
             raise RuntimeError(result)
 
@@ -104,29 +108,21 @@ class Device:
         if self.adb("shell", "pidof", PACKAGE) != pid:
             raise RuntimeError("Lock and unlock restarted the process")
 
-    def check_consumer(self, stage):
-        stage = Path(stage).resolve()
-        for name in ("android_consumer", "libSDL3.so", "libc++_shared.so", "app/hello.das"):
-            if not (stage / name).is_file():
-                raise RuntimeError(f"Missing {name} in the staged consumer")
-        remote = "/data/local/tmp/dassdl3-consumer-" + uuid.uuid4().hex
-        self.adb("shell", "mkdir", remote)
-        try:
-            self.adb("push", str(stage) + "/.", remote, timeout=120)
-            self.adb("shell", "chmod", "700", remote + "/android_consumer")
-            stdout = self.adb("shell", f"cd {remote} && LD_LIBRARY_PATH=. ./android_consumer", timeout=60)
-            if "Independent Android strict AOT consumer PASS" not in stdout:
-                raise RuntimeError(stdout)
-            print(stdout, flush=True)
-        finally:
-            self.adb("shell", "rm", "-r", remote)
+    def check_consumer(self, apk):
+        apk = Path(apk).resolve()
+        if not apk.is_file():
+            raise RuntimeError(f"Missing the consumer APK {apk}")
+        self.adb("install", "-r", str(apk), timeout=120)
+        self.launch("consumer", CONSUMER)
+        self.wait(r"dasSDL3 Android consumer PASS")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--adb", default="adb")
     parser.add_argument("--serial", required=True)
-    parser.add_argument("--consumer-stage", default="build/android-consumer-stage")
+    parser.add_argument("--consumer-apk", default="build/android-consumer-apk"
+                        "/outputs/apk/debug/android-consumer-debug.apk")
     parser.add_argument("modes", nargs="+", choices=("square", "square-aot", "storage-write", "storage-read",
                                                      "vulkan", "vulkan-screen", "imgui", "imgui-v2", "live-test",
                                                      "imgui-input", "imgui-v2-input", "multitouch", "unicode-input", "lock", "smoke",
@@ -142,7 +138,7 @@ def main():
         elif mode == "lock":
             device.check_lock()
         elif mode == "consumer":
-            device.check_consumer(args.consumer_stage)
+            device.check_consumer(args.consumer_apk)
         elif mode == "vulkan-screen":
             device.launch(mode)
             device.wait(r"vulkan-screen first frame PASS driver=vulkan strict AOT")

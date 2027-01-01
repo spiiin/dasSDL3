@@ -40,11 +40,12 @@ jobs:
           $cmake = "$env:ANDROID_HOME/cmake/3.31.6/bin/cmake.exe"
           $emitter = (Resolve-Path build/android-host/bin/dasSDL3_android_aot_tool.exe).Path
           & $cmake -S examples/android-consumer -B build/android-consumer -G Ninja "-DCMAKE_TOOLCHAIN_FILE=$env:ANDROID_HOME/ndk/28.2.13676358/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_shared -DCMAKE_BUILD_TYPE=Release "-DDASSDL3_HOST_AOT_TOOL=$emitter" "-DFETCHCONTENT_SOURCE_DIR_SDL3=$PWD/build/android-native/_deps/sdl3-src"
-          & $cmake --build build/android-consumer --target android_consumer --parallel 6
-          & $cmake --install build/android-consumer --strip --component consumer --prefix build/android-consumer-stage
+          & $cmake --build build/android-consumer --target main --parallel 6
+          & $cmake --install build/android-consumer --strip --component android-apk --prefix build/android-consumer-stage
+          & "$PWD/build/android-native/_deps/sdl3-src/android-project/gradlew.bat" -p examples/android-consumer assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: dasSDL3-android-arm64
           path: |
             build/android-apk/outputs/apk/debug/*.apk
-            build/android-consumer-stage/
+            build/android-consumer-apk/outputs/apk/debug/*.apk

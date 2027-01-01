@@ -1,0 +1,18 @@
+plugins {
+    id 'com.android.application' version '8.7.3'
+}
+
+apply from: "${dassdl3SourceDir}/android/dassdl3.gradle"
+layout.buildDirectory.set(file('../../build/android-consumer-apk'))
+android {
+    namespace 'org.dassdl3.consumer'
+    defaultConfig {
+        applicationId 'org.dassdl3.consumer'
+        versionCode 1
+        versionName '1.0'
+    }
+    sourceSets.main {
+        manifest.srcFile 'AndroidManifest.xml'
+        java.srcDir 'java'
+    }
+}

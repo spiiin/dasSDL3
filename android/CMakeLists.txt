@@ -94,21 +94,8 @@ foreach(input IN LISTS inputs)
     target_sources(main PRIVATE "${aot}")
 endforeach()
 
-# Stage the Java and native SDL from the same checkout. Gradle consumes this
-# component so it never pulls a second SDL build from a Maven repository.
-FetchContent_GetProperties(SDL3)
-install(FILES "${root}/LICENSE" DESTINATION assets/notices/dasSDL3 COMPONENT android-apk)
-foreach(dep SDL daScript)
-    install(DIRECTORY "${root}/licenses/${dep}/" DESTINATION "assets/notices/${dep}" COMPONENT android-apk)
-endforeach()
-set(jni "jniLibs/${CMAKE_ANDROID_ARCH_ABI}")
-install(TARGETS main SDL3-shared LIBRARY DESTINATION "${jni}" COMPONENT android-apk)
-if(ANDROID_STL STREQUAL "c++_shared")
-    install(FILES "${CMAKE_SYSROOT}/usr/lib/${CMAKE_LIBRARY_ARCHITECTURE}/libc++_shared.so"
-        DESTINATION "${jni}" COMPONENT android-apk)
-endif()
-install(DIRECTORY "${sdl3_SOURCE_DIR}/android-project/app/src/main/java/"
-    DESTINATION java COMPONENT android-apk FILES_MATCHING PATTERN "*.java")
+include("${root}/cmake/AndroidAPK.cmake")
+dassdl3_android_apk(main)
 install(DIRECTORY "${root}/third_party/daScript/daslib/"
     DESTINATION assets/app/daslib COMPONENT android-apk FILES_MATCHING PATTERN "*.das")
 install(DIRECTORY "${root}/dassdl3/"
