@@ -154,7 +154,7 @@ The input must also provide the built PUGIXML module in its standard SDK path.
 Local binary/source staging remains available. A root .das_package and a
 consumer-SDK CMake entry point are now prepared for direct repository installs.
 The core package contains SDL 3.4.16 statically
-linked into dasSDL3.shared_module and 63 core boost scripts.
+linked into dasSDL3.shared_module and 64 core boost scripts.
 The interpreter discovers .das_module in the consumer's modules/dasSDL3;
 scripts use ordinary require dassdl3/..., without an SDL-specific host or
 -load_module flag.
@@ -380,7 +380,7 @@ SDLRenderer3 backend share one native module and one static SDL instance.
 Use either core or GUI in a given consumer; do not install both variants under
 different directory names.
 
-The GUI profile adds sdl3_imgui (64 boost modules total), declares a dasImgui
+The GUI profile adds sdl3_imgui (65 boost modules total), declares a dasImgui
 dependency and uses the already built matching SDK dasImgui module/import library.
 It uses the SDK ImGui binary rather than rebuilding or embedding that module. A source-only dasImgui directory is insufficient: CMake explicitly checks
 that the SDK has its compiled module and import library.
