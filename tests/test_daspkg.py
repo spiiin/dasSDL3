@@ -203,6 +203,11 @@ def main():
     output = run("relocated", [exe, "-dasroot", str(das), "main.das", *run_args], moved)
     if receipt not in output or (args.imgui and "bright pixels verified." not in output):
         raise RuntimeError(f"Missing relocated receipt: {output}")
+    # The installed package answers the native callback's address too.
+    run("native-timer-wake", [
+        exe, "-dasroot", str(das), "-project_root", str(moved),
+        "-main", "installed_main",
+        str(ROOT / "tests/native_timer_wake.das")], ROOT)
     if args.release:
         bundle_name = "sdl3_imgui_demo" if args.imgui else "sdl3_package_demo"
         release = work / "out" / (bundle_name + ".app" if sys.platform == "darwin" else bundle_name)

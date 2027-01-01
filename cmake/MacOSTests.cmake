@@ -50,6 +50,7 @@ set_target_properties(dasSDL3_macos_aot_tool dasSDL3_macos_aot_runner PROPERTIES
 file(GLOB_RECURSE _macos_aot_dependencies CONFIGURE_DEPENDS
     "${CMAKE_SOURCE_DIR}/dassdl3/*.das" "${CMAKE_SOURCE_DIR}/third_party/daScript/daslib/*.das")
 foreach(script tests/peripherals tests/filesystem tests/macos_msl
+        tests/native_timer_wake
         tests/gpu_transfer tests/gpu_texture_transfer tests/gpu_formats
         tests/gpu_native_fences tests/gpu_swapchain tests/gpu_volume
         dassdl3/sdl3_result dassdl3/sdl3_boost
@@ -78,6 +79,11 @@ set_tests_properties(macos_metal_msl_strict_aot PROPERTIES
 add_test(NAME macos_filesystem_strict_aot COMMAND dasSDL3_macos_aot_runner
     "${CMAKE_SOURCE_DIR}/tests/filesystem.das")
 set_tests_properties(macos_filesystem_strict_aot PROPERTIES TIMEOUT 60)
+add_test(NAME macos_native_timer_wake_strict_aot
+    COMMAND dasSDL3_macos_aot_runner
+    "${CMAKE_SOURCE_DIR}/tests/native_timer_wake.das")
+set_tests_properties(macos_native_timer_wake_strict_aot PROPERTIES
+    TIMEOUT 30)
 foreach(script gpu_transfer gpu_texture_transfer gpu_formats gpu_native_fences gpu_swapchain gpu_volume)
     add_test(NAME macos_metal_${script}_strict_aot COMMAND dasSDL3_macos_aot_runner
         "${CMAKE_SOURCE_DIR}/tests/${script}.das")
@@ -96,7 +102,8 @@ get_property(_macos_tests DIRECTORY PROPERTY TESTS)
 foreach(test IN LISTS _macos_tests)
     if(test MATCHES "^macos_metal_")
         set_tests_properties(${test} PROPERTIES LABELS "macos-native")
-    elseif(test MATCHES "^macos_(peripherals|filesystem|missing)_strict_aot$")
+    elseif(test MATCHES "^macos_(peripherals|filesystem|missing)_strict_aot$"
+            OR test STREQUAL "macos_native_timer_wake_strict_aot")
         set_tests_properties(${test} PROPERTIES LABELS "macos-headless")
     endif()
 endforeach()
