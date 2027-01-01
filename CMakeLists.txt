@@ -92,13 +92,22 @@ if(IOS OR ANDROID)
     endif()
     # daScript normally puts these archives in the shared source checkout.
     # Keep mobile objects out of the SDK used by the host AOT emitter.
-    foreach(target libDaScript libDaScript_runtime libUriParser
-            libDasModuleLiveHost libDasModuleMinfft libDasModuleUnitTest)
-        if(TARGET ${target})
-            set_target_properties(${target} PROPERTIES
-                ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
-        endif()
-    endforeach()
+    function(dassdl3_mobile_archives directory)
+        get_property(targets DIRECTORY "${directory}"
+            PROPERTY BUILDSYSTEM_TARGETS)
+        foreach(target IN LISTS targets)
+            get_target_property(type ${target} TYPE)
+            if(type STREQUAL "STATIC_LIBRARY")
+                set_target_properties(${target} PROPERTIES
+                    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
+            endif()
+        endforeach()
+        get_property(children DIRECTORY "${directory}" PROPERTY SUBDIRECTORIES)
+        foreach(child IN LISTS children)
+            dassdl3_mobile_archives("${child}")
+        endforeach()
+    endfunction()
+    dassdl3_mobile_archives("${DASSDL3_DASCRIPT_SOURCE_DIR}")
 endif()
 if(MSVC)
     # MSVC 19.38 diagnoses intentional assignments in upstream's type inference.
