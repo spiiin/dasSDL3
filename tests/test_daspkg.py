@@ -203,6 +203,11 @@ def main():
     output = run("relocated", [exe, "-dasroot", str(das), "main.das", *run_args], moved)
     if receipt not in output or (args.imgui and "bright pixels verified." not in output):
         raise RuntimeError(f"Missing relocated receipt: {output}")
+    # The gesture tests replay event traces against the relocated install.
+    shutil.copy2(ROOT / "tests/gestures.das", moved / "gestures.das")
+    run("gestures", [exe, "-dasroot", str(das), "-project_root", str(moved),
+                     str(das / "dastest/dastest.das"), "--", "--test",
+                     str(moved / "gestures.das")], moved)
     if args.release:
         bundle_name = "sdl3_imgui_demo" if args.imgui else "sdl3_package_demo"
         release = work / "out" / (bundle_name + ".app" if sys.platform == "darwin" else bundle_name)

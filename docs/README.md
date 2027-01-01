@@ -66,6 +66,7 @@ error and platform limitations.
 - [Owned event variants](event-variants.md)
 - [Event queue](event-queue.md)
 - [Events callbacks](event-callbacks.md)
+- [Gestures: taps, long presses, swipes, flings and pinches](gestures.md)
 - [IME candidates, clipboard MIME lists and user pointers](event-list-payloads.md)
 - [Keyboard and mouse (SDL 3.4.16)](keyboard-mouse.md)
 - [Joystick and gamepad](joystick-gamepad.md)
