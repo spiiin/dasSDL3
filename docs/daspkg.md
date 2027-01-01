@@ -384,6 +384,10 @@ The GUI profile adds sdl3_imgui (64 boost modules total), declares a dasImgui
 dependency and uses the already built matching SDK dasImgui module/import library.
 It uses the SDK ImGui binary rather than rebuilding or embedding that module. A source-only dasImgui directory is insufficient: CMake explicitly checks
 that the SDK has its compiled module and import library.
+An installed SDK serves from daslang 0.6.6 on, which installs ImGui's headers.
+It has no backend sources and keeps the import library beside the module; CMake
+then fetches the backends of the Dear ImGui release that SDK's imgui.h names.
+For an earlier daslang, use a checkout built in place.
 ImGui widgets-v2/live helpers are excluded from this profile.
 
 Build the variant in its own directory from a VS x64 developer shell:
