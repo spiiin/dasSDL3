@@ -40,6 +40,7 @@ coverage does not by itself establish dasSDL3 support on those platforms.
 | Web / Emscripten 5.0.3, wasm32 | Experimental profile | Selected SDL Renderer, audio and daScript OpenGL examples. Single-threaded interpreter; no desktop API parity or SDL GPU/WebGPU backend. See [Web guide](web/README.md). |
 | macOS arm64 / Apple Clang 17, macOS 15.3.1 | Native profile validated | Cocoa/Metal, interpreter and strict AOT, companion libraries, installed SDK, core/ImGui daspkg, relocatable standalone apps and live reload/MCP/APNG. See [macOS](docs/macos.md). Intel Mac and MoltenVK are not validated. |
 | iOS arm64 / iPhone 16, iOS 27.0.1 | Experimental device profile | Static core with Metal render-pass, texture and compute checks in the interpreter and strict AOT; missing AOT code is rejected. On-screen Metal rendering resumed after both Home Screen and lock/unlock cycles. See [iPhone setup](docs/ios.md). |
+| tvOS arm64 / Apple TV 4K simulator | Experimental, builds as part of an app | A small strict-AOT app ran on the simulator; no device was tested. See [Apple TV](docs/ios.md#apple-tv). |
 | Android arm64-v8a / NDK r28c | Experimental device profile | On a Redmi Note 13 running Android 15, SDL Renderer (OpenGL ES) pixel readback passed in the interpreter and strict AOT. The runtime rejected missing AOT code. See [Android setup](docs/android.md). |
 | Other targets | Not yet validated | No tested dasSDL3 build/runtime profile is claimed. |
 

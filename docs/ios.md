@@ -321,6 +321,18 @@ The project links the core binding with `add_subdirectory` and
 `target_link_libraries`. The same checkout supplies the runtime's script
 library and the bundle file loader.
 
+## Apple TV
+
+An app that adds dasSDL3 for tvOS gets this same profile. Configure its project
+with `-DCMAKE_SYSTEM_NAME=tvOS` and `-DCMAKE_OSX_SYSROOT=appletvos` or
+`appletvsimulator`, and compile its scripts with the host emitter above. The
+smoke app and `examples/ios-consumer` build for iOS alone.
+
+Verified on an Apple TV 4K simulator with `examples/ios-consumer`, its platform
+check removed and its device family set to 3: it built for both SDKs with Dear
+ImGui, and its strict-AOT script gave the screen the color it reads from the
+bundle. No Apple TV device was tested.
+
 ## Smoke app behavior
 
 The app runs the existing examples without modifying their checks:
