@@ -16,7 +16,9 @@ if(NOT TARGET freetype)
         set(FT_DISABLE_${_feature} ON CACHE BOOL "Minimal mobile FreeType profile")
     endforeach()
     FetchContent_Declare(freetype_src
-        URL https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz
+        URL
+            https://sourceforge.net/projects/freetype/files/freetype2/2.14.3/freetype-2.14.3.tar.xz/download
+            https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz
         URL_HASH SHA256=36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f
         DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
     FetchContent_MakeAvailable(freetype_src)

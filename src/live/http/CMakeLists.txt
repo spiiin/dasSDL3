@@ -33,6 +33,7 @@ set(WITH_GNUTLS OFF CACHE BOOL "" FORCE)
 set(WITH_MBEDTLS OFF CACHE BOOL "" FORCE)
 FetchContent_Declare(libhv URL https://github.com/ithewei/libhv/archive/5da5fc22cdfd1b59ba2b0520abb34f95d050975c.tar.gz
     URL_HASH SHA256=b4f774936ccd6981df74b23f9e033e0b3ab584f6682d889490377dc9450b5f54
+    INACTIVITY_TIMEOUT 60
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
 FetchContent_MakeAvailable(libhv)
 add_library(dasSDL3_live_hv SHARED "${DAS}/modules/dasHV/src/dasHV.cpp")
