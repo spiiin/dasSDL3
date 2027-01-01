@@ -13,6 +13,7 @@ set(SPIRV_CROSS_SKIP_INSTALL ON CACHE BOOL "" FORCE)
 FetchContent_Declare(dassdl3_spirvcross
     URL https://github.com/KhronosGroup/SPIRV-Cross/archive/1a6169566c73d3da552748fc372fe2bbb856e46e.tar.gz
     URL_HASH SHA256=0f295b214b164e42a1d21537c8da7b44569806c16220dda9798558edfaacd11e
+    INACTIVITY_TIMEOUT 60
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
 FetchContent_MakeAvailable(dassdl3_spirvcross)
 # SDL_shadercross unconditionally emits a build-tree export, including its static dependencies.
@@ -31,6 +32,7 @@ if(DASSDL3_SHADERCROSS_DXC)
         FetchContent_Declare(dassdl3_dxc
             URL https://github.com/microsoft/DirectXShaderCompiler/releases/download/v1.9.2602/dxc_2026_02_20.zip
             URL_HASH SHA256=a1e89031421cf3c1fca6627766ab3020ca4f962ac7e2caa7fab2b33a8436151e
+            INACTIVITY_TIMEOUT 60
             DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
         FetchContent_MakeAvailable(dassdl3_dxc)
         set(_dassdl3_dxc_root "${dassdl3_dxc_SOURCE_DIR}")
@@ -63,6 +65,7 @@ set(SDLSHADERCROSS_DXC ${DASSDL3_SHADERCROSS_DXC} CACHE BOOL "" FORCE)
 FetchContent_Declare(SDL3_shadercross
     URL https://github.com/libsdl-org/SDL_shadercross/archive/1ff05bec573988a98ef9e0260b4da44f512b8367.tar.gz
     URL_HASH SHA256=60aae35ff71bd1d5f85b363e9d077a86bb27dd36333c42685e56c2fd541174d2
+    INACTIVITY_TIMEOUT 60
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
 FetchContent_MakeAvailable(SDL3_shadercross)
 function(dassdl3_shadercross_runtime target)

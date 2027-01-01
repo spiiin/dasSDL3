@@ -11,6 +11,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sdl-dir', required=True, type=Path)
     args = parser.parse_args()
+    (ROOT / 'build').mkdir(exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix='sdk-layout-', dir=ROOT / 'build'))
     sdk = work / 'sdk'
     # Only the configure-time contract is under test. Actual daspkg install/load

@@ -121,6 +121,14 @@ FetchContent_Declare(SDL3
     GIT_TAG release-3.4.16
     GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(SDL3)
+if(APPLE)
+    # A directory enabling Objective-C++ without Objective-C takes .m files over
+    # for the whole build, SDL's among them.
+    get_target_property(_sdl_sources SDL3-static SOURCES)
+    list(FILTER _sdl_sources INCLUDE REGEX "\\.m$")
+    set_source_files_properties(${_sdl_sources} TARGET_DIRECTORY SDL3-static
+        PROPERTIES LANGUAGE OBJC)
+endif()
 if(DASSDL3_WITH_IMAGE)
     # Deterministic built-in codec profile; no external codec DLLs.
     set(BUILD_SHARED_LIBS OFF)
@@ -147,7 +155,9 @@ if(DASSDL3_WITH_TTF)
             set(FT_DISABLE_${dep} ON CACHE BOOL "Minimal shared FreeType profile" FORCE)
         endforeach()
         FetchContent_Declare(freetype_src
-            URL https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz
+            URL
+                https://sourceforge.net/projects/freetype/files/freetype2/2.14.3/freetype-2.14.3.tar.xz/download
+                https://download.savannah.gnu.org/releases/freetype/freetype-2.14.3.tar.xz
             URL_HASH SHA256=36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f
             DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
         FetchContent_MakeAvailable(freetype_src)
