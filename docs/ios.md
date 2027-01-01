@@ -1,7 +1,7 @@
 # iPhone device smoke test
 
 This experimental source build targets physical arm64 iPhones (iOS 15+ for
-this profile). SDL 3.4.16 documents Metal GPU support on iOS 13+ with A9+
+this profile). SDL 3.4.22 documents Metal GPU support on iOS 13+ with A9+
 hardware. SDL GPU's Metal backend does not support the iOS simulator.
 Verified on iPhone 16 with iOS 27.0.1: all three Metal examples passed in the
 interpreter and in strict AOT with fallback disabled. The negative test also

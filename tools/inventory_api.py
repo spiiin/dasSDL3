@@ -101,8 +101,10 @@ def ast_inventory(tree, include, contents):
             if kind == "record":
                 item["complete"] = bool(node.get("completeDefinition"))
                 item["tag"] = node.get("tagUsed", "struct")
+                # An anonymous type is spelled with the full path of its header.
                 item["fields"] = [
-                    {"name": child.get("name", ""), "c_type": child["type"]["qualType"]}
+                    {"name": child.get("name", ""), "c_type": re.sub(
+                        r"at [^)]*[\\/](SDL_\w+\.h:\d+:\d+)", r"at \1", child["type"]["qualType"])}
                     for child in node.get("inner", []) if child.get("kind") == "FieldDecl"]
             if kind == "typedef":
                 item["callback"] = "(*" in item["c_type"] or "(__attribute__" in item["c_type"] and "*" in item["c_type"]

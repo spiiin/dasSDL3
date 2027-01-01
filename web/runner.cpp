@@ -103,7 +103,7 @@ void SDL_AppQuit(void * state,SDL_AppResult result) {
         delete s;
     }
     SDL_Quit();Module::Shutdown();
-    // SDL 3.4.16 creates an empty recording object when opening playback.
+    // SDL 3.4.22 creates an empty recording object when opening playback.
     // Its close path then leaves AudioContext running. After full SDL_Quit no
     // device may use this context; finish host cleanup without patching SDL.
     EM_ASM({

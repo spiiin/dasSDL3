@@ -39,6 +39,7 @@ def test_input(window : SDL_Window?) {
         var raw_mods : uint16
         unsafe { verify(SDL_GetScancodeFromKey(SDLK_RETURN, addr(raw_mods)) == SDL_Scancode.SCANCODE_RETURN) }
         verify(scancode_from_key(SDLK_RETURN, inferred) == SDL_Scancode.SCANCODE_RETURN)
+        verify(SDL_GetKeyFromScancode(SDL_Scancode.SCANCODE_FRONT, 0u, false) == SDLK_FRONT)
         verify(SDL_GetScancodeFromName("A") == SDL_Scancode.SCANCODE_A)
         verify(SDL_GetKeyFromName("A") == SDLK_A)
         // Reuse SDL's permanent built-in name; never lend a temporary string.

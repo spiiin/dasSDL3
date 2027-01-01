@@ -340,6 +340,7 @@ addConstant(*this, "SDLK_OPER", static_cast<uint32_t>(SDLK_OPER));
 addConstant(*this, "SDLK_CLEARAGAIN", static_cast<uint32_t>(SDLK_CLEARAGAIN));
 addConstant(*this, "SDLK_CRSEL", static_cast<uint32_t>(SDLK_CRSEL));
 addConstant(*this, "SDLK_EXSEL", static_cast<uint32_t>(SDLK_EXSEL));
+addConstant(*this, "SDLK_FRONT", static_cast<uint32_t>(SDLK_FRONT));
 addConstant(*this, "SDLK_KP_00", static_cast<uint32_t>(SDLK_KP_00));
 addConstant(*this, "SDLK_KP_000", static_cast<uint32_t>(SDLK_KP_000));
 addConstant(*this, "SDLK_THOUSANDSSEPARATOR", static_cast<uint32_t>(SDLK_THOUSANDSSEPARATOR));

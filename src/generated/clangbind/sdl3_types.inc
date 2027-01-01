@@ -1258,7 +1258,9 @@ static_assert(int64_t(SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR) == 10LL);
 addIEx("GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR","SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR",int64_t(SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR),das::LineInfo());
 static_assert(int64_t(SDL_GAMEPAD_TYPE_GAMECUBE) == 11LL);
 addIEx("GAMEPAD_TYPE_GAMECUBE","SDL_GAMEPAD_TYPE_GAMECUBE",int64_t(SDL_GAMEPAD_TYPE_GAMECUBE),das::LineInfo());
-static_assert(int64_t(SDL_GAMEPAD_TYPE_COUNT) == 12LL);
+static_assert(int64_t(SDL_GAMEPAD_TYPE_STEAM) == 12LL);
+addIEx("GAMEPAD_TYPE_STEAM","SDL_GAMEPAD_TYPE_STEAM",int64_t(SDL_GAMEPAD_TYPE_STEAM),das::LineInfo());
+static_assert(int64_t(SDL_GAMEPAD_TYPE_COUNT) == 13LL);
 addIEx("GAMEPAD_TYPE_COUNT","SDL_GAMEPAD_TYPE_COUNT",int64_t(SDL_GAMEPAD_TYPE_COUNT),das::LineInfo());
 } };
 static_assert(sizeof(SDL_GamepadButton) == 4 && alignof(SDL_GamepadButton) == 4);
@@ -1710,6 +1712,8 @@ static_assert(int64_t(SDL_SCANCODE_CRSEL) == 163LL);
 addIEx("SCANCODE_CRSEL","SDL_SCANCODE_CRSEL",int64_t(SDL_SCANCODE_CRSEL),das::LineInfo());
 static_assert(int64_t(SDL_SCANCODE_EXSEL) == 164LL);
 addIEx("SCANCODE_EXSEL","SDL_SCANCODE_EXSEL",int64_t(SDL_SCANCODE_EXSEL),das::LineInfo());
+static_assert(int64_t(SDL_SCANCODE_FRONT) == 165LL);
+addIEx("SCANCODE_FRONT","SDL_SCANCODE_FRONT",int64_t(SDL_SCANCODE_FRONT),das::LineInfo());
 static_assert(int64_t(SDL_SCANCODE_KP_00) == 176LL);
 addIEx("SCANCODE_KP_00","SDL_SCANCODE_KP_00",int64_t(SDL_SCANCODE_KP_00),das::LineInfo());
 static_assert(int64_t(SDL_SCANCODE_KP_000) == 177LL);
@@ -2394,6 +2398,8 @@ static_assert(offsetof(SDL_PenProximityEvent, which) == 20);
 addField<DAS_BIND_MANAGED_FIELD(which)>("which", "which");
 static_assert(offsetof(SDL_PenProximityEvent, pen_state) == 24);
 addField<DAS_BIND_MANAGED_FIELD(pen_state)>("pen_state", "pen_state");
+static_assert(offsetof(SDL_PenProximityEvent, device_type) == 28);
+addField<DAS_BIND_MANAGED_FIELD(device_type)>("device_type", "device_type");
 }
 }; }
 static_assert(sizeof(SDL_PenMotionEvent) == 40 && alignof(SDL_PenMotionEvent) == 8);
@@ -2411,9 +2417,11 @@ static_assert(offsetof(SDL_PenMotionEvent, x) == 28);
 addField<DAS_BIND_MANAGED_FIELD(x)>("x", "x");
 static_assert(offsetof(SDL_PenMotionEvent, y) == 32);
 addField<DAS_BIND_MANAGED_FIELD(y)>("y", "y");
+static_assert(offsetof(SDL_PenMotionEvent, device_type) == 36);
+addField<DAS_BIND_MANAGED_FIELD(device_type)>("device_type", "device_type");
 }
 }; }
-static_assert(sizeof(SDL_PenTouchEvent) == 40 && alignof(SDL_PenTouchEvent) == 8);
+static_assert(sizeof(SDL_PenTouchEvent) == 48 && alignof(SDL_PenTouchEvent) == 8);
 namespace das { struct SDL_PenTouchEventAnnotation : ManagedStructureAnnotation<SDL_PenTouchEvent, false> {
 SDL_PenTouchEventAnnotation(ModuleLibrary & lib) : ManagedStructureAnnotation("SDL_PenTouchEvent", lib) {
 static_assert(offsetof(SDL_PenTouchEvent, timestamp) == 8);
@@ -2432,9 +2440,11 @@ static_assert(offsetof(SDL_PenTouchEvent, eraser) == 36);
 addField<DAS_BIND_MANAGED_FIELD(eraser)>("eraser", "eraser");
 static_assert(offsetof(SDL_PenTouchEvent, down) == 37);
 addField<DAS_BIND_MANAGED_FIELD(down)>("down", "down");
+static_assert(offsetof(SDL_PenTouchEvent, device_type) == 40);
+addField<DAS_BIND_MANAGED_FIELD(device_type)>("device_type", "device_type");
 }
 }; }
-static_assert(sizeof(SDL_PenButtonEvent) == 40 && alignof(SDL_PenButtonEvent) == 8);
+static_assert(sizeof(SDL_PenButtonEvent) == 48 && alignof(SDL_PenButtonEvent) == 8);
 namespace das { struct SDL_PenButtonEventAnnotation : ManagedStructureAnnotation<SDL_PenButtonEvent, false> {
 SDL_PenButtonEventAnnotation(ModuleLibrary & lib) : ManagedStructureAnnotation("SDL_PenButtonEvent", lib) {
 static_assert(offsetof(SDL_PenButtonEvent, timestamp) == 8);
@@ -2453,6 +2463,8 @@ static_assert(offsetof(SDL_PenButtonEvent, button) == 36);
 addField<DAS_BIND_MANAGED_FIELD(button)>("button", "button");
 static_assert(offsetof(SDL_PenButtonEvent, down) == 37);
 addField<DAS_BIND_MANAGED_FIELD(down)>("down", "down");
+static_assert(offsetof(SDL_PenButtonEvent, device_type) == 40);
+addField<DAS_BIND_MANAGED_FIELD(device_type)>("device_type", "device_type");
 }
 }; }
 static_assert(sizeof(SDL_PenAxisEvent) == 48 && alignof(SDL_PenAxisEvent) == 8);
@@ -2474,6 +2486,8 @@ static_assert(offsetof(SDL_PenAxisEvent, axis) == 36);
 addField<DAS_BIND_MANAGED_FIELD(axis)>("axis", "axis");
 static_assert(offsetof(SDL_PenAxisEvent, value) == 40);
 addField<DAS_BIND_MANAGED_FIELD(value)>("value", "value");
+static_assert(offsetof(SDL_PenAxisEvent, device_type) == 44);
+addField<DAS_BIND_MANAGED_FIELD(device_type)>("device_type", "device_type");
 }
 }; }
 static_assert(sizeof(SDL_ClipboardEvent) == 32 && alignof(SDL_ClipboardEvent) == 8);

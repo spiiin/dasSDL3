@@ -1,6 +1,6 @@
 # CPU information
 
-Pinned SDL 3.4.16, Windows x64/MSVC. CPUInfo now has 19/19 raw functions:
+Pinned SDL 3.4.22, Windows x64/MSVC. CPUInfo now has 19/19 raw functions:
 18 newly generated queries plus the existing SDL_GetSystemPageSize.
 The SDL_CACHELINE_SIZE compile-time padding constant is also exposed (128 in
 this pin). It is a conservative guess, not the measured L1 cache line size.

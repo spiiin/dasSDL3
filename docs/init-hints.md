@@ -1,6 +1,6 @@
 # Hints and initialization
 
-SDL 3.4.16: Hints has 8/8 generated functions; Init has 10/10.
+SDL 3.4.22: Hints has 8/8 generated functions; Init has 10/10.
 SDL_AddHintCallback, SDL_RemoveHintCallback and SDL_RunOnMainThread accept
 native C addresses, not script blocks. See [native callback contracts](native-callbacks.md).
 SDL hint callbacks can run on the setter thread, under SDL locks.

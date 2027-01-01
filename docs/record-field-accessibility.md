@@ -1,13 +1,13 @@
 # SDL record-field accessibility audit
 
-Pinned SDL 3.4.16, Windows x64/MSVC. This audit examines **all 122 named complete
-native records and their 840 top-level fields**, including records absent from
+Pinned SDL 3.4.22, Windows x64/MSVC. This audit examines **all 122 named complete
+native records and their 845 top-level fields**, including records absent from
 bindings.json and complete records treated as opaque. The earlier audit examined
 exposed records only and therefore missed SDL_GPUVulkanOptions.
 
 | Status | Fields | Meaning |
 | --- | ---: | --- |
-| direct | 586 | Field selected by the native generators |
+| direct | 591 | Field selected by the native generators |
 | adapted | 84 | Existing reader/query/copy or tagged-union projection |
 | native_callback | 25 | Existing setter accepts a native C function address |
 | tag | 38 | Tag supplied by the enclosing SDL_Event |

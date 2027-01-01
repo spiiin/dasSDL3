@@ -19,11 +19,11 @@ The public API follows SDL objects and operations. Application rendering algorit
 
 ## Status
 
-The primary validated target is **Windows x64 / MSVC**. Dependencies are pinned to **SDL 3.4.16** and daScript commit `ebac0ffe46ab30de6c9536f4b0af7a33ede45902`.
+The primary validated target is **Windows x64 / MSVC**. Dependencies are pinned to **SDL 3.4.22** and daScript commit `ebac0ffe46ab30de6c9536f4b0af7a33ede45902`.
 
 The Windows inventory records **1,062 generated functions and 13 adapted functions out of 1,263**. The remaining 188 have explicit decisions: 169 Stdinc functions and 19 host, standard-library, C ABI or deferred operations. They are not counted as implemented. All 95 active Windows SDL GPU function declarations are generated.
 
-The record audit classifies **840 fields across 122 complete records**, with no remaining `pending` or `partial` field-access entries. Some fields deliberately remain native-only or SDL-internal; classification does not imply unrestricted script access.
+The record audit classifies **845 fields across 122 complete records**, with no remaining `pending` or `partial` field-access entries. Some fields deliberately remain native-only or SDL-internal; classification does not imply unrestricted script access.
 
 The Windows validation workflow covers interpreter execution, both binding generators, strict AOT and a separate installed-SDK consumer. Native macOS has interpreter/strict AOT, Metal, companion libraries, installed SDK, daspkg, standalone and live checks; Linux has the narrower regression profile described below. This is not a claim of complete SDL coverage or validation on every platform/device. See [coverage](docs/api-coverage.md), [remaining API decisions](docs/remaining-api-policy.md) and [record access](docs/record-field-accessibility.md).
 

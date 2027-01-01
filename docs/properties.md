@@ -1,6 +1,6 @@
 # SDL Properties
 
-SDL 3.4.16: 20 generated functions and one partial enumeration adapter. Native
+SDL 3.4.22: 20 generated functions and one partial enumeration adapter. Native
 SDL_SetPointerPropertyWithCleanup is available; see [callback lifetime and failure cleanup](native-callbacks.md). SDL_PropertyType is a typed
 enum; SDL_PropertiesID retains its Uint32 representation. No new ID registry.
 
@@ -52,7 +52,7 @@ values retain SDL_GetStringProperty behavior. The test converts both scalar
 kinds, copies the group and destroys both, checking the preserved string result.
 Raw SDL_GetStringProperty/SDL_CopyProperties remain unmodified and retain this
 upstream limitation. The adapter cannot repair caches previously created by raw
-calls or other native code. Source inspection confirms the same defect remains in SDL 3.4.16.
+calls or other native code. Source inspection confirms the same defect remains in SDL 3.4.22.
 SDL_CreateGPUDeviceWithVulkanOptions copies property values by type into a private
 group, avoiding this cache; pointer values are borrowed without cleanup ownership.
 Its regression test covers a pre-existing numeric string cache. Recheck on future upgrades.

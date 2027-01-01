@@ -1,6 +1,6 @@
 # Native callbacks: Hints, Timer, Log, Init and Properties
 
-Nine declarations are generated from pinned SDL 3.4.16. Callback parameters and
+Nine declarations are generated from pinned SDL 3.4.22. Callback parameters and
 returned function addresses use `void?` in daScript, with native address casts for
 AOT. These are C callbacks supplied by the host, **never script Func/Block values**.
 Their code and userdata must outlive registration, queued work and in-flight calls.
