@@ -51,6 +51,29 @@ callbacks must not throw C++ exceptions across SDL or enter a shared script Cont
   cleanup receives userdata and the value; synchronization belongs to the host.
   CopyProperties does not copy pointer properties carrying cleanup ownership.
 
+## Timer wake
+
+`SDL_GetTimerWakeAddress()` answers a native `SDL_TimerCallback` that pushes
+an SDL event and returns 0, so it fires once. Its userdata is the event's
+type from `SDL_RegisterEvents`, carried as a value. A loop waiting on SDL's
+events wakes with that event at the deadline:
+
+```das
+let wake = SDL_RegisterEvents(1)
+let timer = SDL_AddTimer(ms, SDL_GetTimerWakeAddress(),
+    unsafe(reinterpret<void?>(uint64(wake))))
+```
+
+The userdata owns nothing, so removing the timer, even while its callback
+runs, frees nothing. A wake arriving after the script stopped wanting it is
+the script's to ignore. tests/native_timer_wake.das receives the event once
+at its deadline and no second one.
+
+`SDL_GetEventWakeAddress()` answers the address of the native
+`bool(uint32_t)` behind it, which pushes an event of the type it is given, for
+a native library that reports from a thread of its own and takes such a
+callback. Keep the module that holds it loaded while it is registered.
+
 Tests use native static-lifetime fixtures (no retained script state), assert raw
 calls, callback arguments, registration/removal, cleanup on failure and success,
 log restoration, both timer units/rescheduling and cancellation during a blocked

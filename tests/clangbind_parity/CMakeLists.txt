@@ -295,7 +295,8 @@ list(APPEND AOT_MODULES dassdl3/sdl3_gl_egl)
 list(APPEND AOT_SCRIPTS tests/vulkan_metal tests/vulkan_surface examples/90_vulkan_extensions)
 list(APPEND AOT_MODULES dassdl3/sdl3_vulkan_metal)
 list(APPEND AOT_SCRIPTS tests/cpuinfo examples/91_cpuinfo)
-list(APPEND AOT_SCRIPTS tests/native_callbacks tests/native_timers examples/92_native_callbacks)
+list(APPEND AOT_SCRIPTS tests/native_callbacks tests/native_timers
+    tests/native_timer_wake examples/92_native_callbacks)
 list(APPEND AOT_SCRIPTS tests/record_surfaces tests/record_virtual_callbacks tests/record_vulkan_options examples/93_surface_bytes)
 list(APPEND AOT_MODULES dassdl3/sdl3_record_access)
 foreach(script IN LISTS AOT_SCRIPTS AOT_MODULES)
@@ -1002,6 +1003,7 @@ endforeach()
 add_executable(callbacks_aot_runner aot_runner.cpp
     "${CMAKE_CURRENT_BINARY_DIR}/tests_native_callbacks.aot.cpp"
     "${CMAKE_CURRENT_BINARY_DIR}/tests_native_timers.aot.cpp"
+    "${CMAKE_CURRENT_BINARY_DIR}/tests_native_timer_wake.aot.cpp"
     "${CMAKE_CURRENT_BINARY_DIR}/examples_92_native_callbacks.aot.cpp")
 target_link_libraries(callbacks_aot_runner PRIVATE cppgenbind_module)
 foreach(backend baseline cppgenbind callbacks_aot)
@@ -1009,7 +1011,8 @@ foreach(backend baseline cppgenbind callbacks_aot)
     if(backend STREQUAL "callbacks_aot")
         set(callbacks_args)
     endif()
-    foreach(script tests/native_callbacks tests/native_timers examples/92_native_callbacks)
+    foreach(script tests/native_callbacks tests/native_timers
+            tests/native_timer_wake examples/92_native_callbacks)
         string(REPLACE "/" "_" name "${script}")
         add_test(NAME callbacks_${backend}_${name} COMMAND ${backend}_runner "${ROOT}/${script}.das" ${callbacks_args})
         set_tests_properties(callbacks_${backend}_${name} PROPERTIES TIMEOUT 30 RUN_SERIAL TRUE)

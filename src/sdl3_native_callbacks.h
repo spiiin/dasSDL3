@@ -1,5 +1,25 @@
 #pragma once
 #include <SDL3/SDL.h>
+inline bool SDL_PushWakeEvent(Uint32 type) {
+    if (type < SDL_EVENT_USER || type >= SDL_EVENT_LAST) return false;
+    SDL_Event event{};
+    event.type = type;
+    return SDL_PushEvent(&event);
+}
+//! Native bool(uint32_t) callback; keep its SDL module loaded while registered.
+inline void *SDL_GetEventWakeAddress() {
+    return reinterpret_cast<void *>(&SDL_PushWakeEvent);
+}
+inline Uint32 SDLCALL SDL_TimerWakeCallback(void *userdata, SDL_TimerID,
+        Uint32) {
+    const auto type = reinterpret_cast<uintptr_t>(userdata);
+    SDL_PushWakeEvent(static_cast<Uint32>(type));
+    return 0;
+}
+//! Native SDL_TimerCallback pushing the event type its userdata holds, once.
+inline void *SDL_GetTimerWakeAddress() {
+    return reinterpret_cast<void *>(&SDL_TimerWakeCallback);
+}
 // Native C function addresses only. Never cast a daScript Func or Block here.
 inline bool SDL_AddHintCallbackAddress(const char *name, void *callback, void *userdata) {
     return SDL_AddHintCallback(name, reinterpret_cast<SDL_HintCallback>(callback), userdata);

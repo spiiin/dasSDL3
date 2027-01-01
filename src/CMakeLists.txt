@@ -619,7 +619,8 @@ if(BUILD_TESTING)
 endif()
 
 if(BUILD_TESTING)
-    foreach(script tests/native_callbacks tests/native_timers examples/92_native_callbacks)
+    foreach(script tests/native_callbacks tests/native_timers
+            tests/native_timer_wake examples/92_native_callbacks)
         string(REPLACE "/" "_" name "${script}")
         add_test(NAME callbacks_${name} COMMAND dasSDL3_runner "${CMAKE_SOURCE_DIR}/${script}.das" --smoke-test)
         set_tests_properties(callbacks_${name} PROPERTIES TIMEOUT 30 RUN_SERIAL TRUE)

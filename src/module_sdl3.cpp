@@ -1003,6 +1003,12 @@ public:
         addExtern<DAS_BIND_FUN(SDL_SetVirtualJoystickDesc_Cleanup)>(*this,lib,"SDL_SetVirtualJoystickDesc_Cleanup",SideEffects::worstDefault,"SDL_SetVirtualJoystickDesc_Cleanup");
         addExtern<DAS_BIND_FUN(SDL_GetLogOutputFunctionRef)>(*this,lib,"SDL_GetLogOutputFunctionRef",SideEffects::worstDefault,"SDL_GetLogOutputFunctionRef");
         addExtern<DAS_BIND_FUN(SDL_GetEventFilterRef)>(*this, lib, "SDL_GetEventFilterRef", SideEffects::worstDefault, "SDL_GetEventFilterRef");
+        addExtern<DAS_BIND_FUN(SDL_GetEventWakeAddress)>(*this, lib,
+            "SDL_GetEventWakeAddress", SideEffects::accessExternal,
+            "SDL_GetEventWakeAddress");
+        addExtern<DAS_BIND_FUN(SDL_GetTimerWakeAddress)>(*this, lib,
+            "SDL_GetTimerWakeAddress", SideEffects::accessExternal,
+            "SDL_GetTimerWakeAddress");
         addExtern<DAS_BIND_FUN(SDL_FilterEventsBlock)>(*this, lib, "SDL_FilterEventsBlock", SideEffects::worstDefault, "SDL_FilterEventsBlock");
         addExtern<DAS_BIND_FUN(SDL_ReadDropEvent)>(*this, lib, "SDL_ReadDropEvent", SideEffects::worstDefault, "SDL_ReadDropEvent");
         addExtern<DAS_BIND_FUN(SDL_EventIsEscape)>(*this, lib, "SDL_EventIsEscape",
