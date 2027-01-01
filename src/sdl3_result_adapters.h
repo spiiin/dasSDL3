@@ -16,34 +16,40 @@ inline int SDL_GetAppMetadataOptionalCopy(const char * name,char * & value,das::
 inline bool SDL_GetDisplayNameValue(SDL_DisplayID display, char * & value,das::Context * ctx,das::LineInfoArg * at) {
     value=nullptr;
     auto * text=SDL_GetDisplayName(display);
-    if(!text)return false;value=sdl3_init_hints::copy(text,ctx,at);return true;
+    if(!text)return false;
+    value=sdl3_init_hints::copy(text,ctx,at);return true;
 }
 inline bool SDL_GetWindowTitleValue(SDL_Window * window, char * & value,das::Context * ctx,das::LineInfoArg * at) {
     value=nullptr;if(!SDL_GetWindowID(window))return false;
     auto * text=SDL_GetWindowTitle(window);
-    if(!text)return false;value=sdl3_init_hints::copy(text,ctx,at);return true;
+    if(!text)return false;
+    value=sdl3_init_hints::copy(text,ctx,at);return true;
 }
 inline bool SDL_GetRenderDriverValue(int index, char * & value,das::Context * ctx,das::LineInfoArg * at) {
     value=nullptr;
     auto * text=SDL_GetRenderDriver(index);
-    if(!text)return false;value=sdl3_init_hints::copy(text,ctx,at);return true;
+    if(!text)return false;
+    value=sdl3_init_hints::copy(text,ctx,at);return true;
 }
 inline bool SDL_GetRendererNameValue(SDL_Renderer * renderer, char * & value,das::Context * ctx,das::LineInfoArg * at) {
     value=nullptr;
     auto * text=SDL_GetRendererName(renderer);
-    if(!text)return false;value=sdl3_init_hints::copy(text,ctx,at);return true;
+    if(!text)return false;
+    value=sdl3_init_hints::copy(text,ctx,at);return true;
 }
 inline bool SDL_GetClipboardTextValue(char * & value,das::Context * ctx,das::LineInfoArg * at) {
     value=nullptr;
     auto * text=SDL_GetClipboardText();
     std::unique_ptr<char,decltype(&SDL_free)> owner(text,SDL_free);
-    if(!text)return false;value=sdl3_init_hints::copy(text,ctx,at);return true;
+    if(!text)return false;
+    value=sdl3_init_hints::copy(text,ctx,at);return true;
 }
 inline bool SDL_GetPrimarySelectionTextValue(char * & value,das::Context * ctx,das::LineInfoArg * at) {
     value=nullptr;
     auto * text=SDL_GetPrimarySelectionText();
     std::unique_ptr<char,decltype(&SDL_free)> owner(text,SDL_free);
-    if(!text)return false;value=sdl3_init_hints::copy(text,ctx,at);return true;
+    if(!text)return false;
+    value=sdl3_init_hints::copy(text,ctx,at);return true;
 }
 inline bool SDL_GetGPUShaderEntryPointValue(SDL_GPUDevice * device,uint64_t shader,char * & value,das::Context * ctx,das::LineInfoArg * at) {
     value=SDL_GetGPUCheckedShaderEntryPoint(device,shader,ctx,at);return value!=nullptr;

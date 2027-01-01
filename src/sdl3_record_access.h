@@ -42,11 +42,13 @@ inline bool layout(SDL_Surface *s,int plane,Layout &o) {
         if(plane>0) {o.offset=p*h;o.pitch=SDL_max(p,4*cw);o.row=4*cw;o.rows=ch;}
         break;
     case SDL_PIXELFORMAT_YUY2: case SDL_PIXELFORMAT_UYVY: case SDL_PIXELFORMAT_YVYU: o.row=4*cw;break;
-    default:
+    default: {
         if(SDL_ISPIXELFORMAT_FOURCC(s->format) || s->format==SDL_PIXELFORMAT_UNKNOWN)
             return SDL_SetError("Unsupported surface plane format");
-        o.row=SDL_BYTESPERPIXEL(s->format) ? w*SDL_BYTESPERPIXEL(s->format) : (w*SDL_BITSPERPIXEL(s->format)+7)/8;
+        const uint64_t bytes=SDL_BYTESPERPIXEL(s->format);
+        o.row=bytes ? w*bytes : (w*SDL_BITSPERPIXEL(s->format)+7)/8;
         break;
+    }
     }
     if(plane>=o.planes || o.pitch<o.row || o.row>INT_MAX || o.pitch>INT_MAX || o.rows>INT_MAX)
         return SDL_SetError("Invalid surface plane or pitch");
