@@ -1,10 +1,11 @@
-# Android arm64
+# Android
 
 The core CMake target `dasSDL3` links the pinned daScript runtime and SDL 3.4.16.
-The example in `android/` builds an SDLActivity APK for `arm64-v8a`, minimum
-API 28 (Android 9), with a target SDK of 35. Its interpreter reads the packaged
-daslib and dasSDL3 script modules through SDL. Its strict AOT code is generated
-on the development computer and compiled with the Android NDK.
+The example in `android/` builds an SDLActivity APK for `arm64-v8a` phones or
+the `x86_64` emulator, minimum API 28 (Android 9), with a target SDK of 35.
+Its interpreter reads the packaged daslib and dasSDL3 script modules through
+SDL. Its strict AOT code is generated on the development computer and compiled
+with the Android NDK.
 
 Verified on 2026-11-25 on a physical Redmi Note 13 (23124RA7EO), Android 15
 (API 35), via wireless ADB. SDL selected the Android video driver and the
@@ -49,6 +50,9 @@ RSA prompt on its unlocked screen. Check that ADB lists the phone as `device`.
 
 Omit `-Run` to build the APK only. Use `-Serial <adb-serial>` to select a
 particular phone, or `-SdlSource <SDL-3.4.16-source>` to reuse a local checkout.
+`-Abi x86_64` builds for the emulator; pass the emulator's serial, such as
+`-Serial emulator-5554`. The x86_64 native build and stage directories carry
+an `-x86_64` suffix.
 The script uses the Gradle wrapper and Java sources from the same SDL release
 as the native library. It writes the signed debug APK to
 `build/android-apk/outputs/apk/debug/dasSDL3-smoke-debug.apk`.
@@ -150,11 +154,28 @@ renderer, validates the replacement's exported `paint(renderer) : bool` and
 keeps the current script on a compilation or signature error. The automatic
 `live-test` uses a separate private file.
 
+## Emulator checks
+
+The device runner takes an x86_64 emulator's serial in place of a phone's.
+Build with `-Abi x86_64 -WithImgui -WithCompanions`, install with
+`-Run -Serial emulator-5554` and run the modes as on a phone. On an emulator
+the runner leaves `microphone` out by name: the emulator has no microphone of
+its own.
+
+Every other mode passed on 2026-11-28 on an Android 16 (API 36) x86_64
+emulator at 480×800 with SwiftShader graphics. `vulkan` and `vulkan-screen`
+ran on the emulator's Vulkan driver and `camera` on its virtual camera. For
+the interactive modes, adb took the user's steps: power-key events for `lock`,
+an input method committing the UTF-8 samples, `sendevent` for the two
+`multitouch` contacts, the emulator console's `sensor set` for `sensors`, and
+taps on the permission prompts.
+
 ## Native consumers
 
 Configure the including project with the Android NDK toolchain, `arm64-v8a`
-and Release. Use `add_subdirectory(path/to/dasSDL3 dasSDL3 EXCLUDE_FROM_ALL)`
-and `target_link_libraries(main PRIVATE dasSDL3)`, as in `android/CMakeLists.txt`.
+or `x86_64`, and Release. Use
+`add_subdirectory(path/to/dasSDL3 dasSDL3 EXCLUDE_FROM_ALL)` and
+`target_link_libraries(main PRIVATE dasSDL3)`, as in `android/CMakeLists.txt`.
 Bundle the matching SDL Java classes, SDL3 shared library and C++ runtime.
 The `android-apk` install component in the example stages the required files.
 The host emitter is a dependency of this example's AOT fixture. Consumers
@@ -175,14 +196,17 @@ cmake --install build/android-consumer --strip --component consumer --prefix bui
 python tests/android/device.py --serial $serial consumer
 ```
 
-The Android CI workflow builds the full APK and this consumer with pinned
-SDK/NDK packages on Windows. Device tests use the separately connected phone.
+The Android CI workflow builds the full APK and this consumer for `arm64-v8a`
+and `x86_64` with pinned SDK/NDK packages on Windows. Device tests use the
+separately connected phone or emulator.
 
-For the selected raw API, Clang targeting Android arm64 reproduces the Linux
-registration snapshot. Android uses an unsigned 32-bit native HID character.
-To check the saved functions, types and metadata against the actual NDK:
+For the selected raw API, Clang targeting Android arm64 or x86_64 reproduces
+the Linux registration snapshot. Android arm64 uses an unsigned 32-bit native
+HID character and x86_64 a signed one. To check the saved functions, types and
+metadata against the actual NDK:
 
 ```powershell
 $llvm = "$env:ANDROID_HOME/ndk/28.2.13676358/toolchains/llvm/prebuilt/windows-x86_64"
 python tools/generate_bindings.py --check --profile linux --sdl-include "$SdlSource/include" --clang "$llvm/bin/clang.exe" --clang-arg=--target=aarch64-linux-android28 "--clang-arg=--sysroot=$llvm/sysroot"
+python tools/generate_bindings.py --check --profile linux --sdl-include "$SdlSource/include" --clang "$llvm/bin/clang.exe" --clang-arg=--target=x86_64-linux-android28 "--clang-arg=--sysroot=$llvm/sysroot"
 ```

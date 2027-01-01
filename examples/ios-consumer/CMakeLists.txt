@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.24)
 project(HelloDasSDL3 VERSION 1.0.0 LANGUAGES C CXX)
 if(NOT IOS)
-    message(FATAL_ERROR "Configure this example with the iphoneos SDK")
+    message(FATAL_ERROR "Configure this example with the iphoneos or iphonesimulator SDK")
 endif()
 
 set(DASSDL3_SOURCE_DIR "${CMAKE_CURRENT_LIST_DIR}/../.." CACHE PATH "dasSDL3 source checkout")

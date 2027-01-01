@@ -5,6 +5,7 @@
 #define SDL_MAIN_USE_CALLBACKS 1
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
+#include <TargetConditionals.h>
 #include <cerrno>
 #include <initializer_list>
 #include <cstring>
@@ -47,6 +48,30 @@ MAKE_TYPE_FACTORY(SDL_FRect, SDL_FRect);
 namespace {
 using dassdl3_mobile::BundleAccess;
 using dassdl3_mobile::BundleScripts;
+
+// Names and leaves out a check the iOS simulator cannot run.
+bool leftOut([[maybe_unused]] const char *check) {
+#if TARGET_OS_SIMULATOR
+    constexpr const char *gpu = "SDL GPU's Metal backend";
+    constexpr struct { const char *check, *needs; } deviceOnly[] = {
+        {"examples/44_gpu_render_pass.das", gpu}, {"examples/46_gpu_texture_uniform_bindings.das", gpu},
+        {"examples/48_gpu_native_graphics.das", gpu}, {"examples/49_gpu_native_compute.das", gpu},
+        {"tests/ttf_gpu.das", gpu}, {"examples/libraries/05_ttf_gpu.das", gpu},
+        {"--gpu-renderer", gpu}, {"--gpu-renderer-layout", gpu}, {"--gpu-renderer-smoke", gpu},
+        {"--camera-interpreter", "a camera"}, {"--camera-aot", "a camera"}, {"--camera-denied", "a camera"},
+        {"--microphone-interpreter", "a microphone"}, {"--microphone-aot", "a microphone"},
+        {"--microphone-denied", "a microphone"}, {"--sensors-interpreter", "motion sensors"},
+        {"--sensors-aot", "motion sensors"}, {"--sensors-live", "motion sensors"},
+        {"--multi-input-interpreter", "a multi-touch screen"}, {"--multi-input-aot", "a multi-touch screen"}};
+    for (const auto &entry : deviceOnly) {
+        if (SDL_strcmp(check, entry.check) == 0) {
+            SDL_Log("dasSDL3 %s left out in the iOS simulator: it needs %s", check, entry.needs);
+            return true;
+        }
+    }
+#endif
+    return false;
+}
 
 enum class Check { Normal, MissingAot, ReadSavedData };
 
@@ -108,6 +133,7 @@ bool run(const das::string &root, const char *path, bool aot, Check check = Chec
 SDL_AppResult runSmokeTests(const das::string &root, std::initializer_list<const char *> scripts) {
     bool passed = true;
     for (const char *script : scripts) {
+        if (leftOut(script)) continue;
         // Each script owns SDL; SDL_Quit clears these hints.
         SDL_SetHintWithPriority(SDL_HINT_RENDER_DRIVER, "metal", SDL_HINT_OVERRIDE);
         SDL_SetHintWithPriority(SDL_HINT_GPU_DRIVER, "metal", SDL_HINT_OVERRIDE);
@@ -873,6 +899,7 @@ SDL_AppResult SDL_AppInit(void **state, int argc, char **argv) {
     das::Module::Initialize();
     for (int i = 1; i < argc; ++i) {
         const auto isArg = [&](const char *arg) { return SDL_strcmp(argv[i], arg) == 0; };
+        if (leftOut(argv[i])) return SDL_APP_FAILURE;
         if (isArg("--clipboard")) {
             bool aot = false;
 #ifdef DASSDL3_IPHONE_STRICT_AOT
@@ -1013,6 +1040,7 @@ SDL_AppResult SDL_AppInit(void **state, int argc, char **argv) {
     };
     screen->passed = runFilesystem(root);
     for (const char *script : scripts) {
+        if (leftOut(script)) continue;
         // Each example owns its SDL scope; SDL_Quit also clears hints.
         SDL_SetHintWithPriority(SDL_HINT_GPU_DRIVER, "metal", SDL_HINT_OVERRIDE);
         screen->passed = run(root, script, false) && screen->passed;
@@ -1028,7 +1056,7 @@ SDL_AppResult SDL_AppInit(void **state, int argc, char **argv) {
         SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "%s", SDL_GetError());
         return SDL_APP_FAILURE;
     }
-    if (screen->passed) {
+    if (screen->passed && !leftOut("examples/48_gpu_native_graphics.das")) {
         if (!screen->startTriangle(root)) {
             SDL_LogError(SDL_LOG_CATEGORY_APPLICATION, "Triangle setup failed: %s", SDL_GetError());
             return SDL_APP_FAILURE;

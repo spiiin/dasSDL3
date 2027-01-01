@@ -26,7 +26,7 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Linux" OR ANDROID)
 endif()
 add_library(dasSDL3 STATIC module_sdl3.cpp)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux" OR ANDROID)
-    # Android arm64 reproduces the Linux snapshot with the NDK headers.
+    # Android arm64 and x86_64 reproduce the Linux snapshot with the NDK headers.
     target_compile_options(dasSDL3 PUBLIC $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti>)
     target_compile_definitions(dasSDL3 PRIVATE
         DASSDL3_TYPES_INCLUDE="generated/linux/sdl3_types.inc"
