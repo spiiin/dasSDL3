@@ -7,6 +7,8 @@ import re
 import subprocess
 import tempfile
 
+from generate_bindings import registration_parts
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -97,7 +99,7 @@ def main():
     if sorted((row[1], row[2]) for row in rows if row[0] == 'K') != sorted(spec['constants'].items()):
         raise RuntimeError('Constants differ from policy')
     outputs = {
-        'parity_functions.inc': files['registrations.inc'] + files['functions.inc'],
+        'parity_functions.inc': registration_parts(files['registrations.inc'] + files['functions.inc']),
         'parity_types.inc': files['types.inc'],
         'parity-contract.tsv': files['contract.tsv'],
         'parity-api.json': json.dumps(actual, indent=2) + '\n',
@@ -107,7 +109,8 @@ def main():
                    for name, value in outputs.items()}
         inputs = {str(path.relative_to(ROOT)).replace('\\', '/'):
                   hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
-                  for path in (Path(__file__).resolve(), ROOT / 'tools/clangbind_parity.das',
+                  for path in (Path(__file__).resolve(), ROOT / 'tools/generate_bindings.py',
+                               ROOT / 'tools/clangbind_parity.das',
                                ROOT / 'tools/bindings.json', ROOT / 'tools/api-policy.json')}
         headers = {path.name: hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
                    for path in sorted((args.sdl_include / 'SDL3').glob('*.h'))}

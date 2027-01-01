@@ -13,7 +13,7 @@ folders. Types/constants are independently emitted from libclang and policy;
 native adapters and script boost are shared. Missing/extra/duplicate exports
 or parse errors fail generation before publication.
 
-The same module_sdl3.cpp is compiled into separate baseline and cppgenbind
+The same module_sdl3*.cpp are compiled into separate baseline and cppgenbind
 executables; only one sdl3 module is registered in each process. Generated
 registration/type include overrides choose the corresponding backend.
 Native metadata compares qualifiers, arguments, side effects/unsafe flags,

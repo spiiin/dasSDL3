@@ -1,74 +1,4 @@
-#include "daScript/daScript.h"
-#include "daScript/ast/ast_handle.h"
-#include "sdl3_adapters.h"
-#include "sdl3_input.h"
-#include "sdl3_controller_events.h"
-#include "sdl3_peripherals.h"
-#include "sdl3_keyboard_mouse.h"
-#include "sdl3_joystick_gamepad.h"
-#include "sdl3_event_queue.h"
-#include "sdl3_event_lists.h"
-#include "sdl3_filesystem.h"
-#include "sdl3_iostream.h"
-#include "sdl3_storage.h"
-#include "sdl3_asyncio.h"
-#include "sdl3_event_callbacks.h"
-#include "sdl3_native_callbacks.h"
-#include "sdl3_audio.h"
-#include "sdl3_audio_devices.h"
-#include "sdl3_audio_stream_controls.h"
-#include "sdl3_audio_final.h"
-#include "sdl3_camera.h"
-#include "sdl3_synchronization.h"
-#include "sdl3_thread_atomic.h"
-#include "sdl3_process_loadso.h"
-#include "sdl3_platform_services.h"
-#include "sdl3_common_api.h"
-#include "sdl3_gl_egl.h"
-#include "sdl3_vulkan_metal.h"
-#include "sdl3_pixels.h"
-#include "sdl3_geometry.h"
-#include "sdl3_gpu.h"
-#include "sdl3_gpu_swapchain.h"
-#include "sdl3_gpu_transfer.h"
-#include "sdl3_gpu_texture_transfer.h"
-#include "sdl3_gpu_image.h"
-#include "sdl3_gpu_recording.h"
-#include "sdl3_gpu_utilities.h"
-#include "sdl3_gpu_volume.h"
-#include "sdl3_gpu_fences.h"
-#include "sdl3_gpu_native.h"
-#include "sdl3_gpu_native_data.h"
-#include "sdl3_properties.h"
-#include "sdl3_init_hints.h"
-#include "sdl3_diagnostics.h"
-#include "sdl3_video.h"
-#include "sdl3_window.h"
-#include "sdl3_window_io.h"
-#include "sdl3_renderer_primitives.h"
-#include "sdl3_renderer_state.h"
-#include "sdl3_renderer_presentation.h"
-#include "sdl3_texture_state.h"
-#include "sdl3_texture_transfer.h"
-#include "sdl3_pixel_views.h"
-#include "sdl3_renderer_yuv_blend.h"
-#include "sdl3_renderer_operations.h"
-#include "sdl3_renderer_final_api.h"
-#include "sdl3_surface_state.h"
-#include "sdl3_surface_pixels.h"
-#include "sdl3_render_surface_34.h"
-#include "sdl3_remaining_34.h"
-#include "sdl3_rect.h"
-#include "sdl3_callback_types.h"
-#ifdef DASSDL3_TYPES_INCLUDE
-#include DASSDL3_TYPES_INCLUDE
-#else
-#include "generated/sdl3_types.inc"
-#endif
-#include "sdl3_texture_load.h"
-#include "sdl3_clipboard_hittest.h"
-#include "sdl3_result_adapters.h"
-#include "generated/gpu_handle_adapters.h"
+#include "module_sdl3.h"
 #if defined(DASSDL3_TESTING) || defined(DASSDL3_IOS_SMOKE_TESTING)
 #include "../tests/filesystem_probe.h"
 #include "../tests/joystick_gamepad_probe.h"
@@ -118,39 +48,65 @@
 #include "../tests/gpu_types_probe.h"
 #include "../tests/gpu_pipeline_types_probe.h"
 #endif
-static_assert(SDL_VERSION == 3004016, "Regenerate and test bindings when updating SDL3");
 
 namespace das {
-class Module_dasSDL3 : public Module {
-public:
-    #ifdef DASSDL3_AOT_HEADER
-    ModuleAotType aotRequire(TextWriter & tw) const override {
-        tw << "#include \"" << DASSDL3_AOT_HEADER << "\"\n";
-        return ModuleAotType::cpp;
-    }
-    #endif
-    Module_dasSDL3() : Module("sdl3") {
-        ModuleLibrary lib(this);
-        lib.addBuiltInModule();
-        auto hidChar = makeType<SDL_HidChar>(lib);
-        hidChar->alias = "SDL_HidChar";
-        addAlias(hidChar);
+Module_dasSDL3::Module_dasSDL3() : Module("sdl3") {
+    ModuleLibrary lib(this);
+    lib.addBuiltInModule();
+    auto hidChar = makeType<SDL_HidChar>(lib);
+    hidChar->alias = "SDL_HidChar";
+    addAlias(hidChar);
 #if defined(SDL_PLATFORM_WIN32) || defined(SDL_PLATFORM_WINGDK)
-        addConstant(*this, "SDL_HAS_DXGI_QUERY", true);
+    addConstant(*this, "SDL_HAS_DXGI_QUERY", true);
 #else
-        addConstant(*this, "SDL_HAS_DXGI_QUERY", false);
+    addConstant(*this, "SDL_HAS_DXGI_QUERY", false);
 #endif
 #if defined(SDL_PLATFORM_WINDOWS)
-        addConstant(*this, "DASSDL3_WINDOWS", true);
+    addConstant(*this, "DASSDL3_WINDOWS", true);
 #else
-        addConstant(*this, "DASSDL3_WINDOWS", false);
+    addConstant(*this, "DASSDL3_WINDOWS", false);
 #endif
-        #include "generated/gpu_handle_registration.inc"
-        #ifdef DASSDL3_REGISTRATION_INCLUDE
-        #include DASSDL3_REGISTRATION_INCLUDE
-        #else
-        #include "generated/sdl3_functions.inc"
-        #endif
+    #include "generated/gpu_handle_registration.inc"
+    registerPart0(lib);
+    registerPart1(lib);
+    registerPart2(lib);
+    registerPart3(lib);
+    registerPart4(lib);
+    registerPart5(lib);
+    registerRendering(lib);
+    registerSystem(lib);
+    registerGpu(lib);
+    registerDevices(lib);
+    registerStorage(lib);
+    registerProbes(lib);
+    registerEvents(lib);
+    // Match the BGFX binder's promotion of small C integer arguments.
+    // Standalone/JIT resolves externs by mangled name, so keep the registry
+    // and module fingerprint consistent with the promoted public signature.
+    // daslang 0.6.5 dropped Module::cumulativeHash: the module's content hash
+    // is computed by the SDK itself (getOwnSemanticHash) and needs no help here.
+#if DAS_VERSION < 605
+    cumulativeHash = 0;
+#endif
+    for (auto & fn : functions.each()) {
+        const auto oldName = fn->getMangledName();
+        for (auto & arg : fn->arguments) {
+            if (arg->type->isSimpleType(Type::tUInt8) || arg->type->isSimpleType(Type::tUInt16))
+                arg->type->baseType = Type::tUInt;
+        }
+        const auto newName = fn->getMangledName();
+        if (oldName != newName) {
+            DAS_VERIFY(!functions.find(newName));
+            DAS_VERIFY(functions.refresh_key(hash64z(oldName.c_str()), hash64z(newName.c_str())));
+        }
+#if DAS_VERSION < 605
+        if (fn->builtIn)
+            cumulativeHash = wyhash(newName.c_str(), newName.size(), cumulativeHash);
+#endif
+    }
+}
+
+void Module_dasSDL3::registerRendering(ModuleLibrary & lib) {
         addAnnotation(new SdlPixelViewAnnotation(lib));
         addExtern<DAS_BIND_FUN(SDL_WithSurfacePixelsRGBA8)>(*this,lib,"SDL_WithSurfacePixelsRGBA8",SideEffects::worstDefault,"SDL_WithSurfacePixelsRGBA8");
         addExtern<DAS_BIND_FUN(SDL_SetPixelRGBA8)>(*this,lib,"SDL_SetPixelRGBA8",SideEffects::worstDefault,"SDL_SetPixelRGBA8");
@@ -306,6 +262,9 @@ public:
         addExtern<DAS_BIND_FUN(SDL_GetWindowPositionRef)>(*this, lib, "SDL_GetWindowPositionRef", SideEffects::worstDefault, "SDL_GetWindowPositionRef");
         addExtern<DAS_BIND_FUN(SDL_GetWindowSizeRef)>(*this, lib, "SDL_GetWindowSizeRef", SideEffects::worstDefault, "SDL_GetWindowSizeRef");
         addExtern<DAS_BIND_FUN(SDL_GetWindowSizeInPixelsRef)>(*this, lib, "SDL_GetWindowSizeInPixelsRef", SideEffects::worstDefault, "SDL_GetWindowSizeInPixelsRef");
+}
+
+void Module_dasSDL3::registerSystem(ModuleLibrary & lib) {
         addExtern<DAS_BIND_FUN(SDL_SetErrorText)>(*this, lib, "SDL_SetErrorText", SideEffects::worstDefault, "SDL_SetErrorText");
         addExtern<DAS_BIND_FUN(SDL_CreateTrayText)>(*this,lib,"SDL_CreateTrayText",SideEffects::worstDefault,"SDL_CreateTrayText");
         addExtern<DAS_BIND_FUN(SDL_MakeDialogFileFilter),SimNode_ExtFuncCallAndCopyOrMove>(*this,lib,"SDL_MakeDialogFileFilter",SideEffects::none,"SDL_MakeDialogFileFilter");
@@ -381,6 +340,9 @@ public:
         addExtern<DAS_BIND_FUN(SDLTestPropertyCleanupCount)>(*this, lib, "SDLTestPropertyCleanupCount", SideEffects::worstDefault, "SDLTestPropertyCleanupCount");
         addExtern<DAS_BIND_FUN(SDLTestPropertiesOtherThread)>(*this, lib, "SDLTestPropertiesOtherThread", SideEffects::worstDefault, "SDLTestPropertiesOtherThread");
 #endif
+}
+
+void Module_dasSDL3::registerGpu(ModuleLibrary & lib) {
         addExtern<DAS_BIND_FUN(SDL_CreateGPUDeviceDefault)>(*this, lib, "SDL_CreateGPUDeviceDefault", SideEffects::worstDefault, "SDL_CreateGPUDeviceDefault");
         addExtern<DAS_BIND_FUN(SDL_CreateGPUShaderBytes)>(*this, lib, "SDL_CreateGPUShaderBytes", SideEffects::worstDefault, "SDL_CreateGPUShaderBytes");
         addExtern<DAS_BIND_FUN(SDL_CreateGPUComputePipelineBytes)>(*this, lib, "SDL_CreateGPUComputePipelineBytes", SideEffects::worstDefault, "SDL_CreateGPUComputePipelineBytes");
@@ -518,6 +480,9 @@ public:
         addExtern<DAS_BIND_FUN(SDL_ClaimGPUWindowScoped)>(*this, lib, "SDL_ClaimGPUWindowScoped", SideEffects::worstDefault, "SDL_ClaimGPUWindowScoped");
         addExtern<DAS_BIND_FUN(SDL_ReleaseGPUWindowScoped)>(*this, lib, "SDL_ReleaseGPUWindowScoped", SideEffects::worstDefault, "SDL_ReleaseGPUWindowScoped");
         addExtern<DAS_BIND_FUN(SDL_GPUWindowClaimedBy)>(*this, lib, "SDL_GPUWindowClaimedBy", SideEffects::worstDefault, "SDL_GPUWindowClaimedBy");
+}
+
+void Module_dasSDL3::registerDevices(ModuleLibrary & lib) {
         addExtern<DAS_BIND_FUN(SDL_MakeVertex), SimNode_ExtFuncCallAndCopyOrMove>(*this, lib, "SDL_MakeVertex", SideEffects::none, "SDL_MakeVertex");
         addExtern<DAS_BIND_FUN(SDL_RenderGeometryVertices)>(*this, lib, "SDL_RenderGeometryVertices", SideEffects::worstDefault, "SDL_RenderGeometryVertices");
         addExtern<DAS_BIND_FUN(SDL_RenderGeometryIndices)>(*this, lib, "SDL_RenderGeometryIndices", SideEffects::worstDefault, "SDL_RenderGeometryIndices");
@@ -638,6 +603,9 @@ public:
         addExtern<DAS_BIND_FUN(SDL_GetAudioDeviceChannelMapCopy)>(*this,lib,"SDL_GetAudioDeviceChannelMapCopy",SideEffects::worstDefault,"SDL_GetAudioDeviceChannelMapCopy");
         addExtern<DAS_BIND_FUN(SDL_BindAudioStreamsArray)>(*this,lib,"SDL_BindAudioStreamsArray",SideEffects::worstDefault,"SDL_BindAudioStreamsArray");
         addExtern<DAS_BIND_FUN(SDL_UnbindAudioStreamsArray)>(*this,lib,"SDL_UnbindAudioStreamsArray",SideEffects::worstDefault,"SDL_UnbindAudioStreamsArray");
+}
+
+void Module_dasSDL3::registerStorage(ModuleLibrary & lib) {
         addExtern<DAS_BIND_FUN(SDL_GetAsyncIOResultRef)>(*this,lib,"SDL_GetAsyncIOResultRef",SideEffects::worstDefault,"SDL_GetAsyncIOResultRef");
         addExtern<DAS_BIND_FUN(SDL_WaitAsyncIOResultRef)>(*this,lib,"SDL_WaitAsyncIOResultRef",SideEffects::worstDefault,"SDL_WaitAsyncIOResultRef");
         addExtern<DAS_BIND_FUN(SDL_CloseAsyncIORef)>(*this,lib,"SDL_CloseAsyncIORef",SideEffects::worstDefault,"SDL_CloseAsyncIORef");
@@ -706,6 +674,9 @@ public:
         addExtern<DAS_BIND_FUN(SDL_InputWindowID)>(*this, lib, "SDL_InputWindowID", SideEffects::none, "SDL_InputWindowID")->args({"event"});
         addExtern<DAS_BIND_FUN(SDL_IsScancodeDown)>(*this, lib, "SDL_IsScancodeDown", SideEffects::worstDefault, "SDL_IsScancodeDown")->args({"scancode"});
         addExtern<DAS_BIND_FUN(SDL_GetMouseStateRef)>(*this, lib, "SDL_GetMouseStateRef", SideEffects::worstDefault, "SDL_GetMouseStateRef")->args({"x", "y"});
+}
+
+void Module_dasSDL3::registerProbes(ModuleLibrary & lib) {
 #if defined(DASSDL3_TESTING) || defined(DASSDL3_IOS_SMOKE_TESTING)
         addExtern<DAS_BIND_FUN(sdl3_test::filesystem_file)>(*this,lib,"SDLTestFilesystemFile",SideEffects::worstDefault,"sdl3_test::filesystem_file");
         addExtern<DAS_BIND_FUN(sdl3_test::filesystem_callback_address)>(*this,lib,"SDLTestFilesystemCallback",SideEffects::worstDefault,"sdl3_test::filesystem_callback_address");
@@ -922,6 +893,9 @@ public:
         addExtern<DAS_BIND_FUN(sdl3_test::watch_texture)>(*this, lib, "SDLTestWatchTexture", SideEffects::worstDefault, "sdl3_test::watch_texture");
         addExtern<DAS_BIND_FUN(sdl3_test::check_corner)>(*this, lib, "SDLTestCheckCorner", SideEffects::worstDefault, "sdl3_test::check_corner");
 #endif
+}
+
+void Module_dasSDL3::registerEvents(ModuleLibrary & lib) {
         addExtern<DAS_BIND_FUN(SDL_GetTextureSizeRef)>(*this, lib, "SDL_GetTextureSizeRef",
             SideEffects::worstDefault, "SDL_GetTextureSizeRef")->args({"texture", "w", "h"});
         addExtern<DAS_BIND_FUN(SDL_RenderTextureToRect)>(*this, lib, "SDL_RenderTextureToRect",
@@ -1009,32 +983,7 @@ public:
             SideEffects::none, "SDL_EventIsEscape")->args({"event"});
         addExtern<DAS_BIND_FUN(SDL_MakeKeyEvent), SimNode_ExtFuncCallAndCopyOrMove>(
             *this, lib, "SDL_MakeKeyEvent", SideEffects::none, "SDL_MakeKeyEvent")->args({"type", "key"});
-        // Match the BGFX binder's promotion of small C integer arguments.
-        // Standalone/JIT resolves externs by mangled name, so keep the registry
-        // and module fingerprint consistent with the promoted public signature.
-        // daslang 0.6.5 dropped Module::cumulativeHash: the module's content hash
-        // is computed by the SDK itself (getOwnSemanticHash) and needs no help here.
-#if DAS_VERSION < 605
-        cumulativeHash = 0;
-#endif
-        for (auto & fn : functions.each()) {
-            const auto oldName = fn->getMangledName();
-            for (auto & arg : fn->arguments) {
-                if (arg->type->isSimpleType(Type::tUInt8) || arg->type->isSimpleType(Type::tUInt16))
-                    arg->type->baseType = Type::tUInt;
-            }
-            const auto newName = fn->getMangledName();
-            if (oldName != newName) {
-                DAS_VERIFY(!functions.find(newName));
-                DAS_VERIFY(functions.refresh_key(hash64z(oldName.c_str()), hash64z(newName.c_str())));
-            }
-#if DAS_VERSION < 605
-            if (fn->builtIn)
-                cumulativeHash = wyhash(newName.c_str(), newName.size(), cumulativeHash);
-#endif
-        }
-    }
-};
+}
 }
 REGISTER_MODULE_IN_NAMESPACE(Module_dasSDL3, das);
 

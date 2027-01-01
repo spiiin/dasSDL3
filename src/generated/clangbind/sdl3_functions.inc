@@ -1,3 +1,4 @@
+#if !defined(DASSDL3_REGISTRATION_PART) || DASSDL3_REGISTRATION_PART == 0
 addAnnotation(new DummyTypeAnnotation("SDL_Window", "SDL_Window", 1, 1));
 addAnnotation(new DummyTypeAnnotation("SDL_Renderer", "SDL_Renderer", 1, 1));
 addAnnotation(new DummyTypeAnnotation("SDL_Surface", "SDL_Surface", 1, 1));
@@ -604,6 +605,8 @@ static_assert(static_cast<uint32_t>(SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK) == static
 addConstant(*this, "SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK", static_cast<uint32_t>(0xffffffffULL));
 static_assert(static_cast<uint32_t>(SDL_GPU_COLORCOMPONENT_R) == static_cast<uint32_t>(0x1ULL));
 addConstant(*this, "SDL_GPU_COLORCOMPONENT_R", static_cast<uint32_t>(0x1ULL));
+#endif
+#if !defined(DASSDL3_REGISTRATION_PART) || DASSDL3_REGISTRATION_PART == 1
 static_assert(static_cast<uint32_t>(SDL_GPU_COLORCOMPONENT_G) == static_cast<uint32_t>(0x2ULL));
 addConstant(*this, "SDL_GPU_COLORCOMPONENT_G", static_cast<uint32_t>(0x2ULL));
 static_assert(static_cast<uint32_t>(SDL_GPU_COLORCOMPONENT_B) == static_cast<uint32_t>(0x4ULL));
@@ -1450,6 +1453,8 @@ static_assert(static_cast<uint32_t>(SDL_BUTTON_X2) == static_cast<uint32_t>(0x5U
 addConstant(*this, "SDL_BUTTON_X2", static_cast<uint32_t>(0x5ULL));
 static_assert(static_cast<uint32_t>(SDL_BUTTON_X1MASK) == static_cast<uint32_t>(0x8ULL));
 addConstant(*this, "SDL_BUTTON_X1MASK", static_cast<uint32_t>(0x8ULL));
+#endif
+#if !defined(DASSDL3_REGISTRATION_PART) || DASSDL3_REGISTRATION_PART == 2
 static_assert(static_cast<uint32_t>(SDL_BUTTON_X2MASK) == static_cast<uint32_t>(0x10ULL));
 addConstant(*this, "SDL_BUTTON_X2MASK", static_cast<uint32_t>(0x10ULL));
 static_assert(static_cast<uint32_t>(SDL_HAT_CENTERED) == static_cast<uint32_t>(0x0ULL));
@@ -1928,6 +1933,8 @@ addConstant(*this, "SDL_PROP_RENDERER_CREATE_GPU_SHADERS_DXIL_BOOLEAN", static_c
 addConstant(*this, "SDL_PROP_RENDERER_CREATE_GPU_SHADERS_MSL_BOOLEAN", static_cast<const char *>(SDL_PROP_RENDERER_CREATE_GPU_SHADERS_MSL_BOOLEAN));
 addConstant(*this, "SDL_PROP_RENDERER_CREATE_GPU_SHADERS_SPIRV_BOOLEAN", static_cast<const char *>(SDL_PROP_RENDERER_CREATE_GPU_SHADERS_SPIRV_BOOLEAN));
 addConstant(*this, "SDL_PROP_RENDERER_CREATE_NAME_STRING", static_cast<const char *>(SDL_PROP_RENDERER_CREATE_NAME_STRING));
+#endif
+#if !defined(DASSDL3_REGISTRATION_PART) || DASSDL3_REGISTRATION_PART == 3
 addConstant(*this, "SDL_PROP_RENDERER_CREATE_OUTPUT_COLORSPACE_NUMBER", static_cast<const char *>(SDL_PROP_RENDERER_CREATE_OUTPUT_COLORSPACE_NUMBER));
 addConstant(*this, "SDL_PROP_RENDERER_CREATE_PRESENT_VSYNC_NUMBER", static_cast<const char *>(SDL_PROP_RENDERER_CREATE_PRESENT_VSYNC_NUMBER));
 addConstant(*this, "SDL_PROP_RENDERER_CREATE_SURFACE_POINTER", static_cast<const char *>(SDL_PROP_RENDERER_CREATE_SURFACE_POINTER));
@@ -2979,6 +2986,8 @@ makeExtern<decltype(&SDL_SetAudioPostmixCallback), SDL_SetAudioPostmixCallback, 
 	makeExtern< bool (*)(const struct SDL_Rect *,int *,int *,int *,int *) , SDL_GetRectAndLineIntersection , SimNode_ExtFuncCall >(lib,"SDL_GetRectAndLineIntersection","SDL_GetRectAndLineIntersection")
 		->args({"rect","X1","Y1","X2","Y2"})
 		->addToModule(*this, SideEffects::worstDefault);
+#endif
+#if !defined(DASSDL3_REGISTRATION_PART) || DASSDL3_REGISTRATION_PART == 4
 // from SDL3/SDL_rect.h:331:23
 	makeExtern< bool (*)(const struct SDL_FPoint *,const struct SDL_FRect *) , SDL_PointInRectFloat , SimNode_ExtFuncCall >(lib,"SDL_PointInRectFloat","SDL_PointInRectFloat")
 		->args({"p","r"})
@@ -4584,6 +4593,8 @@ makeExtern<decltype(&SDL_SetRelativeMouseTransform), SDL_SetRelativeMouseTransfo
 	makeExtern< struct SDL_Cursor * (*)(const unsigned char *,const unsigned char *,int,int,int,int) , SDL_CreateCursor , SimNode_ExtFuncCall >(lib,"SDL_CreateCursor","SDL_CreateCursor")
 		->args({"data","mask","w","h","hot_x","hot_y"})
 		->addToModule(*this, SideEffects::worstDefault);
+#endif
+#if !defined(DASSDL3_REGISTRATION_PART) || DASSDL3_REGISTRATION_PART == 5
 // from SDL3/SDL_mouse.h:622:42
 	makeExtern< struct SDL_Cursor * (*)(struct SDL_Surface *,int,int) , SDL_CreateColorCursor , SimNode_ExtFuncCall >(lib,"SDL_CreateColorCursor","SDL_CreateColorCursor")
 		->args({"surface","hot_x","hot_y"})
@@ -6164,3 +6175,4 @@ makeExtern<decltype(&SDL_Vulkan_GetVkGetInstanceProcAddr), SDL_Vulkan_GetVkGetIn
 	makeExtern< bool (*)(struct VkInstance_T *,struct VkPhysicalDevice_T *,unsigned int) , SDL_Vulkan_GetPresentationSupport , SimNode_ExtFuncCall >(lib,"SDL_Vulkan_GetPresentationSupport","SDL_Vulkan_GetPresentationSupport")
 		->args({"instance","physicalDevice","queueFamilyIndex"})
 		->addToModule(*this, SideEffects::worstDefault);
+#endif
