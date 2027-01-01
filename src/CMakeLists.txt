@@ -84,8 +84,10 @@ if(DASSDL3_BUILD_ANDROID_AOT_TOOL)
         target_compile_definitions(dasSDL3 PRIVATE DASSDL3_AOT_HEADER="sdl3_aot.h")
     endif()
     add_executable(dasSDL3_android_aot_tool "${PROJECT_SOURCE_DIR}/tests/clangbind_parity/aot_tool.cpp")
-    target_link_libraries(dasSDL3_android_aot_tool PRIVATE dasSDL3)
+    target_link_libraries(dasSDL3_android_aot_tool PRIVATE
+        dasSDL3 ${DASSDL3_DASCRIPT_MODULES})
     target_compile_definitions(dasSDL3_android_aot_tool PRIVATE
+        DASSDL3_AOT_DASCRIPT_MODULES=1
         DASSDL3_DAS_ROOT="${PROJECT_SOURCE_DIR}/third_party/daScript"
         DASSDL3_MODULE_ROOT="${PROJECT_SOURCE_DIR}/dassdl3")
     foreach(feature IMAGE TTF NET MIXER SOUND)

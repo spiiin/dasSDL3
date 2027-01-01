@@ -30,6 +30,10 @@ DECLARE_MODULE(Module_dasIMGUI);
 DECLARE_MODULE(Module_imgui_sdl3);
 DECLARE_MODULE(Module_LiveHost);
 #endif
+#ifdef DASSDL3_AOT_DASCRIPT_MODULES
+// Every daScript module the build enables, as daScript's CMake lists them.
+#include "modules/external_declare.inc"
+#endif
 using namespace das;
 
 static int generate(const char *input, const char *output) {
@@ -155,6 +159,11 @@ int main(int argc, char **argv) {
     if (argc != 3 && (argc != 5 || std::string(argv[3]) != "--sdl-enum-profile")) return 7;
     setDasRoot(DASSDL3_DAS_ROOT);
     NEED_ALL_DEFAULT_MODULES;
+#ifdef DASSDL3_AOT_DASCRIPT_MODULES
+    // daslang's built-in modules beyond the default ones.
+    register_builtin_modules();
+#include "modules/external_pull.inc"
+#endif
     NEED_MODULE(Module_dasSDL3);
 #ifdef DASSDL3_WITH_MIXER
     NEED_MODULE(Module_sdl3_mixer);
