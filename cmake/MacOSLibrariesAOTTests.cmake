@@ -50,23 +50,24 @@ endif()
 if(DASSDL3_WITH_IMGUI)
     foreach(kind tool runner)
         target_include_directories(dasSDL3_macos_libraries_aot_${kind} PRIVATE
-            "${PROJECT_SOURCE_DIR}/third_party/daScript/modules/dasLiveHost/src")
+            "${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/dasLiveHost/src")
         target_compile_definitions(dasSDL3_macos_libraries_aot_${kind} PRIVATE
             IMGUI_DISABLE_OBSOLETE_FUNCTIONS=1 IMGUI_ENABLE_FREETYPE=1 IMGUI_USE_WCHAR32=1)
     endforeach()
     target_compile_options(dasSDL3_macos_libraries_aot_runner PRIVATE
         -include "${PROJECT_SOURCE_DIR}/src/libraries/imgui_aot_compat.h")
     list(APPEND _library_scripts examples/libraries/01_imgui tests/imgui_lifetimes tests/imgui_widgets)
+    file(RELATIVE_PATH _das "${PROJECT_SOURCE_DIR}" "${DASSDL3_DASCRIPT_SOURCE_DIR}")
     list(APPEND _library_modules dassdl3/sdl3_imgui dassdl3/sdl3_imgui_widgets
-        third_party/daScript/modules/dasImgui/widgets/imgui_boost_runtime
-        third_party/daScript/modules/dasImgui/widgets/imgui_widgets_builtin
-        third_party/daScript/modules/dasImgui/widgets/imgui_containers_builtin
-        third_party/daScript/modules/dasImgui/widgets/imgui_theme_daslang
-        third_party/daScript/modules/dasLiveHost/live/live_commands
-        third_party/daScript/modules/dasLiveHost/live/live_vars
-        third_party/daScript/daslib/json third_party/daScript/daslib/json_boost
-        third_party/daScript/daslib/archive third_party/daScript/daslib/coroutines
-        third_party/daScript/daslib/async_boost)
+        ${_das}/modules/dasImgui/widgets/imgui_boost_runtime
+        ${_das}/modules/dasImgui/widgets/imgui_widgets_builtin
+        ${_das}/modules/dasImgui/widgets/imgui_containers_builtin
+        ${_das}/modules/dasImgui/widgets/imgui_theme_daslang
+        ${_das}/modules/dasLiveHost/live/live_commands
+        ${_das}/modules/dasLiveHost/live/live_vars
+        ${_das}/daslib/json ${_das}/daslib/json_boost
+        ${_das}/daslib/archive ${_das}/daslib/coroutines
+        ${_das}/daslib/async_boost)
 endif()
 # Follow the shared boost imports; generic inlining does not replace module AOT.
 set(_pending_modules ${_library_modules} ${_library_scripts})
@@ -88,9 +89,9 @@ while(_pending_modules)
     endforeach()
 endwhile()
 file(GLOB_RECURSE _library_aot_dependencies CONFIGURE_DEPENDS
-    "${PROJECT_SOURCE_DIR}/dassdl3/*.das" "${PROJECT_SOURCE_DIR}/third_party/daScript/daslib/*.das"
-    "${PROJECT_SOURCE_DIR}/third_party/daScript/modules/dasImgui/widgets/*.das"
-    "${PROJECT_SOURCE_DIR}/third_party/daScript/modules/dasLiveHost/live/*.das")
+    "${PROJECT_SOURCE_DIR}/dassdl3/*.das" "${DASSDL3_DASCRIPT_SOURCE_DIR}/daslib/*.das"
+    "${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/dasImgui/widgets/*.das"
+    "${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/dasLiveHost/live/*.das")
 set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${_library_aot_dependencies})
 foreach(script IN LISTS _library_scripts _library_modules)
     string(REPLACE "/" "_" name "${script}")

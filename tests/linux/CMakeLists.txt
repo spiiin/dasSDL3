@@ -4,7 +4,7 @@ target_compile_definitions(dasSDL3 PRIVATE DASSDL3_AOT_HEADER="${CMAKE_CURRENT_S
 add_executable(linux_aot_tool ../clangbind_parity/aot_tool.cpp)
 target_link_libraries(linux_aot_tool PRIVATE dasSDL3)
 target_compile_definitions(linux_aot_tool PRIVATE
-    DASSDL3_DAS_ROOT="${ROOT}/third_party/daScript" DASSDL3_MODULE_ROOT="${ROOT}/dassdl3")
+    DASSDL3_DAS_ROOT="${DASSDL3_DASCRIPT_SOURCE_DIR}" DASSDL3_MODULE_ROOT="${ROOT}/dassdl3")
 set(_scripts tests/linux/portability tests/peripherals)
 set(_modules dassdl3/sdl3_result dassdl3/sdl3_boost dassdl3/sdl3_init_boost
     dassdl3/sdl3_peripherals_boost dassdl3/sdl3_platform_services)
@@ -22,7 +22,7 @@ add_executable(linux_missing_aot ../clangbind_parity/aot_runner.cpp)
 foreach(target linux_aot_runner linux_missing_aot)
     target_link_libraries(${target} PRIVATE dasSDL3)
     target_compile_definitions(${target} PRIVATE
-        DASSDL3_DAS_ROOT="${ROOT}/third_party/daScript" DASSDL3_MODULE_ROOT="${ROOT}/dassdl3")
+        DASSDL3_DAS_ROOT="${DASSDL3_DASCRIPT_SOURCE_DIR}" DASSDL3_MODULE_ROOT="${ROOT}/dassdl3")
 endforeach()
 foreach(script IN LISTS _scripts)
     get_filename_component(name "${script}" NAME)
@@ -39,6 +39,6 @@ set_tests_properties(linux_portability PROPERTIES TIMEOUT 30 LABELS linux-core)
 add_executable(linux_allocator_test allocator.cpp)
 target_link_libraries(linux_allocator_test PRIVATE dasSDL3)
 target_include_directories(linux_allocator_test PRIVATE
-    "${ROOT}/third_party/daScript/modules/dasVulkan/vendor/Vulkan-Headers/include")
+    "${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/dasVulkan/vendor/Vulkan-Headers/include")
 add_test(NAME linux_allocator COMMAND linux_allocator_test)
 set_tests_properties(linux_allocator PROPERTIES TIMEOUT 30 LABELS linux-core)

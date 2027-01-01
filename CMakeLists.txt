@@ -75,7 +75,11 @@ endif()
 if(DASSDL3_WITH_IMGUI AND (IOS OR ANDROID))
     set(DAS_LIVE_HOST_DISABLED OFF)
 endif()
-add_subdirectory(third_party/daScript EXCLUDE_FROM_ALL)
+set(DASSDL3_DASCRIPT_SOURCE_DIR
+    "${CMAKE_CURRENT_SOURCE_DIR}/third_party/daScript"
+    CACHE PATH "daScript source checkout")
+add_subdirectory("${DASSDL3_DASCRIPT_SOURCE_DIR}" third_party/daScript
+    EXCLUDE_FROM_ALL)
 if(IOS OR ANDROID)
     if(CMAKE_GENERATOR STREQUAL "Xcode")
         # Xcode enables these diagnostics even though Ninja does not.
@@ -88,20 +92,29 @@ if(IOS OR ANDROID)
     endif()
     # daScript normally puts these archives in the shared source checkout.
     # Keep mobile objects out of the SDK used by the host AOT emitter.
-    foreach(target libDaScript libDaScript_runtime libUriParser
-            libDasModuleLiveHost libDasModuleMinfft libDasModuleUnitTest)
-        if(TARGET ${target})
-            set_target_properties(${target} PROPERTIES
-                ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
-        endif()
-    endforeach()
+    function(dassdl3_mobile_archives directory)
+        get_property(targets DIRECTORY "${directory}"
+            PROPERTY BUILDSYSTEM_TARGETS)
+        foreach(target IN LISTS targets)
+            get_target_property(type ${target} TYPE)
+            if(type STREQUAL "STATIC_LIBRARY")
+                set_target_properties(${target} PROPERTIES
+                    ARCHIVE_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/lib")
+            endif()
+        endforeach()
+        get_property(children DIRECTORY "${directory}" PROPERTY SUBDIRECTORIES)
+        foreach(child IN LISTS children)
+            dassdl3_mobile_archives("${child}")
+        endforeach()
+    endfunction()
+    dassdl3_mobile_archives("${DASSDL3_DASCRIPT_SOURCE_DIR}")
 endif()
 if(MSVC)
     # MSVC 19.38 diagnoses intentional assignments in upstream's type inference.
     # Keep upstream /WX, suppress only this warning in the affected translation unit.
     set_source_files_properties(
-        "${CMAKE_CURRENT_SOURCE_DIR}/third_party/daScript/src/ast/ast_infer_type.cpp"
-        DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/third_party/daScript"
+        "${DASSDL3_DASCRIPT_SOURCE_DIR}/src/ast/ast_infer_type.cpp"
+        DIRECTORY "${DASSDL3_DASCRIPT_SOURCE_DIR}"
         PROPERTIES COMPILE_OPTIONS /wd4706)
 endif()
 

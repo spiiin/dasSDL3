@@ -1,21 +1,22 @@
 # Isolated AOT target: compile only the shader DSL and its runtime dependencies.
+file(RELATIVE_PATH _dsl_das "${ROOT}" "${DAS}")
 file(GLOB _dsl_boost_deps "${ROOT}/dassdl3/*.das")
-file(GLOB _dsl_spirv_deps "${ROOT}/third_party/daScript/modules/dasSpirv/spirv/*.das")
+file(GLOB _dsl_spirv_deps "${DAS}/modules/dasSpirv/spirv/*.das")
 file(GLOB _dsl_example_deps "${ROOT}/examples/gpu_dsl/*.das")
 file(GLOB _dsl_test_deps "${ROOT}/tests/shader_dsl*.das")
 set(_dsl_scripts tests/shader_dsl_resources tests/shader_dsl_storage tests/shader_dsl_resource_gpu
     tests/shader_dsl_resource_shaders tests/shader_dsl_resource_pixels
     dassdl3/sdl3_shader_resources dassdl3/sdl3_shader_storage dassdl3/sdl3_shader_storage_spirv
-    third_party/daScript/modules/dasSpirv/spirv/spirv_dis
-    third_party/daScript/modules/dasSpirv/spirv/spirv_builder
-    third_party/daScript/modules/dasSpirv/spirv/spirv_builtins
-    third_party/daScript/modules/dasSpirv/spirv/spirv_grammar tests/shader_dsl_compute examples/gpu_dsl/04_compute examples/gpu_dsl/compute_shaders
+    ${_dsl_das}/modules/dasSpirv/spirv/spirv_dis
+    ${_dsl_das}/modules/dasSpirv/spirv/spirv_builder
+    ${_dsl_das}/modules/dasSpirv/spirv/spirv_builtins
+    ${_dsl_das}/modules/dasSpirv/spirv/spirv_grammar tests/shader_dsl_compute examples/gpu_dsl/04_compute examples/gpu_dsl/compute_shaders
     examples/gpu_dsl/compute_support dassdl3/sdl3_shader_compute tests/shader_dsl_uniforms tests/shader_dsl_uniform_pixels tests/shader_dsl_uniform_gpu
     examples/gpu_dsl/uniform_shaders examples/gpu_dsl/03_uniforms dassdl3/sdl3_shader_uniforms tests/shader_dsl_texture tests/shader_dsl_texture_pixels examples/gpu_dsl/texture_shaders
     examples/gpu_dsl/texture_support examples/gpu_dsl/02_texture tests/shader_dsl tests/shader_dsl_pixels examples/gpu_dsl/dsl_shaders examples/gpu_dsl/01_triangle
     dassdl3/sdl3_shader_dsl dassdl3/sdl3_result dassdl3/sdl3_boost dassdl3/sdl3_gpu_boost
     dassdl3/sdl3_gpu_result dassdl3/sdl3_gpu_shader_boost dassdl3/sdl3_gpu_native_boost
-    third_party/daScript/modules/dasSpirv/spirv/spirv_reflect third_party/daScript/daslib/shader_lingua_franca)
+    ${_dsl_das}/modules/dasSpirv/spirv/spirv_reflect ${_dsl_das}/daslib/shader_lingua_franca)
 if(DASSDL3_TEST_SHADERCROSS)
     list(APPEND _dsl_scripts tests/shader_dsl_resource_gpu_cross tests/shader_dsl_compute_cross tests/shader_dsl_uniform_gpu_cross tests/shader_dsl_texture_cross tests/shader_dsl_cross dassdl3/sdl3_shader_dsl_cross dassdl3/sdl3_shadercross_boost)
 endif()
@@ -52,7 +53,7 @@ list(APPEND _dsl_scripts
     dassdl3/sdl3_gpu_sampler_boost)
 file(GLOB_RECURSE _dsl_gpu_deps "${ROOT}/examples/gpu_port_bgfx/*.das" "${ROOT}/tests/bgfx*.das")
 list(APPEND _dsl_scripts
-    third_party/daScript/daslib/math_bits third_party/daScript/daslib/math_boost
+    ${_dsl_das}/daslib/math_bits ${_dsl_das}/daslib/math_boost
     examples/gpu_port_bgfx/common/port_geometry examples/gpu_port_bgfx/example_08_lod/lod_app examples/gpu_port_bgfx/common/stencil/stencil_support
     examples/gpu_port_bgfx/common/stencil/stencil_scene_support examples/gpu_port_bgfx/common/stencil/shaders/stencil_scene_shaders examples/gpu_port_bgfx/example_09_stencil/stencil_app examples/gpu_port_bgfx/example_10_shadowvolumes/shadowvolumes_geometry examples/gpu_port_bgfx/example_10_shadowvolumes/shadowvolumes_app
     examples/gpu_port_bgfx/example_08_lod/shaders/lod_shaders examples/gpu_port_bgfx/common/stencil/shaders/stencil_shaders examples/gpu_port_bgfx/example_10_shadowvolumes/shaders/shadowvolume_shaders

@@ -158,7 +158,11 @@ and `target_link_libraries(main PRIVATE dasSDL3)`, as in `android/CMakeLists.txt
 Bundle the matching SDL Java classes, SDL3 shared library and C++ runtime.
 The `android-apk` install component in the example stages the required files.
 The host emitter is a dependency of this example's AOT fixture. Consumers
-linking just the core library can build it directly.
+linking just the core library can build it directly. To build against
+another daScript checkout, pass the same
+`-DDASSDL3_DASCRIPT_SOURCE_DIR=<checkout>` to the host emitter's build and
+to the including project; the staged script library then comes from that
+checkout.
 
 `examples/android-consumer` is a separate CMake project with its own native
 executable and script. It embeds daScript, checks the exported entry's strict

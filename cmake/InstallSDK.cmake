@@ -50,18 +50,18 @@ install(DIRECTORY src/ DESTINATION include/dasSDL3 COMPONENT dasSDL3SDK
 install(DIRECTORY src/generated/${_sdk_types}/ DESTINATION include/dasSDL3/generated/${_sdk_types}
     COMPONENT dasSDL3SDK FILES_MATCHING PATTERN "sdl3_types.inc")
 install(FILES src/generated/gpu_handle_adapters.h src/generated/gpu_handle_types.h DESTINATION include/dasSDL3/generated COMPONENT dasSDL3SDK)
-install(DIRECTORY third_party/daScript/include/ DESTINATION include COMPONENT dasSDL3SDK
+install(DIRECTORY "${DASSDL3_DASCRIPT_SOURCE_DIR}/include/" DESTINATION include COMPONENT dasSDL3SDK
     FILES_MATCHING PATTERN "*.h" PATTERN "*.inc")
 install(DIRECTORY "${CMAKE_BINARY_DIR}/third_party/daScript/include/modules/"
     DESTINATION include/modules COMPONENT dasSDL3SDK FILES_MATCHING PATTERN "*.inc")
-install(DIRECTORY third_party/daScript/3rdparty/fmt/include/ DESTINATION include COMPONENT dasSDL3SDK)
-install(DIRECTORY third_party/daScript/3rdparty/uriparser/include/ DESTINATION include COMPONENT dasSDL3SDK)
+install(DIRECTORY "${DASSDL3_DASCRIPT_SOURCE_DIR}/3rdparty/fmt/include/" DESTINATION include COMPONENT dasSDL3SDK)
+install(DIRECTORY "${DASSDL3_DASCRIPT_SOURCE_DIR}/3rdparty/uriparser/include/" DESTINATION include COMPONENT dasSDL3SDK)
 install(DIRECTORY "${sdl3_SOURCE_DIR}/include/SDL3" DESTINATION include COMPONENT dasSDL3SDK FILES_MATCHING PATTERN "*.h")
 install(DIRECTORY dassdl3/ DESTINATION share/dasSDL3/dassdl3 COMPONENT dasSDL3SDK
     FILES_MATCHING PATTERN "*.das" PATTERN "sdl3_image*" EXCLUDE PATTERN "sdl3_ttf*" EXCLUDE
     PATTERN "sdl3_net*" EXCLUDE PATTERN "sdl3_mixer*" EXCLUDE PATTERN "sdl3_sound*" EXCLUDE
     PATTERN "sdl3_shadercross*" EXCLUDE PATTERN "imgui*" EXCLUDE)
-install(DIRECTORY third_party/daScript/daslib/ DESTINATION share/dasSDL3/dascript/daslib
+install(DIRECTORY "${DASSDL3_DASCRIPT_SOURCE_DIR}/daslib/" DESTINATION share/dasSDL3/dascript/daslib
     COMPONENT dasSDL3SDK FILES_MATCHING PATTERN "*.das")
 configure_package_config_file(cmake/dasSDL3Config.cmake.in "${CMAKE_BINARY_DIR}/dasSDL3Config.cmake"
     INSTALL_DESTINATION lib/cmake/dasSDL3)
@@ -71,24 +71,24 @@ install(FILES "${CMAKE_BINARY_DIR}/dasSDL3Config.cmake" "${CMAKE_BINARY_DIR}/das
     cmake/dasSDL3AOT.cmake DESTINATION lib/cmake/dasSDL3 COMPONENT dasSDL3SDK)
 install(DIRECTORY examples/sdk-consumer/ DESTINATION share/dasSDL3/examples/sdk-consumer COMPONENT dasSDL3SDK)
 install(FILES docs/sdk.md DESTINATION share/dasSDL3 COMPONENT dasSDL3SDK)
-install(FILES third_party/daScript/LICENSE DESTINATION share/dasSDL3/licenses/daScript COMPONENT dasSDL3SDK)
+install(FILES "${DASSDL3_DASCRIPT_SOURCE_DIR}/LICENSE" DESTINATION share/dasSDL3/licenses/daScript COMPONENT dasSDL3SDK)
 install(FILES "${sdl3_SOURCE_DIR}/LICENSE.txt" DESTINATION share/dasSDL3/licenses/SDL COMPONENT dasSDL3SDK)
 foreach(pair "fmt/LICENSE" "uriparser/COPYING")
     get_filename_component(folder "${pair}" DIRECTORY)
-    install(FILES "third_party/daScript/3rdparty/${pair}" DESTINATION "share/dasSDL3/licenses/${folder}" COMPONENT dasSDL3SDK)
+    install(FILES "${DASSDL3_DASCRIPT_SOURCE_DIR}/3rdparty/${pair}" DESTINATION "share/dasSDL3/licenses/${folder}" COMPONENT dasSDL3SDK)
 endforeach()
 
-install(FILES third_party/daScript/THIRD_PARTY_NOTICES.md DESTINATION share/dasSDL3/licenses/daScript COMPONENT dasSDL3SDK)
+install(FILES "${DASSDL3_DASCRIPT_SOURCE_DIR}/THIRD_PARTY_NOTICES.md" DESTINATION share/dasSDL3/licenses/daScript COMPONENT dasSDL3SDK)
 foreach(folder dag_noise vecmath fast_float)
-    install(FILES "third_party/daScript/include/${folder}/LICENSE" DESTINATION "share/dasSDL3/licenses/${folder}" COMPONENT dasSDL3SDK)
+    install(FILES "${DASSDL3_DASCRIPT_SOURCE_DIR}/include/${folder}/LICENSE" DESTINATION "share/dasSDL3/licenses/${folder}" COMPONENT dasSDL3SDK)
 endforeach()
-install(FILES third_party/daScript/src/misc/LUAU.LICENSE DESTINATION share/dasSDL3/licenses COMPONENT dasSDL3SDK)
+install(FILES "${DASSDL3_DASCRIPT_SOURCE_DIR}/src/misc/LUAU.LICENSE" DESTINATION share/dasSDL3/licenses COMPONENT dasSDL3SDK)
 
 # Pure daScript shader compiler; no Vulkan SDK or native compiler library.
-install(DIRECTORY third_party/daScript/modules/dasSpirv/spirv/
+install(DIRECTORY "${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/dasSpirv/spirv/"
     DESTINATION share/dasSDL3/dascript/modules/dasSpirv/spirv COMPONENT dasSDL3SDK
     FILES_MATCHING PATTERN "*.das")
-install(FILES third_party/daScript/modules/dasSpirv/.das_module
+install(FILES "${DASSDL3_DASCRIPT_SOURCE_DIR}/modules/dasSpirv/.das_module"
     DESTINATION share/dasSDL3/dascript/modules/dasSpirv COMPONENT dasSDL3SDK)
 
 # Curated notices also cover bundled SDL components and project code.
