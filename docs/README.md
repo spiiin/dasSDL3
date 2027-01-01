@@ -9,7 +9,7 @@ error and platform limitations.
 - [Examples](../examples/README.md)
 - [Installed core SDK](sdk.md)
 - [iPhone Metal smoke test](ios.md)
-- [Android arm64 source build and device test](android.md)
+- [Android arm64 and x86_64 source build, device and emulator test](android.md)
 - [Local daspkg core package](daspkg.md)
 - [dasSDL3 Web examples](../web/README.md)
 - [Remaining work](full-binding-roadmap.md)

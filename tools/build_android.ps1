@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)] [string]$AotTool,
+    [ValidateSet('arm64-v8a', 'x86_64')] [string]$Abi = 'arm64-v8a',
     [string]$SdlSource,
     [string]$AndroidSdk = $env:ANDROID_HOME,
     [string]$JavaHome = $env:JAVA_HOME,
@@ -15,6 +16,7 @@ $native = "$root/build/android-native"
 $stage = "$root/build/android-stage"
 if ($WithImgui) { $stage = "$root/build/android-stage-imgui" }
 if ($WithCompanions) { $stage += "-companions" }
+if ($Abi -ne 'arm64-v8a') { $native += "-$Abi"; $stage += "-$Abi" }
 if (!$AndroidSdk) { $AndroidSdk = "$env:LOCALAPPDATA/Android/Sdk" }
 if (!$JavaHome) { $JavaHome = "$env:ProgramFiles/Android/Android Studio/jbr" }
 $env:ANDROID_HOME = (Resolve-Path $AndroidSdk).Path
@@ -32,7 +34,7 @@ $sourceOverride = ''
 if ($SdlSource) { $sourceOverride = (Resolve-Path $SdlSource).Path }
 Invoke-Checked "$bin/cmake.exe" @('-S', "$root/android", '-B', $native, '-G', 'Ninja',
     "-DCMAKE_MAKE_PROGRAM=$bin/ninja.exe", "-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake",
-    '-DANDROID_ABI=arm64-v8a', '-DANDROID_PLATFORM=android-28', '-DANDROID_STL=c++_shared',
+    "-DANDROID_ABI=$Abi", '-DANDROID_PLATFORM=android-28', '-DANDROID_STL=c++_shared',
     '-DCMAKE_BUILD_TYPE=Release', "-DDASSDL3_WITH_IMGUI=$([int]$WithImgui.IsPresent)",
     "-DDASSDL3_HOST_AOT_TOOL=$tool", "-DFETCHCONTENT_SOURCE_DIR_SDL3=$sourceOverride"
     foreach ($feature in 'IMAGE', 'TTF', 'NET', 'MIXER', 'SOUND') {
@@ -41,7 +43,7 @@ Invoke-Checked "$bin/cmake.exe" @('-S', "$root/android", '-B', $native, '-G', 'N
 Invoke-Checked "$bin/cmake.exe" @('--build', $native, '--target', 'main', '--parallel', '6')
 Invoke-Checked "$bin/cmake.exe" @('--install', $native, '--strip', '--component', 'android-apk', '--prefix', $stage)
 if (!$SdlSource) { $SdlSource = "$native/_deps/sdl3-src" }
-Invoke-Checked "$SdlSource/android-project/gradlew.bat" @('-p', "$root/android", "-PnativeStage=$stage", 'assembleDebug')
+Invoke-Checked "$SdlSource/android-project/gradlew.bat" @('-p', "$root/android", "-PnativeStage=$stage", "-PnativeAbi=$Abi", 'assembleDebug')
 $apk = (Get-Item "$root/build/android-apk/outputs/apk/debug/*.apk").FullName
 Write-Host "Android smoke APK: $apk"
 if (!$Run) { return }

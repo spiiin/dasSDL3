@@ -3,6 +3,7 @@ plugins {
 }
 
 def stage = file(findProperty('nativeStage') ?: '../build/android-stage')
+def abi = findProperty('nativeAbi') ?: 'arm64-v8a'
 layout.buildDirectory.set(file('../build/android-apk'))
 android {
     namespace 'org.dassdl3.smoke'
@@ -27,7 +28,7 @@ android {
 tasks.named('preBuild') {
     doFirst {
         for (path in ['java/org/libsdl/app/SDLActivity.java', 'assets/app/android/smoke.das',
-                      'jniLibs/arm64-v8a/libmain.so', 'jniLibs/arm64-v8a/libSDL3.so']) {
+                      "jniLibs/${abi}/libmain.so", "jniLibs/${abi}/libSDL3.so"]) {
             if (!new File(stage, path).isFile()) {
                 throw new GradleException("Missing ${path} in ${stage}. Install the android-apk CMake component first.")
             }

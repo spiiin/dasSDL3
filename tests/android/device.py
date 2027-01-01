@@ -9,6 +9,8 @@ from pathlib import Path
 
 PACKAGE = "org.dassdl3.smoke"
 ACTIVITY = PACKAGE + "/.SmokeActivity"
+# Hardware the x86_64 emulator lacks, by the mode needing it.
+EMULATOR_LACKS = {"microphone": "a microphone of its own"}
 
 
 class Device:
@@ -134,8 +136,12 @@ def main():
                                                      "camera", "microphone", "camera-denied", "microphone-denied", "consumer"))
     args = parser.parse_args()
     device = Device(args.adb, args.serial)
+    emulator = device.adb("shell", "getprop", "ro.kernel.qemu") == "1"
     for mode in args.modes:
-        if mode in ("square", "square-aot"):
+        if emulator and mode in EMULATOR_LACKS:
+            print(f"{mode} left out: the emulator lacks "
+                  f"{EMULATOR_LACKS[mode]}", flush=True)
+        elif mode in ("square", "square-aot"):
             device.check_square(mode)
         elif mode == "live-test":
             device.check_live()
