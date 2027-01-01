@@ -121,6 +121,14 @@ FetchContent_Declare(SDL3
     GIT_TAG release-3.4.16
     GIT_SHALLOW TRUE)
 FetchContent_MakeAvailable(SDL3)
+if(APPLE)
+    # A directory enabling Objective-C++ without Objective-C takes .m files over
+    # for the whole build, SDL's among them.
+    get_target_property(_sdl_sources SDL3-static SOURCES)
+    list(FILTER _sdl_sources INCLUDE REGEX "\\.m$")
+    set_source_files_properties(${_sdl_sources} TARGET_DIRECTORY SDL3-static
+        PROPERTIES LANGUAGE OBJC)
+endif()
 if(DASSDL3_WITH_IMAGE)
     # Deterministic built-in codec profile; no external codec DLLs.
     set(BUILD_SHARED_LIBS OFF)
