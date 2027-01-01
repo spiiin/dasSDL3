@@ -89,8 +89,11 @@ For an existing checkout, run `git submodule update --init --recursive` first. C
 
 dasSDL3 disables daScript's optional native modules by default; to use one,
 set its `DAS_<MODULE>_DISABLED` option to `OFF` before dasSDL3 is configured.
-The host AOT emitters, `dasSDL3_macos_aot_tool` and
-`dasSDL3_android_aot_tool`, register every module their build enables.
+The host AOT emitters, `dasSDL3_macos_aot_tool`,
+`dasSDL3_windows_aot_tool` and `dasSDL3_android_aot_tool`, register every
+module their build enables. `-DDASSDL3_BUILD_WINDOWS_AOT_TOOL=ON` builds the
+Windows one. An app that adds dasSDL3 as a subdirectory gets its libraries
+alone, and compiles its scripts with an emitter from a build of its own.
 
 SDL and daScript are linked statically; no SDL3.dll is needed. The development runner uses script modules and the standard library from the source checkout. For applications outside the repository, use the [installed SDK](docs/sdk.md).
 
