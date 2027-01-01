@@ -60,7 +60,8 @@ target_link_libraries(dasSDL3 PUBLIC libDaScript SDL3::SDL3)
 target_compile_features(dasSDL3 PUBLIC cxx_std_17)
 if(APPLE)
     # The pinned daScript runtime is built without C++ RTTI.
-    target_compile_options(dasSDL3 PUBLIC -fno-rtti)
+    target_compile_options(dasSDL3 PUBLIC
+        $<$<COMPILE_LANGUAGE:CXX,OBJCXX>:-fno-rtti>)
 endif()
 if(DASSDL3_WITH_IMGUI OR DASSDL3_WITH_IMAGE OR DASSDL3_WITH_TTF OR DASSDL3_WITH_NET OR DASSDL3_WITH_MIXER OR DASSDL3_WITH_SOUND OR DASSDL3_WITH_SHADERCROSS)
     add_subdirectory(libraries)
