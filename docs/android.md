@@ -103,7 +103,6 @@ with Android 15 the following checks passed on 2026-11-25.
 | `camera-denied`, `microphone-denied` | Each permission request returned a denial from Android. The host left the corresponding device closed. |
 | `camera`, `microphone` | After the user granted access, the camera produced three frames with increasing timestamps. The microphone produced at least 6,000 samples with a measured peak of at least 0.015. Both checks passed in the interpreter and strict AOT. |
 | `sensors` | Both modes received timed accelerometer and gyroscope events, detected the phone's movement and read both devices directly. The user saw the live axis indicators move. |
-| `consumer` | The separately built executable ran from an isolated ADB directory and passed its own strict-AOT platform/version check. |
 | `live-test` | In one process and window, pixel readback changed from RGB (24, 96, 64) to (24, 96, 192). A syntax error left (24, 96, 192) on screen. The corrected script produced (24, 96, 128) and read the original session value from the live store. |
 
 Both GUI script tests and script replacement use the interpreter. For the
@@ -155,28 +154,41 @@ keeps the current script on a compilation or signature error. The automatic
 Configure the including project with the Android NDK toolchain, `arm64-v8a`
 and Release. Use `add_subdirectory(path/to/dasSDL3 dasSDL3 EXCLUDE_FROM_ALL)`
 and `target_link_libraries(main PRIVATE dasSDL3)`, as in `android/CMakeLists.txt`.
-Bundle the matching SDL Java classes, SDL3 shared library and C++ runtime.
-The `android-apk` install component in the example stages the required files.
-The host emitter is a dependency of this example's AOT fixture. Consumers
+`dassdl3_android_apk(main)` from `cmake/AndroidAPK.cmake` stages the library
+with the matching SDL Java classes, SDL3 shared library, C++ runtime and
+notices in the `android-apk` install component. The project installs its
+scripts and assets to the same component. Its Gradle project applies
+`android/dassdl3.gradle` after the `com.android.application` plugin and sets
+its own namespace, application id, manifest and Java sources. The
+`nativeStage` property names the installed component and `nativeAbi` its ABI.
+The host emitter is a dependency of the smoke APK's AOT fixture. Consumers
 linking just the core library can build it directly.
 
-`examples/android-consumer` is a separate CMake project with its own native
-executable and script. It embeds daScript, checks the exported entry's strict
-AOT flag and verifies the Android platform and pinned SDL version through
-the binding. The executable runs from ADB without an Activity. To build it
-from a different directory, supply `-DDASSDL3_SOURCE_DIR=<checkout>`.
+`examples/android-consumer` is a separate CMake and Gradle project with its
+own native library, script, activity and manifest. Its library embeds
+daScript, checks the exported entry's strict AOT flag and verifies the
+Android platform and pinned SDL version through the binding. It then calls
+its activity's Java through JNI. To build it from a different directory,
+supply `-DDASSDL3_SOURCE_DIR=<checkout>` and `-Pdassdl3SourceDir=<checkout>`.
 
 ```powershell
 $emitter = (Resolve-Path build/android-host/bin/dasSDL3_android_aot_tool.exe).Path
 $ndk = "$env:ANDROID_HOME/ndk/28.2.13676358"
 cmake -S examples/android-consumer -B build/android-consumer -G Ninja "-DCMAKE_TOOLCHAIN_FILE=$ndk/build/cmake/android.toolchain.cmake" -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28 -DANDROID_STL=c++_shared -DCMAKE_BUILD_TYPE=Release "-DDASSDL3_HOST_AOT_TOOL=$emitter"
-cmake --build build/android-consumer --target android_consumer --parallel 6
-cmake --install build/android-consumer --strip --component consumer --prefix build/android-consumer-stage
+cmake --build build/android-consumer --target main --parallel 6
+cmake --install build/android-consumer --strip --component android-apk --prefix build/android-consumer-stage
+./build/android-consumer/_deps/sdl3-src/android-project/gradlew.bat -p examples/android-consumer assembleDebug
 python tests/android/device.py --serial $serial consumer
 ```
 
-The Android CI workflow builds the full APK and this consumer with pinned
-SDK/NDK packages on Windows. Device tests use the separately connected phone.
+The project's `gradle.properties` names that stage. Gradle writes
+`build/android-consumer-apk/outputs/apk/debug/android-consumer-debug.apk`.
+The `consumer` mode installs it, launches its activity and waits for
+`dasSDL3 Android consumer PASS`.
+
+The Android CI workflow builds the smoke APK and this consumer's APK with
+pinned SDK/NDK packages on Windows. Device tests use the separately connected
+phone.
 
 For the selected raw API, Clang targeting Android arm64 reproduces the Linux
 registration snapshot. Android uses an unsigned 32-bit native HID character.

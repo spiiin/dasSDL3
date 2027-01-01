@@ -9,17 +9,17 @@ get_filename_component(root "${DASSDL3_SOURCE_DIR}" ABSOLUTE)
 set(BUILD_TESTING OFF)
 add_subdirectory("${root}" dasSDL3 EXCLUDE_FROM_ALL)
 include("${root}/cmake/AndroidAOT.cmake")
+include("${root}/cmake/AndroidAPK.cmake")
 dassdl3_android_enum_profile(profile)
 set(aot "${CMAKE_CURRENT_BINARY_DIR}/hello.aot.cpp")
 add_custom_command(OUTPUT "${aot}"
     COMMAND "${DASSDL3_HOST_AOT_TOOL}" "${CMAKE_CURRENT_SOURCE_DIR}/hello.das" "${aot}" --sdl-enum-profile "${profile}"
     DEPENDS hello.das "${DASSDL3_HOST_AOT_TOOL}" "${profile}" VERBATIM)
-add_executable(android_consumer main.cpp "${aot}")
-target_include_directories(android_consumer PRIVATE "${root}/mobile")
-target_link_libraries(android_consumer PRIVATE dasSDL3)
-install(TARGETS android_consumer SDL3-shared RUNTIME DESTINATION . COMPONENT consumer
-    LIBRARY DESTINATION . COMPONENT consumer)
-install(FILES "${CMAKE_SYSROOT}/usr/lib/${CMAKE_LIBRARY_ARCHITECTURE}/libc++_shared.so" DESTINATION . COMPONENT consumer)
-install(FILES hello.das DESTINATION app COMPONENT consumer)
-install(DIRECTORY "${root}/third_party/daScript/daslib/" DESTINATION app/daslib COMPONENT consumer
+add_library(main SHARED main.cpp "${aot}")
+target_include_directories(main PRIVATE "${root}/mobile")
+target_link_libraries(main PRIVATE dasSDL3)
+dassdl3_android_apk(main)
+install(FILES hello.das DESTINATION assets/app COMPONENT android-apk)
+install(DIRECTORY "${root}/third_party/daScript/daslib/"
+    DESTINATION assets/app/daslib COMPONENT android-apk
     FILES_MATCHING PATTERN "*.das")

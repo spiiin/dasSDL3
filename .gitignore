@@ -1,6 +1,8 @@
 /build/
 /android/.gradle/
 /android/local.properties
+/examples/android-consumer/.gradle/
+/examples/android-consumer/local.properties
 /tools/.venv/
 /logs/
 __pycache__/
