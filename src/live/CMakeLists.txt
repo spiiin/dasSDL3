@@ -17,7 +17,8 @@ elseif(APPLE)
     target_link_libraries(dasSDL3_live PRIVATE "-framework Foundation")
 endif()
 set_target_properties(dasSDL3_live PROPERTIES RUNTIME_OUTPUT_DIRECTORY ${_live_output})
-add_library(dasSDL3_live_module SHARED ../module_sdl3.cpp ../libraries/module_imgui_sdl.cpp
+file(GLOB _module_sources CONFIGURE_DEPENDS "${PROJECT_SOURCE_DIR}/src/module_sdl3*.cpp")
+add_library(dasSDL3_live_module SHARED ${_module_sources} ../libraries/module_imgui_sdl.cpp
     ${PROJECT_SOURCE_DIR}/examples/live/host.cpp
     ${_imgui}/imgui/backends/imgui_impl_sdl3.cpp
     ${_imgui}/imgui/backends/imgui_impl_sdlrenderer3.cpp

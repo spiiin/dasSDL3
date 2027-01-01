@@ -11,12 +11,26 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+REGISTRATION_PARTS = 6
 
 
 def walk(node):
     yield node
     for child in node.get("inner", []):
         yield from walk(child)
+
+
+def registration_parts(registrations):
+    """Marks the parts src/module_sdl3_part*.cpp compile one each, in order. An
+    includer that names no part registers them all."""
+    items = re.findall(r"(?:static_assert\(.*?;\n)*.*?;\n", registrations, re.S)
+    if "".join(items) != registrations:
+        raise RuntimeError("Registrations must end in whole statements")
+    edges = [len(items) * n // REGISTRATION_PARTS for n in range(REGISTRATION_PARTS + 1)]
+    return "".join(
+        f"#if !defined(DASSDL3_REGISTRATION_PART) || DASSDL3_REGISTRATION_PART == {n}\n"
+        + "".join(items[edges[n]:edges[n + 1]]) + "#endif\n"
+        for n in range(REGISTRATION_PARTS))
 
 
 def generate(clang, include, spec_path=None, clang_args=(), profile="windows"):
@@ -84,7 +98,7 @@ def generate(clang, include, spec_path=None, clang_args=(), profile="windows"):
             types.append(f'        addField<DAS_BIND_MANAGED_FIELD({field})>("{das_name}", "{field}");\n')
         types.append("    }\n};\n")
     types.append("} // namespace das\n")
-    registrations = [banner] + enum_registrations
+    registrations = enum_registrations
     for name in spec["opaque_types"]:
         registrations.append(f'addAnnotation(new DummyTypeAnnotation("{name}", "{name}", 1, 1));\n')
     # addField resolves nested record annotations immediately. Policy order is
@@ -135,7 +149,8 @@ def generate(clang, include, spec_path=None, clang_args=(), profile="windows"):
         if argnames:
             registrations.append("->args({" + ", ".join(json.dumps(a) for a in argnames) + "})")
         registrations.append(";\n")
-    return {"sdl3_types.inc": "".join(types), "sdl3_functions.inc": "".join(registrations),
+    return {"sdl3_types.inc": "".join(types),
+            "sdl3_functions.inc": banner + registration_parts("".join(registrations)),
             "api.json": json.dumps(manifest, indent=2) + "\n"}
 
 

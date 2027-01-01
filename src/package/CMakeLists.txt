@@ -102,7 +102,8 @@ if(DASSDL3_PACKAGE_FETCH_SDL AND NOT SDL3_DIR AND NOT DEFINED ENV{SDL3_DIR})
 else()
     find_package(SDL3 3.4.16 EXACT CONFIG REQUIRED COMPONENTS SDL3-static)
 endif()
-add_library(dasSDL3_package SHARED "${DASSDL3_SOURCE_DIR}/module_sdl3.cpp")
+file(GLOB _module_sources CONFIGURE_DEPENDS "${DASSDL3_SOURCE_DIR}/module_sdl3*.cpp")
+add_library(dasSDL3_package SHARED ${_module_sources})
 target_include_directories(dasSDL3_package PRIVATE "${DASSDL3_SOURCE_DIR}" "${DASLANG_DIR}/include")
 target_compile_definitions(dasSDL3_package PRIVATE DAS_ENABLE_DLL=1 DAS_MOD_EXPORTS
     DAS_FUSION=2 DAS_NO_ASSERTIONS
@@ -181,6 +182,10 @@ endif()
 include(CTest)
 if(BUILD_TESTING)
     find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    if(UNIX)
+        add_test(NAME sdl3_binding_generator COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/test_bindings.py")
+    endif()
     if(WIN32 AND MSVC AND SDL3_DIR)
         add_test(NAME sdl3_package_sdk_config COMMAND "${Python3_EXECUTABLE}"
             "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/test_package_sdk_config.py"

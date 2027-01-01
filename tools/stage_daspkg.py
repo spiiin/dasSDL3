@@ -81,7 +81,8 @@ def main():
         (output / "src").mkdir()
         for path in (ROOT / "src").glob("*.h"):
             shutil.copy2(path, output / "src" / path.name)
-        shutil.copy2(ROOT / "src/module_sdl3.cpp", output / "src/module_sdl3.cpp")
+        for path in (ROOT / "src").glob("module_sdl3*.cpp"):
+            shutil.copy2(path, output / "src" / path.name)
         shutil.copytree(ROOT / "src/generated", output / "src/generated")
         if args.with_imgui:
             (output / "src/libraries").mkdir()
