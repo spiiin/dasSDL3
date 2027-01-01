@@ -84,6 +84,8 @@ def main():
         shutil.copy2(ROOT / "src/module_sdl3.cpp", output / "src/module_sdl3.cpp")
         shutil.copytree(ROOT / "src/generated", output / "src/generated")
         if args.with_imgui:
+            shutil.copy2(ROOT / "src/module_imgui_app_sdl3.cpp",
+                         output / "src/module_imgui_app_sdl3.cpp")
             (output / "src/libraries").mkdir()
             for name in ("module_imgui_sdl.cpp", "imgui_sdl.h"):
                 shutil.copy2(ROOT / "src/libraries" / name, output / "src/libraries" / name)
@@ -102,6 +104,9 @@ def main():
     registrations = []
     if args.with_imgui:
         registrations.append('    register_dynamic_module("{project_path}/dasSDL3.shared_module", "Module_imgui_sdl3")')
+        registrations.append('    register_dynamic_module('
+                             '"{project_path}/dasSDL3.shared_module", '
+                             '"Module_imgui_app_sdl3")')
     for script in scripts:
         shutil.copy2(script, output / "dassdl3" / script.name)
         registrations.append(

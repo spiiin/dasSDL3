@@ -38,6 +38,7 @@ set(_registration "options gen2\nrequire daslib/fio\n\n[export]\ndef initialize(
 string(APPEND _registration "    register_dynamic_module(\"{project_path}/dasSDL3.shared_module\", \"Module_dasSDL3\")\n")
 if(DASSDL3_PACKAGE_IMGUI)
     string(APPEND _registration "    register_dynamic_module(\"{project_path}/dasSDL3.shared_module\", \"Module_imgui_sdl3\")\n")
+    string(APPEND _registration "    register_dynamic_module(\"{project_path}/dasSDL3.shared_module\", \"Module_imgui_app_sdl3\")\n")
 endif()
 foreach(script IN LISTS _scripts)
     get_filename_component(name "${script}" NAME_WE)
