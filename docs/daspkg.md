@@ -386,6 +386,17 @@ It uses the SDK ImGui binary rather than rebuilding or embedding that module. A 
 that the SDK has its compiled module and import library.
 ImGui widgets-v2/live helpers are excluded from this profile.
 
+The profile also registers `imgui_app_sdl3`, the SDL3 counterpart of dasImgui's
+GLFW `imgui_app`: one window with its SDL renderer and Dear ImGui context.
+`imgui_sdl3_init` opens them, or keeps the ones already open;
+`imgui_sdl3_begin_frame` handles the waiting events and answers false once the
+window closes, `imgui_sdl3_end_frame` renders and presents, and
+`imgui_sdl3_shutdown` releases everything. Between the two calls the script
+makes its own `NewFrame()` and `Render()`. Each answers false after an SDL
+error, which `imgui_sdl3_error` reads. Given false, `imgui_sdl3_begin_frame`
+leaves the keyboard, mouse and touch to synthetic input.
+`tests/imgui_app_sdl3.das` runs it against the relocated package.
+
 Build the variant in its own directory from a VS x64 developer shell:
 
 ~~~powershell

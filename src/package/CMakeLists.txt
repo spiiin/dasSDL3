@@ -143,6 +143,7 @@ if(DASSDL3_PACKAGE_IMGUI)
         endif()
     endforeach()
     target_sources(dasSDL3_package PRIVATE "${DASSDL3_SOURCE_DIR}/libraries/module_imgui_sdl.cpp"
+        "${DASSDL3_SOURCE_DIR}/module_imgui_app_sdl3.cpp"
         "${_imgui_source}/backends/imgui_impl_sdl3.cpp"
         "${_imgui_source}/backends/imgui_impl_sdlrenderer3.cpp"
         "${_imgui_source}/backends/imgui_impl_sdlgpu3.cpp")
