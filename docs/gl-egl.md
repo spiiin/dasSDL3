@@ -1,6 +1,6 @@
 # GL / EGL integration
 
-Pinned SDL 3.4.16, Windows x64/MSVC. All twenty GL/EGL declarations from
+Pinned SDL 3.4.22, Windows x64/MSVC. All twenty GL/EGL declarations from
 SDL_video.h are generated. SDL_GLAttr and eleven profile/flag/release/reset
 constants are exposed. SDL_GLContext is represented as SDL_GLContextState?;
 EGL display/config/surface and native function addresses are void pointers.

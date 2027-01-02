@@ -77,6 +77,7 @@ def query_devices(id : uint; joystick : SDL_Joystick?; gamepad : SDL_Gamepad?) {
     }
     verify(SDL_GetGamepadTypeFromString("xboxone") == SDL_GamepadType.GAMEPAD_TYPE_XBOXONE)
     verify(SDL_GetGamepadStringForType(SDL_GamepadType.GAMEPAD_TYPE_XBOXONE) == "xboxone")
+    verify(SDL_GetGamepadStringForType(SDL_GamepadType.GAMEPAD_TYPE_STEAM) == "steam")
     verify(SDL_GetGamepadAxisFromString("leftx") == SDL_GamepadAxis.GAMEPAD_AXIS_LEFTX)
     verify(SDL_GetGamepadStringForAxis(SDL_GamepadAxis.GAMEPAD_AXIS_LEFTX) == "leftx")
     verify(SDL_GetGamepadButtonFromString("a") == SDL_GamepadButton.GAMEPAD_BUTTON_SOUTH)

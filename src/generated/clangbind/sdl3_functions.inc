@@ -1224,6 +1224,8 @@ static_assert(static_cast<uint32_t>(SDLK_CRSEL) == static_cast<uint32_t>(0x40000
 addConstant(*this, "SDLK_CRSEL", static_cast<uint32_t>(0x400000a3ULL));
 static_assert(static_cast<uint32_t>(SDLK_EXSEL) == static_cast<uint32_t>(0x400000a4ULL));
 addConstant(*this, "SDLK_EXSEL", static_cast<uint32_t>(0x400000a4ULL));
+static_assert(static_cast<uint32_t>(SDLK_FRONT) == static_cast<uint32_t>(0x400000a5ULL));
+addConstant(*this, "SDLK_FRONT", static_cast<uint32_t>(0x400000a5ULL));
 static_assert(static_cast<uint32_t>(SDLK_KP_00) == static_cast<uint32_t>(0x400000b0ULL));
 addConstant(*this, "SDLK_KP_00", static_cast<uint32_t>(0x400000b0ULL));
 static_assert(static_cast<uint32_t>(SDLK_KP_000) == static_cast<uint32_t>(0x400000b1ULL));
@@ -1736,6 +1738,7 @@ addConstant(*this, "SDL_HINT_PEN_MOUSE_EVENTS", static_cast<const char *>(SDL_HI
 addConstant(*this, "SDL_HINT_PEN_TOUCH_EVENTS", static_cast<const char *>(SDL_HINT_PEN_TOUCH_EVENTS));
 addConstant(*this, "SDL_HINT_POLL_SENTINEL", static_cast<const char *>(SDL_HINT_POLL_SENTINEL));
 addConstant(*this, "SDL_HINT_PREFERRED_LOCALES", static_cast<const char *>(SDL_HINT_PREFERRED_LOCALES));
+addConstant(*this, "SDL_HINT_PS2_GS_COLOR_DEPTH", static_cast<const char *>(SDL_HINT_PS2_GS_COLOR_DEPTH));
 addConstant(*this, "SDL_HINT_PS2_GS_HEIGHT", static_cast<const char *>(SDL_HINT_PS2_GS_HEIGHT));
 addConstant(*this, "SDL_HINT_PS2_GS_MODE", static_cast<const char *>(SDL_HINT_PS2_GS_MODE));
 addConstant(*this, "SDL_HINT_PS2_GS_PROGRESSIVE", static_cast<const char *>(SDL_HINT_PS2_GS_PROGRESSIVE));
@@ -2680,218 +2683,218 @@ makeExtern<decltype(&SDL_SetTLS), SDL_SetTLS, SimNode_ExtFuncCall>(lib,"SDL_SetT
 	makeExtern< bool (*)(struct SDL_IOStream *,Sint64) , SDL_WriteS64BE , SimNode_ExtFuncCall >(lib,"SDL_WriteS64BE","SDL_WriteS64BE")
 		->args({"dst","value"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:478:33
+// from SDL3/SDL_audio.h:480:33
 	makeExtern< int (*)() , SDL_GetNumAudioDrivers , SimNode_ExtFuncCall >(lib,"SDL_GetNumAudioDrivers","SDL_GetNumAudioDrivers")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:502:42
+// from SDL3/SDL_audio.h:504:42
 	makeExtern< const char * (*)(int) , SDL_GetAudioDriver , SimNode_ExtFuncCall >(lib,"SDL_GetAudioDriver","SDL_GetAudioDriver")
 		->args({"index"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:518:42
+// from SDL3/SDL_audio.h:520:42
 	makeExtern< const char * (*)() , SDL_GetCurrentAudioDriver , SimNode_ExtFuncCall >(lib,"SDL_GetCurrentAudioDriver","SDL_GetCurrentAudioDriver")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:547:49
+// from SDL3/SDL_audio.h:549:49
 	makeExtern< unsigned int * (*)(int *) , SDL_GetAudioPlaybackDevices , SimNode_ExtFuncCall >(lib,"SDL_GetAudioPlaybackDevices","SDL_GetAudioPlaybackDevices")
 		->args({"count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:576:49
+// from SDL3/SDL_audio.h:578:49
 	makeExtern< unsigned int * (*)(int *) , SDL_GetAudioRecordingDevices , SimNode_ExtFuncCall >(lib,"SDL_GetAudioRecordingDevices","SDL_GetAudioRecordingDevices")
 		->args({"count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:601:42
+// from SDL3/SDL_audio.h:603:42
 	makeExtern< const char * (*)(unsigned int) , SDL_GetAudioDeviceName , SimNode_ExtFuncCall >(lib,"SDL_GetAudioDeviceName","SDL_GetAudioDeviceName")
 		->args({"devid"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:636:34
+// from SDL3/SDL_audio.h:638:34
 	makeExtern< bool (*)(unsigned int,struct SDL_AudioSpec *,int *) , SDL_GetAudioDeviceFormat , SimNode_ExtFuncCall >(lib,"SDL_GetAudioDeviceFormat","SDL_GetAudioDeviceFormat")
 		->args({"devid","spec","sample_frames"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:659:35
+// from SDL3/SDL_audio.h:661:35
 	makeExtern< int * (*)(unsigned int,int *) , SDL_GetAudioDeviceChannelMap , SimNode_ExtFuncCall >(lib,"SDL_GetAudioDeviceChannelMap","SDL_GetAudioDeviceChannelMap")
 		->args({"devid","count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:735:47
+// from SDL3/SDL_audio.h:737:47
 	makeExtern< unsigned int (*)(unsigned int,const struct SDL_AudioSpec *) , SDL_OpenAudioDevice , SimNode_ExtFuncCall >(lib,"SDL_OpenAudioDevice","SDL_OpenAudioDevice")
 		->args({"devid","spec"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:760:34
+// from SDL3/SDL_audio.h:762:34
 	makeExtern< bool (*)(unsigned int) , SDL_IsAudioDevicePhysical , SimNode_ExtFuncCall >(lib,"SDL_IsAudioDevicePhysical","SDL_IsAudioDevicePhysical")
 		->args({"devid"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:774:34
+// from SDL3/SDL_audio.h:776:34
 	makeExtern< bool (*)(unsigned int) , SDL_IsAudioDevicePlayback , SimNode_ExtFuncCall >(lib,"SDL_IsAudioDevicePlayback","SDL_IsAudioDevicePlayback")
 		->args({"devid"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:805:34
+// from SDL3/SDL_audio.h:807:34
 	makeExtern< bool (*)(unsigned int) , SDL_PauseAudioDevice , SimNode_ExtFuncCall >(lib,"SDL_PauseAudioDevice","SDL_PauseAudioDevice")
 		->args({"devid"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:833:34
+// from SDL3/SDL_audio.h:835:34
 	makeExtern< bool (*)(unsigned int) , SDL_ResumeAudioDevice , SimNode_ExtFuncCall >(lib,"SDL_ResumeAudioDevice","SDL_ResumeAudioDevice")
 		->args({"devid"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:855:34
+// from SDL3/SDL_audio.h:857:34
 	makeExtern< bool (*)(unsigned int) , SDL_AudioDevicePaused , SimNode_ExtFuncCall >(lib,"SDL_AudioDevicePaused","SDL_AudioDevicePaused")
 		->args({"devid"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:878:35
+// from SDL3/SDL_audio.h:880:35
 	makeExtern< float (*)(unsigned int) , SDL_GetAudioDeviceGain , SimNode_ExtFuncCall >(lib,"SDL_GetAudioDeviceGain","SDL_GetAudioDeviceGain")
 		->args({"devid"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:913:34
+// from SDL3/SDL_audio.h:915:34
 	makeExtern< bool (*)(unsigned int,float) , SDL_SetAudioDeviceGain , SimNode_ExtFuncCall >(lib,"SDL_SetAudioDeviceGain","SDL_SetAudioDeviceGain")
 		->args({"devid","gain"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:934:34
+// from SDL3/SDL_audio.h:936:34
 	makeExtern< void (*)(unsigned int) , SDL_CloseAudioDevice , SimNode_ExtFuncCall >(lib,"SDL_CloseAudioDevice","SDL_CloseAudioDevice")
 		->args({"devid"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:974:34
+// from SDL3/SDL_audio.h:976:34
 	makeExtern< bool (*)(unsigned int,struct SDL_AudioStream *const *,int) , SDL_BindAudioStreams , SimNode_ExtFuncCall >(lib,"SDL_BindAudioStreams","SDL_BindAudioStreams")
 		->args({"devid","streams","num_streams"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:995:34
+// from SDL3/SDL_audio.h:997:34
 	makeExtern< bool (*)(unsigned int,struct SDL_AudioStream *) , SDL_BindAudioStream , SimNode_ExtFuncCall >(lib,"SDL_BindAudioStream","SDL_BindAudioStream")
 		->args({"devid","stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1016:34
+// from SDL3/SDL_audio.h:1018:34
 	makeExtern< void (*)(struct SDL_AudioStream *const *,int) , SDL_UnbindAudioStreams , SimNode_ExtFuncCall >(lib,"SDL_UnbindAudioStreams","SDL_UnbindAudioStreams")
 		->args({"streams","num_streams"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1032:34
+// from SDL3/SDL_audio.h:1034:34
 	makeExtern< void (*)(struct SDL_AudioStream *) , SDL_UnbindAudioStream , SimNode_ExtFuncCall >(lib,"SDL_UnbindAudioStream","SDL_UnbindAudioStream")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1053:47
+// from SDL3/SDL_audio.h:1055:47
 	makeExtern< unsigned int (*)(struct SDL_AudioStream *) , SDL_GetAudioStreamDevice , SimNode_ExtFuncCall >(lib,"SDL_GetAudioStreamDevice","SDL_GetAudioStreamDevice")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1082:47
+// from SDL3/SDL_audio.h:1084:47
 	makeExtern< struct SDL_AudioStream * (*)(const struct SDL_AudioSpec *,const struct SDL_AudioSpec *) , SDL_CreateAudioStream , SimNode_ExtFuncCall >(lib,"SDL_CreateAudioStream","SDL_CreateAudioStream")
 		->args({"src_spec","dst_spec"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1106:46
+// from SDL3/SDL_audio.h:1108:46
 	makeExtern< unsigned int (*)(struct SDL_AudioStream *) , SDL_GetAudioStreamProperties , SimNode_ExtFuncCall >(lib,"SDL_GetAudioStreamProperties","SDL_GetAudioStreamProperties")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1127:34
+// from SDL3/SDL_audio.h:1129:34
 	makeExtern< bool (*)(struct SDL_AudioStream *,struct SDL_AudioSpec *,struct SDL_AudioSpec *) , SDL_GetAudioStreamFormat , SimNode_ExtFuncCall >(lib,"SDL_GetAudioStreamFormat","SDL_GetAudioStreamFormat")
 		->args({"stream","src_spec","dst_spec"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1167:34
+// from SDL3/SDL_audio.h:1169:34
 	makeExtern< bool (*)(struct SDL_AudioStream *,const struct SDL_AudioSpec *,const struct SDL_AudioSpec *) , SDL_SetAudioStreamFormat , SimNode_ExtFuncCall >(lib,"SDL_SetAudioStreamFormat","SDL_SetAudioStreamFormat")
 		->args({"stream","src_spec","dst_spec"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1183:35
+// from SDL3/SDL_audio.h:1185:35
 	makeExtern< float (*)(struct SDL_AudioStream *) , SDL_GetAudioStreamFrequencyRatio , SimNode_ExtFuncCall >(lib,"SDL_GetAudioStreamFrequencyRatio","SDL_GetAudioStreamFrequencyRatio")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1211:34
+// from SDL3/SDL_audio.h:1213:34
 	makeExtern< bool (*)(struct SDL_AudioStream *,float) , SDL_SetAudioStreamFrequencyRatio , SimNode_ExtFuncCall >(lib,"SDL_SetAudioStreamFrequencyRatio","SDL_SetAudioStreamFrequencyRatio")
 		->args({"stream","ratio"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1232:35
+// from SDL3/SDL_audio.h:1234:35
 	makeExtern< float (*)(struct SDL_AudioStream *) , SDL_GetAudioStreamGain , SimNode_ExtFuncCall >(lib,"SDL_GetAudioStreamGain","SDL_GetAudioStreamGain")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1257:34
+// from SDL3/SDL_audio.h:1259:34
 	makeExtern< bool (*)(struct SDL_AudioStream *,float) , SDL_SetAudioStreamGain , SimNode_ExtFuncCall >(lib,"SDL_SetAudioStreamGain","SDL_SetAudioStreamGain")
 		->args({"stream","gain"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1281:35
+// from SDL3/SDL_audio.h:1283:35
 	makeExtern< int * (*)(struct SDL_AudioStream *,int *) , SDL_GetAudioStreamInputChannelMap , SimNode_ExtFuncCall >(lib,"SDL_GetAudioStreamInputChannelMap","SDL_GetAudioStreamInputChannelMap")
 		->args({"stream","count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1305:35
+// from SDL3/SDL_audio.h:1307:35
 	makeExtern< int * (*)(struct SDL_AudioStream *,int *) , SDL_GetAudioStreamOutputChannelMap , SimNode_ExtFuncCall >(lib,"SDL_GetAudioStreamOutputChannelMap","SDL_GetAudioStreamOutputChannelMap")
 		->args({"stream","count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1365:34
+// from SDL3/SDL_audio.h:1367:34
 	makeExtern< bool (*)(struct SDL_AudioStream *,const int *,int) , SDL_SetAudioStreamInputChannelMap , SimNode_ExtFuncCall >(lib,"SDL_SetAudioStreamInputChannelMap","SDL_SetAudioStreamInputChannelMap")
 		->args({"stream","chmap","count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1423:34
+// from SDL3/SDL_audio.h:1425:34
 	makeExtern< bool (*)(struct SDL_AudioStream *,const int *,int) , SDL_SetAudioStreamOutputChannelMap , SimNode_ExtFuncCall >(lib,"SDL_SetAudioStreamOutputChannelMap","SDL_SetAudioStreamOutputChannelMap")
 		->args({"stream","chmap","count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1453:34
+// from SDL3/SDL_audio.h:1455:34
 	makeExtern< bool (*)(struct SDL_AudioStream *,const void *,int) , SDL_PutAudioStreamData , SimNode_ExtFuncCall >(lib,"SDL_PutAudioStreamData","SDL_PutAudioStreamData")
 		->args({"stream","buf","len"})
 		->addToModule(*this, SideEffects::worstDefault);
 makeExtern<decltype(&SDL_PutAudioStreamDataNoCopy), SDL_PutAudioStreamDataNoCopy, SimNode_ExtFuncCall>(lib,"SDL_PutAudioStreamDataNoCopy","SDL_PutAudioStreamDataNoCopyAddress")->args({"stream","buf","len","callback","userdata"})->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1583:34
+// from SDL3/SDL_audio.h:1585:34
 	makeExtern< bool (*)(struct SDL_AudioStream *,const void *const *,int,int) , SDL_PutAudioStreamPlanarData , SimNode_ExtFuncCall >(lib,"SDL_PutAudioStreamPlanarData","SDL_PutAudioStreamPlanarData")
 		->args({"stream","channel_buffers","num_channels","num_samples"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1613:33
+// from SDL3/SDL_audio.h:1615:33
 	makeExtern< int (*)(struct SDL_AudioStream *,void *,int) , SDL_GetAudioStreamData , SimNode_ExtFuncCall >(lib,"SDL_GetAudioStreamData","SDL_GetAudioStreamData")
 		->args({"stream","buf","len"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1639:33
+// from SDL3/SDL_audio.h:1641:33
 	makeExtern< int (*)(struct SDL_AudioStream *) , SDL_GetAudioStreamAvailable , SimNode_ExtFuncCall >(lib,"SDL_GetAudioStreamAvailable","SDL_GetAudioStreamAvailable")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1678:33
+// from SDL3/SDL_audio.h:1680:33
 	makeExtern< int (*)(struct SDL_AudioStream *) , SDL_GetAudioStreamQueued , SimNode_ExtFuncCall >(lib,"SDL_GetAudioStreamQueued","SDL_GetAudioStreamQueued")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1699:34
+// from SDL3/SDL_audio.h:1701:34
 	makeExtern< bool (*)(struct SDL_AudioStream *) , SDL_FlushAudioStream , SimNode_ExtFuncCall >(lib,"SDL_FlushAudioStream","SDL_FlushAudioStream")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1720:34
+// from SDL3/SDL_audio.h:1722:34
 	makeExtern< bool (*)(struct SDL_AudioStream *) , SDL_ClearAudioStream , SimNode_ExtFuncCall >(lib,"SDL_ClearAudioStream","SDL_ClearAudioStream")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1744:34
+// from SDL3/SDL_audio.h:1746:34
 	makeExtern< bool (*)(struct SDL_AudioStream *) , SDL_PauseAudioStreamDevice , SimNode_ExtFuncCall >(lib,"SDL_PauseAudioStreamDevice","SDL_PauseAudioStreamDevice")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1767:34
+// from SDL3/SDL_audio.h:1769:34
 	makeExtern< bool (*)(struct SDL_AudioStream *) , SDL_ResumeAudioStreamDevice , SimNode_ExtFuncCall >(lib,"SDL_ResumeAudioStreamDevice","SDL_ResumeAudioStreamDevice")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1786:34
+// from SDL3/SDL_audio.h:1788:34
 	makeExtern< bool (*)(struct SDL_AudioStream *) , SDL_AudioStreamDevicePaused , SimNode_ExtFuncCall >(lib,"SDL_AudioStreamDevicePaused","SDL_AudioStreamDevicePaused")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1815:34
+// from SDL3/SDL_audio.h:1827:34
 	makeExtern< bool (*)(struct SDL_AudioStream *) , SDL_LockAudioStream , SimNode_ExtFuncCall >(lib,"SDL_LockAudioStream","SDL_LockAudioStream")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1834:34
+// from SDL3/SDL_audio.h:1846:34
 	makeExtern< bool (*)(struct SDL_AudioStream *) , SDL_UnlockAudioStream , SimNode_ExtFuncCall >(lib,"SDL_UnlockAudioStream","SDL_UnlockAudioStream")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
 makeExtern<decltype(&SDL_SetAudioStreamGetCallback), SDL_SetAudioStreamGetCallback, SimNode_ExtFuncCall>(lib,"SDL_SetAudioStreamGetCallback","SDL_SetAudioStreamGetCallbackAddress")->args({"stream","callback","userdata"})->addToModule(*this, SideEffects::worstDefault);
 makeExtern<decltype(&SDL_SetAudioStreamPutCallback), SDL_SetAudioStreamPutCallback, SimNode_ExtFuncCall>(lib,"SDL_SetAudioStreamPutCallback","SDL_SetAudioStreamPutCallbackAddress")->args({"stream","callback","userdata"})->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:1995:34
+// from SDL3/SDL_audio.h:2007:34
 	makeExtern< void (*)(struct SDL_AudioStream *) , SDL_DestroyAudioStream , SimNode_ExtFuncCall >(lib,"SDL_DestroyAudioStream","SDL_DestroyAudioStream")
 		->args({"stream"})
 		->addToModule(*this, SideEffects::worstDefault);
 makeExtern<decltype(&SDL_OpenAudioDeviceStream), SDL_OpenAudioDeviceStream, SimNode_ExtFuncCall>(lib,"SDL_OpenAudioDeviceStream","SDL_OpenAudioDeviceStreamAddress")->args({"devid","spec","callback","userdata"})->addToModule(*this, SideEffects::worstDefault);
 makeExtern<decltype(&SDL_SetAudioPostmixCallback), SDL_SetAudioPostmixCallback, SimNode_ExtFuncCall>(lib,"SDL_SetAudioPostmixCallback","SDL_SetAudioPostmixCallbackAddress")->args({"devid","callback","userdata"})->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:2230:34
+// from SDL3/SDL_audio.h:2247:34
 	makeExtern< bool (*)(struct SDL_IOStream *,bool,struct SDL_AudioSpec *,unsigned char **,unsigned int *) , SDL_LoadWAV_IO , SimNode_ExtFuncCall >(lib,"SDL_LoadWAV_IO","SDL_LoadWAV_IO")
 		->args({"src","closeio","spec","audio_buf","audio_len"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:2266:34
+// from SDL3/SDL_audio.h:2288:34
 	makeExtern< bool (*)(const char *,struct SDL_AudioSpec *,unsigned char **,unsigned int *) , SDL_LoadWAV , SimNode_ExtFuncCall >(lib,"SDL_LoadWAV","SDL_LoadWAV")
 		->args({"path","spec","audio_buf","audio_len"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:2302:34
+// from SDL3/SDL_audio.h:2324:34
 	makeExtern< bool (*)(unsigned char *,const unsigned char *,enum SDL_AudioFormat,unsigned int,float) , SDL_MixAudio , SimNode_ExtFuncCall >(lib,"SDL_MixAudio","SDL_MixAudio")
 		->args({"dst","src","format","len","volume"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:2332:34
+// from SDL3/SDL_audio.h:2354:34
 	makeExtern< bool (*)(const struct SDL_AudioSpec *,const unsigned char *,int,const struct SDL_AudioSpec *,unsigned char **,int *) , SDL_ConvertAudioSamples , SimNode_ExtFuncCall >(lib,"SDL_ConvertAudioSamples","SDL_ConvertAudioSamples")
 		->args({"src_spec","src_data","src_len","dst_spec","dst_data","dst_len"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:2345:42
+// from SDL3/SDL_audio.h:2367:42
 	makeExtern< const char * (*)(enum SDL_AudioFormat) , SDL_GetAudioFormatName , SimNode_ExtFuncCall >(lib,"SDL_GetAudioFormatName","SDL_GetAudioFormatName")
 		->args({"format"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_audio.h:2361:33
+// from SDL3/SDL_audio.h:2383:33
 	makeExtern< int (*)(enum SDL_AudioFormat) , SDL_GetSilenceValueForFormat , SimNode_ExtFuncCall >(lib,"SDL_GetSilenceValueForFormat","SDL_GetSilenceValueForFormat")
 		->args({"format"})
 		->addToModule(*this, SideEffects::worstDefault);
@@ -3075,203 +3078,203 @@ makeExtern<decltype(&SDL_SetAudioPostmixCallback), SDL_SetAudioPostmixCallback, 
 	makeExtern< void (*)(struct SDL_Surface *) , SDL_UnlockSurface , SimNode_ExtFuncCall >(lib,"SDL_UnlockSurface","SDL_UnlockSurface")
 		->args({"surface"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:531:43
+// from SDL3/SDL_surface.h:536:43
 	makeExtern< struct SDL_Surface * (*)(struct SDL_IOStream *,bool) , SDL_LoadSurface_IO , SimNode_ExtFuncCall >(lib,"SDL_LoadSurface_IO","SDL_LoadSurface_IO")
 		->args({"src","closeio"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:550:43
+// from SDL3/SDL_surface.h:560:43
 	makeExtern< struct SDL_Surface * (*)(const char *) , SDL_LoadSurface , SimNode_ExtFuncCall >(lib,"SDL_LoadSurface","SDL_LoadSurface")
 		->args({"file"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:572:43
+// from SDL3/SDL_surface.h:587:43
 	makeExtern< struct SDL_Surface * (*)(struct SDL_IOStream *,bool) , SDL_LoadBMP_IO , SimNode_ExtFuncCall >(lib,"SDL_LoadBMP_IO","SDL_LoadBMP_IO")
 		->args({"src","closeio"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:592:43
+// from SDL3/SDL_surface.h:612:43
 	makeExtern< struct SDL_Surface * (*)(const char *) , SDL_LoadBMP , SimNode_ExtFuncCall >(lib,"SDL_LoadBMP","SDL_LoadBMP")
 		->args({"file"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:618:34
+// from SDL3/SDL_surface.h:638:34
 	makeExtern< bool (*)(struct SDL_Surface *,struct SDL_IOStream *,bool) , SDL_SaveBMP_IO , SimNode_ExtFuncCall >(lib,"SDL_SaveBMP_IO","SDL_SaveBMP_IO")
 		->args({"surface","dst","closeio"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:642:34
+// from SDL3/SDL_surface.h:662:34
 	makeExtern< bool (*)(struct SDL_Surface *,const char *) , SDL_SaveBMP , SimNode_ExtFuncCall >(lib,"SDL_SaveBMP","SDL_SaveBMP")
 		->args({"surface","file"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:668:43
+// from SDL3/SDL_surface.h:689:43
 	makeExtern< struct SDL_Surface * (*)(struct SDL_IOStream *,bool) , SDL_LoadPNG_IO , SimNode_ExtFuncCall >(lib,"SDL_LoadPNG_IO","SDL_LoadPNG_IO")
 		->args({"src","closeio"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:692:43
+// from SDL3/SDL_surface.h:714:43
 	makeExtern< struct SDL_Surface * (*)(const char *) , SDL_LoadPNG , SimNode_ExtFuncCall >(lib,"SDL_LoadPNG","SDL_LoadPNG")
 		->args({"file"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:712:34
+// from SDL3/SDL_surface.h:734:34
 	makeExtern< bool (*)(struct SDL_Surface *,struct SDL_IOStream *,bool) , SDL_SavePNG_IO , SimNode_ExtFuncCall >(lib,"SDL_SavePNG_IO","SDL_SavePNG_IO")
 		->args({"surface","dst","closeio"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:730:34
+// from SDL3/SDL_surface.h:752:34
 	makeExtern< bool (*)(struct SDL_Surface *,const char *) , SDL_SavePNG , SimNode_ExtFuncCall >(lib,"SDL_SavePNG","SDL_SavePNG")
 		->args({"surface","file"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:752:34
+// from SDL3/SDL_surface.h:774:34
 	makeExtern< bool (*)(struct SDL_Surface *,bool) , SDL_SetSurfaceRLE , SimNode_ExtFuncCall >(lib,"SDL_SetSurfaceRLE","SDL_SetSurfaceRLE")
 		->args({"surface","enabled"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:768:34
+// from SDL3/SDL_surface.h:790:34
 	makeExtern< bool (*)(struct SDL_Surface *) , SDL_SurfaceHasRLE , SimNode_ExtFuncCall >(lib,"SDL_SurfaceHasRLE","SDL_SurfaceHasRLE")
 		->args({"surface"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:795:34
+// from SDL3/SDL_surface.h:817:34
 	makeExtern< bool (*)(struct SDL_Surface *,bool,unsigned int) , SDL_SetSurfaceColorKey , SimNode_ExtFuncCall >(lib,"SDL_SetSurfaceColorKey","SDL_SetSurfaceColorKey")
 		->args({"surface","enabled","key"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:812:34
+// from SDL3/SDL_surface.h:834:34
 	makeExtern< bool (*)(struct SDL_Surface *) , SDL_SurfaceHasColorKey , SimNode_ExtFuncCall >(lib,"SDL_SurfaceHasColorKey","SDL_SurfaceHasColorKey")
 		->args({"surface"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:834:34
+// from SDL3/SDL_surface.h:856:34
 	makeExtern< bool (*)(struct SDL_Surface *,unsigned int *) , SDL_GetSurfaceColorKey , SimNode_ExtFuncCall >(lib,"SDL_GetSurfaceColorKey","SDL_GetSurfaceColorKey")
 		->args({"surface","key"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:860:34
+// from SDL3/SDL_surface.h:882:34
 	makeExtern< bool (*)(struct SDL_Surface *,unsigned char,unsigned char,unsigned char) , SDL_SetSurfaceColorMod , SimNode_ExtFuncCall >(lib,"SDL_SetSurfaceColorMod","SDL_SetSurfaceColorMod")
 		->args({"surface","r","g","b"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:881:34
+// from SDL3/SDL_surface.h:903:34
 	makeExtern< bool (*)(struct SDL_Surface *,unsigned char *,unsigned char *,unsigned char *) , SDL_GetSurfaceColorMod , SimNode_ExtFuncCall >(lib,"SDL_GetSurfaceColorMod","SDL_GetSurfaceColorMod")
 		->args({"surface","r","g","b"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:904:34
+// from SDL3/SDL_surface.h:926:34
 	makeExtern< bool (*)(struct SDL_Surface *,unsigned char) , SDL_SetSurfaceAlphaMod , SimNode_ExtFuncCall >(lib,"SDL_SetSurfaceAlphaMod","SDL_SetSurfaceAlphaMod")
 		->args({"surface","alpha"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:921:34
+// from SDL3/SDL_surface.h:943:34
 	makeExtern< bool (*)(struct SDL_Surface *,unsigned char *) , SDL_GetSurfaceAlphaMod , SimNode_ExtFuncCall >(lib,"SDL_GetSurfaceAlphaMod","SDL_GetSurfaceAlphaMod")
 		->args({"surface","alpha"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:942:34
+// from SDL3/SDL_surface.h:964:34
 	makeExtern< bool (*)(struct SDL_Surface *,unsigned int) , SDL_SetSurfaceBlendMode , SimNode_ExtFuncCall >(lib,"SDL_SetSurfaceBlendMode","SDL_SetSurfaceBlendMode")
 		->args({"surface","blendMode"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:958:34
+// from SDL3/SDL_surface.h:980:34
 	makeExtern< bool (*)(struct SDL_Surface *,unsigned int *) , SDL_GetSurfaceBlendMode , SimNode_ExtFuncCall >(lib,"SDL_GetSurfaceBlendMode","SDL_GetSurfaceBlendMode")
 		->args({"surface","blendMode"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:982:34
+// from SDL3/SDL_surface.h:1004:34
 	makeExtern< bool (*)(struct SDL_Surface *,const struct SDL_Rect *) , SDL_SetSurfaceClipRect , SimNode_ExtFuncCall >(lib,"SDL_SetSurfaceClipRect","SDL_SetSurfaceClipRect")
 		->args({"surface","rect"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1004:34
+// from SDL3/SDL_surface.h:1026:34
 	makeExtern< bool (*)(struct SDL_Surface *,struct SDL_Rect *) , SDL_GetSurfaceClipRect , SimNode_ExtFuncCall >(lib,"SDL_GetSurfaceClipRect","SDL_GetSurfaceClipRect")
 		->args({"surface","rect"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1019:34
+// from SDL3/SDL_surface.h:1041:34
 	makeExtern< bool (*)(struct SDL_Surface *,enum SDL_FlipMode) , SDL_FlipSurface , SimNode_ExtFuncCall >(lib,"SDL_FlipSurface","SDL_FlipSurface")
 		->args({"surface","flip"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1048:43
+// from SDL3/SDL_surface.h:1070:43
 	makeExtern< struct SDL_Surface * (*)(struct SDL_Surface *,float) , SDL_RotateSurface , SimNode_ExtFuncCall >(lib,"SDL_RotateSurface","SDL_RotateSurface")
 		->args({"surface","angle"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1069:43
+// from SDL3/SDL_surface.h:1091:43
 	makeExtern< struct SDL_Surface * (*)(struct SDL_Surface *) , SDL_DuplicateSurface , SimNode_ExtFuncCall >(lib,"SDL_DuplicateSurface","SDL_DuplicateSurface")
 		->args({"surface"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1091:43
+// from SDL3/SDL_surface.h:1113:43
 	makeExtern< struct SDL_Surface * (*)(struct SDL_Surface *,int,int,enum SDL_ScaleMode) , SDL_ScaleSurface , SimNode_ExtFuncCall >(lib,"SDL_ScaleSurface","SDL_ScaleSurface")
 		->args({"surface","width","height","scaleMode"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1120:43
+// from SDL3/SDL_surface.h:1142:43
 	makeExtern< struct SDL_Surface * (*)(struct SDL_Surface *,enum SDL_PixelFormat) , SDL_ConvertSurface , SimNode_ExtFuncCall >(lib,"SDL_ConvertSurface","SDL_ConvertSurface")
 		->args({"surface","format"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1149:43
+// from SDL3/SDL_surface.h:1171:43
 	makeExtern< struct SDL_Surface * (*)(struct SDL_Surface *,enum SDL_PixelFormat,struct SDL_Palette *,enum SDL_Colorspace,unsigned int) , SDL_ConvertSurfaceAndColorspace , SimNode_ExtFuncCall >(lib,"SDL_ConvertSurfaceAndColorspace","SDL_ConvertSurfaceAndColorspace")
 		->args({"surface","format","palette","colorspace","props"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1173:34
+// from SDL3/SDL_surface.h:1195:34
 	makeExtern< bool (*)(int,int,enum SDL_PixelFormat,const void *,int,enum SDL_PixelFormat,void *,int) , SDL_ConvertPixels , SimNode_ExtFuncCall >(lib,"SDL_ConvertPixels","SDL_ConvertPixels")
 		->args({"width","height","src_format","src","src_pitch","dst_format","dst","dst_pitch"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1206:34
+// from SDL3/SDL_surface.h:1228:34
 	makeExtern< bool (*)(int,int,enum SDL_PixelFormat,enum SDL_Colorspace,unsigned int,const void *,int,enum SDL_PixelFormat,enum SDL_Colorspace,unsigned int,void *,int) , SDL_ConvertPixelsAndColorspace , SimNode_ExtFuncCall >(lib,"SDL_ConvertPixelsAndColorspace","SDL_ConvertPixelsAndColorspace")
 		->args({"width","height","src_format","src_colorspace","src_properties","src","src_pitch","dst_format","dst_colorspace","dst_properties","dst","dst_pitch"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1232:34
+// from SDL3/SDL_surface.h:1254:34
 	makeExtern< bool (*)(int,int,enum SDL_PixelFormat,const void *,int,enum SDL_PixelFormat,void *,int,bool) , SDL_PremultiplyAlpha , SimNode_ExtFuncCall >(lib,"SDL_PremultiplyAlpha","SDL_PremultiplyAlpha")
 		->args({"width","height","src_format","src","src_pitch","dst_format","dst","dst_pitch","linear"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1250:34
+// from SDL3/SDL_surface.h:1272:34
 	makeExtern< bool (*)(struct SDL_Surface *,bool) , SDL_PremultiplySurfaceAlpha , SimNode_ExtFuncCall >(lib,"SDL_PremultiplySurfaceAlpha","SDL_PremultiplySurfaceAlpha")
 		->args({"surface","linear"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1273:34
+// from SDL3/SDL_surface.h:1295:34
 	makeExtern< bool (*)(struct SDL_Surface *,float,float,float,float) , SDL_ClearSurface , SimNode_ExtFuncCall >(lib,"SDL_ClearSurface","SDL_ClearSurface")
 		->args({"surface","r","g","b","a"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1301:34
+// from SDL3/SDL_surface.h:1323:34
 	makeExtern< bool (*)(struct SDL_Surface *,const struct SDL_Rect *,unsigned int) , SDL_FillSurfaceRect , SimNode_ExtFuncCall >(lib,"SDL_FillSurfaceRect","SDL_FillSurfaceRect")
 		->args({"dst","rect","color"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1329:34
+// from SDL3/SDL_surface.h:1351:34
 	makeExtern< bool (*)(struct SDL_Surface *,const struct SDL_Rect *,int,unsigned int) , SDL_FillSurfaceRects , SimNode_ExtFuncCall >(lib,"SDL_FillSurfaceRects","SDL_FillSurfaceRects")
 		->args({"dst","rects","count","color"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1402:34
+// from SDL3/SDL_surface.h:1424:34
 	makeExtern< bool (*)(struct SDL_Surface *,const struct SDL_Rect *,struct SDL_Surface *,const struct SDL_Rect *) , SDL_BlitSurface , SimNode_ExtFuncCall >(lib,"SDL_BlitSurface","SDL_BlitSurface")
 		->args({"src","srcrect","dst","dstrect"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1426:34
+// from SDL3/SDL_surface.h:1448:34
 	makeExtern< bool (*)(struct SDL_Surface *,const struct SDL_Rect *,struct SDL_Surface *,const struct SDL_Rect *) , SDL_BlitSurfaceUnchecked , SimNode_ExtFuncCall >(lib,"SDL_BlitSurfaceUnchecked","SDL_BlitSurfaceUnchecked")
 		->args({"src","srcrect","dst","dstrect"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1450:34
+// from SDL3/SDL_surface.h:1472:34
 	makeExtern< bool (*)(struct SDL_Surface *,const struct SDL_Rect *,struct SDL_Surface *,const struct SDL_Rect *,enum SDL_ScaleMode) , SDL_BlitSurfaceScaled , SimNode_ExtFuncCall >(lib,"SDL_BlitSurfaceScaled","SDL_BlitSurfaceScaled")
 		->args({"src","srcrect","dst","dstrect","scaleMode"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1475:34
+// from SDL3/SDL_surface.h:1497:34
 	makeExtern< bool (*)(struct SDL_Surface *,const struct SDL_Rect *,struct SDL_Surface *,const struct SDL_Rect *,enum SDL_ScaleMode) , SDL_BlitSurfaceUncheckedScaled , SimNode_ExtFuncCall >(lib,"SDL_BlitSurfaceUncheckedScaled","SDL_BlitSurfaceUncheckedScaled")
 		->args({"src","srcrect","dst","dstrect","scaleMode"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1498:34
+// from SDL3/SDL_surface.h:1520:34
 	makeExtern< bool (*)(struct SDL_Surface *,const struct SDL_Rect *,struct SDL_Surface *,const struct SDL_Rect *,enum SDL_ScaleMode) , SDL_StretchSurface , SimNode_ExtFuncCall >(lib,"SDL_StretchSurface","SDL_StretchSurface")
 		->args({"src","srcrect","dst","dstrect","scaleMode"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1523:34
+// from SDL3/SDL_surface.h:1545:34
 	makeExtern< bool (*)(struct SDL_Surface *,const struct SDL_Rect *,struct SDL_Surface *,const struct SDL_Rect *) , SDL_BlitSurfaceTiled , SimNode_ExtFuncCall >(lib,"SDL_BlitSurfaceTiled","SDL_BlitSurfaceTiled")
 		->args({"src","srcrect","dst","dstrect"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1552:34
+// from SDL3/SDL_surface.h:1574:34
 	makeExtern< bool (*)(struct SDL_Surface *,const struct SDL_Rect *,float,enum SDL_ScaleMode,struct SDL_Surface *,const struct SDL_Rect *) , SDL_BlitSurfaceTiledWithScale , SimNode_ExtFuncCall >(lib,"SDL_BlitSurfaceTiledWithScale","SDL_BlitSurfaceTiledWithScale")
 		->args({"src","srcrect","scale","scaleMode","dst","dstrect"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1588:34
+// from SDL3/SDL_surface.h:1610:34
 	makeExtern< bool (*)(struct SDL_Surface *,const struct SDL_Rect *,int,int,int,int,float,enum SDL_ScaleMode,struct SDL_Surface *,const struct SDL_Rect *) , SDL_BlitSurface9Grid , SimNode_ExtFuncCall >(lib,"SDL_BlitSurface9Grid","SDL_BlitSurface9Grid")
 		->args({"src","srcrect","left_width","right_width","top_height","bottom_height","scale","scaleMode","dst","dstrect"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1621:36
+// from SDL3/SDL_surface.h:1643:36
 	makeExtern< unsigned int (*)(struct SDL_Surface *,unsigned char,unsigned char,unsigned char) , SDL_MapSurfaceRGB , SimNode_ExtFuncCall >(lib,"SDL_MapSurfaceRGB","SDL_MapSurfaceRGB")
 		->args({"surface","r","g","b"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1655:36
+// from SDL3/SDL_surface.h:1677:36
 	makeExtern< unsigned int (*)(struct SDL_Surface *,unsigned char,unsigned char,unsigned char,unsigned char) , SDL_MapSurfaceRGBA , SimNode_ExtFuncCall >(lib,"SDL_MapSurfaceRGBA","SDL_MapSurfaceRGBA")
 		->args({"surface","r","g","b","a"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1685:34
+// from SDL3/SDL_surface.h:1707:34
 	makeExtern< bool (*)(struct SDL_Surface *,int,int,unsigned char *,unsigned char *,unsigned char *,unsigned char *) , SDL_ReadSurfacePixel , SimNode_ExtFuncCall >(lib,"SDL_ReadSurfacePixel","SDL_ReadSurfacePixel")
 		->args({"surface","x","y","r","g","b","a"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1712:34
+// from SDL3/SDL_surface.h:1734:34
 	makeExtern< bool (*)(struct SDL_Surface *,int,int,float *,float *,float *,float *) , SDL_ReadSurfacePixelFloat , SimNode_ExtFuncCall >(lib,"SDL_ReadSurfacePixelFloat","SDL_ReadSurfacePixelFloat")
 		->args({"surface","x","y","r","g","b","a"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1738:34
+// from SDL3/SDL_surface.h:1760:34
 	makeExtern< bool (*)(struct SDL_Surface *,int,int,unsigned char,unsigned char,unsigned char,unsigned char) , SDL_WriteSurfacePixel , SimNode_ExtFuncCall >(lib,"SDL_WriteSurfacePixel","SDL_WriteSurfacePixel")
 		->args({"surface","x","y","r","g","b","a"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_surface.h:1761:34
+// from SDL3/SDL_surface.h:1783:34
 	makeExtern< bool (*)(struct SDL_Surface *,int,int,float,float,float,float) , SDL_WriteSurfacePixelFloat , SimNode_ExtFuncCall >(lib,"SDL_WriteSurfacePixelFloat","SDL_WriteSurfacePixelFloat")
 		->args({"surface","x","y","r","g","b","a"})
 		->addToModule(*this, SideEffects::worstDefault);
@@ -3530,329 +3533,329 @@ makeExtern<decltype(&SDL_SetClipboardData), SDL_SetClipboardData, SimNode_ExtFun
 	makeExtern< struct SDL_Window ** (*)(int *) , SDL_GetWindows , SimNode_ExtFuncCall >(lib,"SDL_GetWindows","SDL_GetWindows")
 		->args({"count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1184:42
+// from SDL3/SDL_video.h:1192:42
 	makeExtern< struct SDL_Window * (*)(const char *,int,int,SDL_WindowFlags) , SDL_CreateWindow , SimNode_ExtFuncCall >(lib,"SDL_CreateWindow","SDL_CreateWindow")
 		->args({"title","w","h","flags"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1260:42
+// from SDL3/SDL_video.h:1268:42
 	makeExtern< struct SDL_Window * (*)(struct SDL_Window *,int,int,int,int,SDL_WindowFlags) , SDL_CreatePopupWindow , SimNode_ExtFuncCall >(lib,"SDL_CreatePopupWindow","SDL_CreatePopupWindow")
 		->args({"parent","offset_x","offset_y","w","h","flags"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1409:42
+// from SDL3/SDL_video.h:1417:42
 	makeExtern< struct SDL_Window * (*)(unsigned int) , SDL_CreateWindowWithProperties , SimNode_ExtFuncCall >(lib,"SDL_CreateWindowWithProperties","SDL_CreateWindowWithProperties")
 		->args({"props"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1466:42
+// from SDL3/SDL_video.h:1474:42
 	makeExtern< unsigned int (*)(struct SDL_Window *) , SDL_GetWindowID , SimNode_ExtFuncCall >(lib,"SDL_GetWindowID","SDL_GetWindowID")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1484:42
+// from SDL3/SDL_video.h:1492:42
 	makeExtern< struct SDL_Window * (*)(unsigned int) , SDL_GetWindowFromID , SimNode_ExtFuncCall >(lib,"SDL_GetWindowFromID","SDL_GetWindowFromID")
 		->args({"id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1499:42
+// from SDL3/SDL_video.h:1507:42
 	makeExtern< struct SDL_Window * (*)(struct SDL_Window *) , SDL_GetWindowParent , SimNode_ExtFuncCall >(lib,"SDL_GetWindowParent","SDL_GetWindowParent")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1628:46
+// from SDL3/SDL_video.h:1636:46
 	makeExtern< unsigned int (*)(struct SDL_Window *) , SDL_GetWindowProperties , SimNode_ExtFuncCall >(lib,"SDL_GetWindowProperties","SDL_GetWindowProperties")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1687:45
+// from SDL3/SDL_video.h:1695:45
 	makeExtern< SDL_WindowFlags (*)(struct SDL_Window *) , SDL_GetWindowFlags , SimNode_ExtFuncCall >(lib,"SDL_GetWindowFlags","SDL_GetWindowFlags")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1705:34
+// from SDL3/SDL_video.h:1713:34
 	makeExtern< bool (*)(struct SDL_Window *,const char *) , SDL_SetWindowTitle , SimNode_ExtFuncCall >(lib,"SDL_SetWindowTitle","SDL_SetWindowTitle")
 		->args({"window","title"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1720:42
+// from SDL3/SDL_video.h:1728:42
 	makeExtern< const char * (*)(struct SDL_Window *) , SDL_GetWindowTitle , SimNode_ExtFuncCall >(lib,"SDL_GetWindowTitle","SDL_GetWindowTitle")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1747:34
+// from SDL3/SDL_video.h:1755:34
 	makeExtern< bool (*)(struct SDL_Window *,struct SDL_Surface *) , SDL_SetWindowIcon , SimNode_ExtFuncCall >(lib,"SDL_SetWindowIcon","SDL_SetWindowIcon")
 		->args({"window","icon"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1788:34
+// from SDL3/SDL_video.h:1796:34
 	makeExtern< bool (*)(struct SDL_Window *,int,int) , SDL_SetWindowPosition , SimNode_ExtFuncCall >(lib,"SDL_SetWindowPosition","SDL_SetWindowPosition")
 		->args({"window","x","y"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1813:34
+// from SDL3/SDL_video.h:1821:34
 	makeExtern< bool (*)(struct SDL_Window *,int *,int *) , SDL_GetWindowPosition , SimNode_ExtFuncCall >(lib,"SDL_GetWindowPosition","SDL_GetWindowPosition")
 		->args({"window","x","y"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1850:34
+// from SDL3/SDL_video.h:1858:34
 	makeExtern< bool (*)(struct SDL_Window *,int,int) , SDL_SetWindowSize , SimNode_ExtFuncCall >(lib,"SDL_SetWindowSize","SDL_SetWindowSize")
 		->args({"window","w","h"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1874:34
+// from SDL3/SDL_video.h:1882:34
 	makeExtern< bool (*)(struct SDL_Window *,int *,int *) , SDL_GetWindowSize , SimNode_ExtFuncCall >(lib,"SDL_GetWindowSize","SDL_GetWindowSize")
 		->args({"window","w","h"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1896:34
+// from SDL3/SDL_video.h:1904:34
 	makeExtern< bool (*)(struct SDL_Window *,struct SDL_Rect *) , SDL_GetWindowSafeArea , SimNode_ExtFuncCall >(lib,"SDL_GetWindowSafeArea","SDL_GetWindowSafeArea")
 		->args({"window","rect"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1937:34
+// from SDL3/SDL_video.h:1945:34
 	makeExtern< bool (*)(struct SDL_Window *,float,float) , SDL_SetWindowAspectRatio , SimNode_ExtFuncCall >(lib,"SDL_SetWindowAspectRatio","SDL_SetWindowAspectRatio")
 		->args({"window","min_aspect","max_aspect"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1956:34
+// from SDL3/SDL_video.h:1964:34
 	makeExtern< bool (*)(struct SDL_Window *,float *,float *) , SDL_GetWindowAspectRatio , SimNode_ExtFuncCall >(lib,"SDL_GetWindowAspectRatio","SDL_GetWindowAspectRatio")
 		->args({"window","min_aspect","max_aspect"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:1993:34
+// from SDL3/SDL_video.h:2001:34
 	makeExtern< bool (*)(struct SDL_Window *,int *,int *,int *,int *) , SDL_GetWindowBordersSize , SimNode_ExtFuncCall >(lib,"SDL_GetWindowBordersSize","SDL_GetWindowBordersSize")
 		->args({"window","top","left","bottom","right"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2013:34
+// from SDL3/SDL_video.h:2021:34
 	makeExtern< bool (*)(struct SDL_Window *,int *,int *) , SDL_GetWindowSizeInPixels , SimNode_ExtFuncCall >(lib,"SDL_GetWindowSizeInPixels","SDL_GetWindowSizeInPixels")
 		->args({"window","w","h"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2031:34
+// from SDL3/SDL_video.h:2039:34
 	makeExtern< bool (*)(struct SDL_Window *,int,int) , SDL_SetWindowMinimumSize , SimNode_ExtFuncCall >(lib,"SDL_SetWindowMinimumSize","SDL_SetWindowMinimumSize")
 		->args({"window","min_w","min_h"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2051:34
+// from SDL3/SDL_video.h:2059:34
 	makeExtern< bool (*)(struct SDL_Window *,int *,int *) , SDL_GetWindowMinimumSize , SimNode_ExtFuncCall >(lib,"SDL_GetWindowMinimumSize","SDL_GetWindowMinimumSize")
 		->args({"window","w","h"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2069:34
+// from SDL3/SDL_video.h:2077:34
 	makeExtern< bool (*)(struct SDL_Window *,int,int) , SDL_SetWindowMaximumSize , SimNode_ExtFuncCall >(lib,"SDL_SetWindowMaximumSize","SDL_SetWindowMaximumSize")
 		->args({"window","max_w","max_h"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2089:34
+// from SDL3/SDL_video.h:2097:34
 	makeExtern< bool (*)(struct SDL_Window *,int *,int *) , SDL_GetWindowMaximumSize , SimNode_ExtFuncCall >(lib,"SDL_GetWindowMaximumSize","SDL_GetWindowMaximumSize")
 		->args({"window","w","h"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2111:34
+// from SDL3/SDL_video.h:2119:34
 	makeExtern< bool (*)(struct SDL_Window *,bool) , SDL_SetWindowBordered , SimNode_ExtFuncCall >(lib,"SDL_SetWindowBordered","SDL_SetWindowBordered")
 		->args({"window","bordered"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2133:34
+// from SDL3/SDL_video.h:2141:34
 	makeExtern< bool (*)(struct SDL_Window *,bool) , SDL_SetWindowResizable , SimNode_ExtFuncCall >(lib,"SDL_SetWindowResizable","SDL_SetWindowResizable")
 		->args({"window","resizable"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2152:34
+// from SDL3/SDL_video.h:2160:34
 	makeExtern< bool (*)(struct SDL_Window *,bool) , SDL_SetWindowAlwaysOnTop , SimNode_ExtFuncCall >(lib,"SDL_SetWindowAlwaysOnTop","SDL_SetWindowAlwaysOnTop")
 		->args({"window","on_top"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2183:34
+// from SDL3/SDL_video.h:2191:34
 	makeExtern< bool (*)(struct SDL_Window *,bool) , SDL_SetWindowFillDocument , SimNode_ExtFuncCall >(lib,"SDL_SetWindowFillDocument","SDL_SetWindowFillDocument")
 		->args({"window","fill"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2199:34
+// from SDL3/SDL_video.h:2207:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_ShowWindow , SimNode_ExtFuncCall >(lib,"SDL_ShowWindow","SDL_ShowWindow")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2215:34
+// from SDL3/SDL_video.h:2223:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_HideWindow , SimNode_ExtFuncCall >(lib,"SDL_HideWindow","SDL_HideWindow")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2235:34
+// from SDL3/SDL_video.h:2243:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_RaiseWindow , SimNode_ExtFuncCall >(lib,"SDL_RaiseWindow","SDL_RaiseWindow")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2269:34
+// from SDL3/SDL_video.h:2277:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_MaximizeWindow , SimNode_ExtFuncCall >(lib,"SDL_MaximizeWindow","SDL_MaximizeWindow")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2298:34
+// from SDL3/SDL_video.h:2306:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_MinimizeWindow , SimNode_ExtFuncCall >(lib,"SDL_MinimizeWindow","SDL_MinimizeWindow")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2328:34
+// from SDL3/SDL_video.h:2336:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_RestoreWindow , SimNode_ExtFuncCall >(lib,"SDL_RestoreWindow","SDL_RestoreWindow")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2360:34
+// from SDL3/SDL_video.h:2368:34
 	makeExtern< bool (*)(struct SDL_Window *,bool) , SDL_SetWindowFullscreen , SimNode_ExtFuncCall >(lib,"SDL_SetWindowFullscreen","SDL_SetWindowFullscreen")
 		->args({"window","fullscreen"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2391:34
+// from SDL3/SDL_video.h:2399:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_SyncWindow , SimNode_ExtFuncCall >(lib,"SDL_SyncWindow","SDL_SyncWindow")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2406:34
+// from SDL3/SDL_video.h:2414:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_WindowHasSurface , SimNode_ExtFuncCall >(lib,"SDL_WindowHasSurface","SDL_WindowHasSurface")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2435:43
+// from SDL3/SDL_video.h:2443:43
 	makeExtern< struct SDL_Surface * (*)(struct SDL_Window *) , SDL_GetWindowSurface , SimNode_ExtFuncCall >(lib,"SDL_GetWindowSurface","SDL_GetWindowSurface")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2461:34
+// from SDL3/SDL_video.h:2469:34
 	makeExtern< bool (*)(struct SDL_Window *,int) , SDL_SetWindowSurfaceVSync , SimNode_ExtFuncCall >(lib,"SDL_SetWindowSurfaceVSync","SDL_SetWindowSurfaceVSync")
 		->args({"window","vsync"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2481:34
+// from SDL3/SDL_video.h:2489:34
 	makeExtern< bool (*)(struct SDL_Window *,int *) , SDL_GetWindowSurfaceVSync , SimNode_ExtFuncCall >(lib,"SDL_GetWindowSurfaceVSync","SDL_GetWindowSurfaceVSync")
 		->args({"window","vsync"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2502:34
+// from SDL3/SDL_video.h:2510:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_UpdateWindowSurface , SimNode_ExtFuncCall >(lib,"SDL_UpdateWindowSurface","SDL_UpdateWindowSurface")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2531:34
+// from SDL3/SDL_video.h:2539:34
 	makeExtern< bool (*)(struct SDL_Window *,const struct SDL_Rect *,int) , SDL_UpdateWindowSurfaceRects , SimNode_ExtFuncCall >(lib,"SDL_UpdateWindowSurfaceRects","SDL_UpdateWindowSurfaceRects")
 		->args({"window","rects","numrects"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2547:34
+// from SDL3/SDL_video.h:2555:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_DestroyWindowSurface , SimNode_ExtFuncCall >(lib,"SDL_DestroyWindowSurface","SDL_DestroyWindowSurface")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2580:34
+// from SDL3/SDL_video.h:2588:34
 	makeExtern< bool (*)(struct SDL_Window *,bool) , SDL_SetWindowKeyboardGrab , SimNode_ExtFuncCall >(lib,"SDL_SetWindowKeyboardGrab","SDL_SetWindowKeyboardGrab")
 		->args({"window","grabbed"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2600:34
+// from SDL3/SDL_video.h:2608:34
 	makeExtern< bool (*)(struct SDL_Window *,bool) , SDL_SetWindowMouseGrab , SimNode_ExtFuncCall >(lib,"SDL_SetWindowMouseGrab","SDL_SetWindowMouseGrab")
 		->args({"window","grabbed"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2614:34
+// from SDL3/SDL_video.h:2622:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_GetWindowKeyboardGrab , SimNode_ExtFuncCall >(lib,"SDL_GetWindowKeyboardGrab","SDL_GetWindowKeyboardGrab")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2631:34
+// from SDL3/SDL_video.h:2639:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_GetWindowMouseGrab , SimNode_ExtFuncCall >(lib,"SDL_GetWindowMouseGrab","SDL_GetWindowMouseGrab")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2645:42
+// from SDL3/SDL_video.h:2653:42
 	makeExtern< struct SDL_Window * (*)() , SDL_GetGrabbedWindow , SimNode_ExtFuncCall >(lib,"SDL_GetGrabbedWindow","SDL_GetGrabbedWindow")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2667:34
+// from SDL3/SDL_video.h:2675:34
 	makeExtern< bool (*)(struct SDL_Window *,const struct SDL_Rect *) , SDL_SetWindowMouseRect , SimNode_ExtFuncCall >(lib,"SDL_SetWindowMouseRect","SDL_SetWindowMouseRect")
 		->args({"window","rect"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2684:46
+// from SDL3/SDL_video.h:2692:46
 	makeExtern< const struct SDL_Rect * (*)(struct SDL_Window *) , SDL_GetWindowMouseRect , SimNode_ExtFuncCall >(lib,"SDL_GetWindowMouseRect","SDL_GetWindowMouseRect")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2705:34
+// from SDL3/SDL_video.h:2713:34
 	makeExtern< bool (*)(struct SDL_Window *,float) , SDL_SetWindowOpacity , SimNode_ExtFuncCall >(lib,"SDL_SetWindowOpacity","SDL_SetWindowOpacity")
 		->args({"window","opacity"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2723:35
+// from SDL3/SDL_video.h:2731:35
 	makeExtern< float (*)(struct SDL_Window *) , SDL_GetWindowOpacity , SimNode_ExtFuncCall >(lib,"SDL_GetWindowOpacity","SDL_GetWindowOpacity")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2757:34
+// from SDL3/SDL_video.h:2765:34
 	makeExtern< bool (*)(struct SDL_Window *,struct SDL_Window *) , SDL_SetWindowParent , SimNode_ExtFuncCall >(lib,"SDL_SetWindowParent","SDL_SetWindowParent")
 		->args({"window","parent"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2777:34
+// from SDL3/SDL_video.h:2785:34
 	makeExtern< bool (*)(struct SDL_Window *,bool) , SDL_SetWindowModal , SimNode_ExtFuncCall >(lib,"SDL_SetWindowModal","SDL_SetWindowModal")
 		->args({"window","modal"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2791:34
+// from SDL3/SDL_video.h:2799:34
 	makeExtern< bool (*)(struct SDL_Window *,bool) , SDL_SetWindowFocusable , SimNode_ExtFuncCall >(lib,"SDL_SetWindowFocusable","SDL_SetWindowFocusable")
 		->args({"window","focusable"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2817:34
+// from SDL3/SDL_video.h:2825:34
 	makeExtern< bool (*)(struct SDL_Window *,int,int) , SDL_ShowWindowSystemMenu , SimNode_ExtFuncCall >(lib,"SDL_ShowWindowSystemMenu","SDL_ShowWindowSystemMenu")
 		->args({"window","x","y"})
 		->addToModule(*this, SideEffects::worstDefault);
 makeExtern<decltype(&SDL_SetWindowHitTest), SDL_SetWindowHitTest, SimNode_ExtFuncCall>(lib,"SDL_SetWindowHitTest","SDL_SetWindowHitTestAddress")->args({"window","callback","callback_data"})->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2926:34
+// from SDL3/SDL_video.h:2934:34
 	makeExtern< bool (*)(struct SDL_Window *,struct SDL_Surface *) , SDL_SetWindowShape , SimNode_ExtFuncCall >(lib,"SDL_SetWindowShape","SDL_SetWindowShape")
 		->args({"window","shape"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2940:34
+// from SDL3/SDL_video.h:2948:34
 	makeExtern< bool (*)(struct SDL_Window *,enum SDL_FlashOperation) , SDL_FlashWindow , SimNode_ExtFuncCall >(lib,"SDL_FlashWindow","SDL_FlashWindow")
 		->args({"window","operation"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2955:34
+// from SDL3/SDL_video.h:2963:34
 	makeExtern< bool (*)(struct SDL_Window *,enum SDL_ProgressState) , SDL_SetWindowProgressState , SimNode_ExtFuncCall >(lib,"SDL_SetWindowProgressState","SDL_SetWindowProgressState")
 		->args({"window","state"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2968:47
+// from SDL3/SDL_video.h:2976:47
 	makeExtern< enum SDL_ProgressState (*)(struct SDL_Window *) , SDL_GetWindowProgressState , SimNode_ExtFuncCall >(lib,"SDL_GetWindowProgressState","SDL_GetWindowProgressState")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2983:34
+// from SDL3/SDL_video.h:2991:34
 	makeExtern< bool (*)(struct SDL_Window *,float) , SDL_SetWindowProgressValue , SimNode_ExtFuncCall >(lib,"SDL_SetWindowProgressValue","SDL_SetWindowProgressValue")
 		->args({"window","value"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:2996:35
+// from SDL3/SDL_video.h:3004:35
 	makeExtern< float (*)(struct SDL_Window *) , SDL_GetWindowProgressValue , SimNode_ExtFuncCall >(lib,"SDL_GetWindowProgressValue","SDL_GetWindowProgressValue")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3018:34
+// from SDL3/SDL_video.h:3026:34
 	makeExtern< void (*)(struct SDL_Window *) , SDL_DestroyWindow , SimNode_ExtFuncCall >(lib,"SDL_DestroyWindow","SDL_DestroyWindow")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3037:34
+// from SDL3/SDL_video.h:3045:34
 	makeExtern< bool (*)() , SDL_ScreenSaverEnabled , SimNode_ExtFuncCall >(lib,"SDL_ScreenSaverEnabled","SDL_ScreenSaverEnabled")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3052:34
+// from SDL3/SDL_video.h:3060:34
 	makeExtern< bool (*)() , SDL_EnableScreenSaver , SimNode_ExtFuncCall >(lib,"SDL_EnableScreenSaver","SDL_EnableScreenSaver")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3073:34
+// from SDL3/SDL_video.h:3081:34
 	makeExtern< bool (*)() , SDL_DisableScreenSaver , SimNode_ExtFuncCall >(lib,"SDL_DisableScreenSaver","SDL_DisableScreenSaver")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3103:34
+// from SDL3/SDL_video.h:3111:34
 	makeExtern< bool (*)(const char *) , SDL_GL_LoadLibrary , SimNode_ExtFuncCall >(lib,"SDL_GL_LoadLibrary","SDL_GL_LoadLibrary")
 		->args({"path"})
 		->addToModule(*this, SideEffects::worstDefault);
 makeExtern<decltype(&SDL_GL_GetProcAddress), SDL_GL_GetProcAddress, SimNode_ExtFuncCall>(lib,"SDL_GL_GetProcAddress","SDL_GL_GetProcAddressAddress")->args({"proc"})->addToModule(*this, SideEffects::worstDefault);
 makeExtern<decltype(&SDL_EGL_GetProcAddress), SDL_EGL_GetProcAddress, SimNode_ExtFuncCall>(lib,"SDL_EGL_GetProcAddress","SDL_EGL_GetProcAddressAddress")->args({"proc"})->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3188:34
+// from SDL3/SDL_video.h:3198:34
 	makeExtern< void (*)() , SDL_GL_UnloadLibrary , SimNode_ExtFuncCall >(lib,"SDL_GL_UnloadLibrary","SDL_GL_UnloadLibrary")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3211:34
+// from SDL3/SDL_video.h:3222:34
 	makeExtern< bool (*)(const char *) , SDL_GL_ExtensionSupported , SimNode_ExtFuncCall >(lib,"SDL_GL_ExtensionSupported","SDL_GL_ExtensionSupported")
 		->args({"extension"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3223:34
+// from SDL3/SDL_video.h:3238:34
 	makeExtern< void (*)() , SDL_GL_ResetAttributes , SimNode_ExtFuncCall >(lib,"SDL_GL_ResetAttributes","SDL_GL_ResetAttributes")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3246:34
+// from SDL3/SDL_video.h:3265:34
 	makeExtern< bool (*)(enum SDL_GLAttr,int) , SDL_GL_SetAttribute , SimNode_ExtFuncCall >(lib,"SDL_GL_SetAttribute","SDL_GL_SetAttribute")
 		->args({"attr","value"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3264:34
+// from SDL3/SDL_video.h:3286:34
 	makeExtern< bool (*)(enum SDL_GLAttr,int *) , SDL_GL_GetAttribute , SimNode_ExtFuncCall >(lib,"SDL_GL_GetAttribute","SDL_GL_GetAttribute")
 		->args({"attr","value"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3294:43
+// from SDL3/SDL_video.h:3316:43
 	makeExtern< struct SDL_GLContextState * (*)(struct SDL_Window *) , SDL_GL_CreateContext , SimNode_ExtFuncCall >(lib,"SDL_GL_CreateContext","SDL_GL_CreateContext")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3312:34
+// from SDL3/SDL_video.h:3342:34
 	makeExtern< bool (*)(struct SDL_Window *,struct SDL_GLContextState *) , SDL_GL_MakeCurrent , SimNode_ExtFuncCall >(lib,"SDL_GL_MakeCurrent","SDL_GL_MakeCurrent")
 		->args({"window","context"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3324:42
+// from SDL3/SDL_video.h:3354:42
 	makeExtern< struct SDL_Window * (*)() , SDL_GL_GetCurrentWindow , SimNode_ExtFuncCall >(lib,"SDL_GL_GetCurrentWindow","SDL_GL_GetCurrentWindow")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3338:43
+// from SDL3/SDL_video.h:3368:43
 	makeExtern< struct SDL_GLContextState * (*)() , SDL_GL_GetCurrentContext , SimNode_ExtFuncCall >(lib,"SDL_GL_GetCurrentContext","SDL_GL_GetCurrentContext")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3350:44
+// from SDL3/SDL_video.h:3380:44
 	makeExtern< void * (*)() , SDL_EGL_GetCurrentDisplay , SimNode_ExtFuncCall >(lib,"SDL_EGL_GetCurrentDisplay","SDL_EGL_GetCurrentDisplay")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3362:43
+// from SDL3/SDL_video.h:3392:43
 	makeExtern< void * (*)() , SDL_EGL_GetCurrentConfig , SimNode_ExtFuncCall >(lib,"SDL_EGL_GetCurrentConfig","SDL_EGL_GetCurrentConfig")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3375:44
+// from SDL3/SDL_video.h:3407:44
 	makeExtern< void * (*)(struct SDL_Window *) , SDL_EGL_GetWindowSurface , SimNode_ExtFuncCall >(lib,"SDL_EGL_GetWindowSurface","SDL_EGL_GetWindowSurface")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
 makeExtern<decltype(&SDL_EGL_SetAttributeCallbacks), SDL_EGL_SetAttributeCallbacks, SimNode_ExtFuncCall>(lib,"SDL_EGL_SetAttributeCallbacks","SDL_EGL_SetAttributeCallbacksAddress")->args({"platformAttribCallback","surfaceAttribCallback","contextAttribCallback","userdata"})->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3430:34
+// from SDL3/SDL_video.h:3467:34
 	makeExtern< bool (*)(int) , SDL_GL_SetSwapInterval , SimNode_ExtFuncCall >(lib,"SDL_GL_SetSwapInterval","SDL_GL_SetSwapInterval")
 		->args({"interval"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3451:34
+// from SDL3/SDL_video.h:3489:34
 	makeExtern< bool (*)(int *) , SDL_GL_GetSwapInterval , SimNode_ExtFuncCall >(lib,"SDL_GL_GetSwapInterval","SDL_GL_GetSwapInterval")
 		->args({"interval"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3471:34
+// from SDL3/SDL_video.h:3509:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_GL_SwapWindow , SimNode_ExtFuncCall >(lib,"SDL_GL_SwapWindow","SDL_GL_SwapWindow")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_video.h:3486:34
+// from SDL3/SDL_video.h:3524:34
 	makeExtern< bool (*)(struct SDL_GLContextState *) , SDL_GL_DestroyContext , SimNode_ExtFuncCall >(lib,"SDL_GL_DestroyContext","SDL_GL_DestroyContext")
 		->args({"context"})
 		->addToModule(*this, SideEffects::worstDefault);
@@ -4154,291 +4157,291 @@ makeExtern<decltype(&SDL_ShowFileDialogWithProperties), SDL_ShowFileDialogWithPr
 	makeExtern< enum SDL_PowerState (*)(struct SDL_Joystick *,int *) , SDL_GetJoystickPowerInfo , SimNode_ExtFuncCall >(lib,"SDL_GetJoystickPowerInfo","SDL_GetJoystickPowerInfo")
 		->args({"joystick","percent"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:346:33
+// from SDL3/SDL_gamepad.h:347:33
 	makeExtern< int (*)(const char *) , SDL_AddGamepadMapping , SimNode_ExtFuncCall >(lib,"SDL_AddGamepadMapping","SDL_AddGamepadMapping")
 		->args({"mapping"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:386:33
+// from SDL3/SDL_gamepad.h:387:33
 	makeExtern< int (*)(struct SDL_IOStream *,bool) , SDL_AddGamepadMappingsFromIO , SimNode_ExtFuncCall >(lib,"SDL_AddGamepadMappingsFromIO","SDL_AddGamepadMappingsFromIO")
 		->args({"src","closeio"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:420:33
+// from SDL3/SDL_gamepad.h:421:33
 	makeExtern< int (*)(const char *) , SDL_AddGamepadMappingsFromFile , SimNode_ExtFuncCall >(lib,"SDL_AddGamepadMappingsFromFile","SDL_AddGamepadMappingsFromFile")
 		->args({"file"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:434:34
+// from SDL3/SDL_gamepad.h:435:34
 	makeExtern< bool (*)() , SDL_ReloadGamepadMappings , SimNode_ExtFuncCall >(lib,"SDL_ReloadGamepadMappings","SDL_ReloadGamepadMappings")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:450:37
+// from SDL3/SDL_gamepad.h:451:37
 	makeExtern< char ** (*)(int *) , SDL_GetGamepadMappings , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadMappings","SDL_GetGamepadMappings")
 		->args({"count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:467:36
+// from SDL3/SDL_gamepad.h:468:36
 	makeExtern< char * (*)(struct SDL_GUID) , SDL_GetGamepadMappingForGUID , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadMappingForGUID","SDL_GetGamepadMappingForGUID")
 		->args({"guid"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:488:36
+// from SDL3/SDL_gamepad.h:489:36
 	makeExtern< char * (*)(struct SDL_Gamepad *) , SDL_GetGamepadMapping , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadMapping","SDL_GetGamepadMapping")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:508:34
+// from SDL3/SDL_gamepad.h:509:34
 	makeExtern< bool (*)(unsigned int,const char *) , SDL_SetGamepadMapping , SimNode_ExtFuncCall >(lib,"SDL_SetGamepadMapping","SDL_SetGamepadMapping")
 		->args({"instance_id","mapping"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:521:34
+// from SDL3/SDL_gamepad.h:522:34
 	makeExtern< bool (*)() , SDL_HasGamepad , SimNode_ExtFuncCall >(lib,"SDL_HasGamepad","SDL_HasGamepad")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:539:46
+// from SDL3/SDL_gamepad.h:540:46
 	makeExtern< unsigned int * (*)(int *) , SDL_GetGamepads , SimNode_ExtFuncCall >(lib,"SDL_GetGamepads","SDL_GetGamepads")
 		->args({"count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:555:34
+// from SDL3/SDL_gamepad.h:556:34
 	makeExtern< bool (*)(unsigned int) , SDL_IsGamepad , SimNode_ExtFuncCall >(lib,"SDL_IsGamepad","SDL_IsGamepad")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:573:42
+// from SDL3/SDL_gamepad.h:574:42
 	makeExtern< const char * (*)(unsigned int) , SDL_GetGamepadNameForID , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadNameForID","SDL_GetGamepadNameForID")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:591:42
+// from SDL3/SDL_gamepad.h:592:42
 	makeExtern< const char * (*)(unsigned int) , SDL_GetGamepadPathForID , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadPathForID","SDL_GetGamepadPathForID")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:608:33
+// from SDL3/SDL_gamepad.h:609:33
 	makeExtern< int (*)(unsigned int) , SDL_GetGamepadPlayerIndexForID , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadPlayerIndexForID","SDL_GetGamepadPlayerIndexForID")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:626:38
+// from SDL3/SDL_gamepad.h:627:38
 	makeExtern< struct SDL_GUID (*)(unsigned int) , SDL_GetGamepadGUIDForID , SimNode_ExtFuncCallAndCopyOrMove >(lib,"SDL_GetGamepadGUIDForID","SDL_GetGamepadGUIDForID")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:645:36
+// from SDL3/SDL_gamepad.h:646:36
 	makeExtern< unsigned short (*)(unsigned int) , SDL_GetGamepadVendorForID , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadVendorForID","SDL_GetGamepadVendorForID")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:664:36
+// from SDL3/SDL_gamepad.h:665:36
 	makeExtern< unsigned short (*)(unsigned int) , SDL_GetGamepadProductForID , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadProductForID","SDL_GetGamepadProductForID")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:683:36
+// from SDL3/SDL_gamepad.h:684:36
 	makeExtern< unsigned short (*)(unsigned int) , SDL_GetGamepadProductVersionForID , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadProductVersionForID","SDL_GetGamepadProductVersionForID")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:701:45
+// from SDL3/SDL_gamepad.h:702:45
 	makeExtern< enum SDL_GamepadType (*)(unsigned int) , SDL_GetGamepadTypeForID , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadTypeForID","SDL_GetGamepadTypeForID")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:719:45
+// from SDL3/SDL_gamepad.h:720:45
 	makeExtern< enum SDL_GamepadType (*)(unsigned int) , SDL_GetRealGamepadTypeForID , SimNode_ExtFuncCall >(lib,"SDL_GetRealGamepadTypeForID","SDL_GetRealGamepadTypeForID")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:737:36
+// from SDL3/SDL_gamepad.h:738:36
 	makeExtern< char * (*)(unsigned int) , SDL_GetGamepadMappingForID , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadMappingForID","SDL_GetGamepadMappingForID")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:753:43
+// from SDL3/SDL_gamepad.h:754:43
 	makeExtern< struct SDL_Gamepad * (*)(unsigned int) , SDL_OpenGamepad , SimNode_ExtFuncCall >(lib,"SDL_OpenGamepad","SDL_OpenGamepad")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:767:43
+// from SDL3/SDL_gamepad.h:768:43
 	makeExtern< struct SDL_Gamepad * (*)(unsigned int) , SDL_GetGamepadFromID , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadFromID","SDL_GetGamepadFromID")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:782:43
+// from SDL3/SDL_gamepad.h:783:43
 	makeExtern< struct SDL_Gamepad * (*)(int) , SDL_GetGamepadFromPlayerIndex , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadFromPlayerIndex","SDL_GetGamepadFromPlayerIndex")
 		->args({"player_index"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:811:46
+// from SDL3/SDL_gamepad.h:812:46
 	makeExtern< unsigned int (*)(struct SDL_Gamepad *) , SDL_GetGamepadProperties , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadProperties","SDL_GetGamepadProperties")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:831:44
+// from SDL3/SDL_gamepad.h:832:44
 	makeExtern< unsigned int (*)(struct SDL_Gamepad *) , SDL_GetGamepadID , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadID","SDL_GetGamepadID")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:847:42
+// from SDL3/SDL_gamepad.h:848:42
 	makeExtern< const char * (*)(struct SDL_Gamepad *) , SDL_GetGamepadName , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadName","SDL_GetGamepadName")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:863:42
+// from SDL3/SDL_gamepad.h:864:42
 	makeExtern< const char * (*)(struct SDL_Gamepad *) , SDL_GetGamepadPath , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadPath","SDL_GetGamepadPath")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:878:45
+// from SDL3/SDL_gamepad.h:879:45
 	makeExtern< enum SDL_GamepadType (*)(struct SDL_Gamepad *) , SDL_GetGamepadType , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadType","SDL_GetGamepadType")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:893:45
+// from SDL3/SDL_gamepad.h:894:45
 	makeExtern< enum SDL_GamepadType (*)(struct SDL_Gamepad *) , SDL_GetRealGamepadType , SimNode_ExtFuncCall >(lib,"SDL_GetRealGamepadType","SDL_GetRealGamepadType")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:909:33
+// from SDL3/SDL_gamepad.h:910:33
 	makeExtern< int (*)(struct SDL_Gamepad *) , SDL_GetGamepadPlayerIndex , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadPlayerIndex","SDL_GetGamepadPlayerIndex")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:926:34
+// from SDL3/SDL_gamepad.h:927:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,int) , SDL_SetGamepadPlayerIndex , SimNode_ExtFuncCall >(lib,"SDL_SetGamepadPlayerIndex","SDL_SetGamepadPlayerIndex")
 		->args({"gamepad","player_index"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:942:36
+// from SDL3/SDL_gamepad.h:943:36
 	makeExtern< unsigned short (*)(struct SDL_Gamepad *) , SDL_GetGamepadVendor , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadVendor","SDL_GetGamepadVendor")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:958:36
+// from SDL3/SDL_gamepad.h:959:36
 	makeExtern< unsigned short (*)(struct SDL_Gamepad *) , SDL_GetGamepadProduct , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadProduct","SDL_GetGamepadProduct")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:974:36
+// from SDL3/SDL_gamepad.h:975:36
 	makeExtern< unsigned short (*)(struct SDL_Gamepad *) , SDL_GetGamepadProductVersion , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadProductVersion","SDL_GetGamepadProductVersion")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:988:36
+// from SDL3/SDL_gamepad.h:989:36
 	makeExtern< unsigned short (*)(struct SDL_Gamepad *) , SDL_GetGamepadFirmwareVersion , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadFirmwareVersion","SDL_GetGamepadFirmwareVersion")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1002:42
+// from SDL3/SDL_gamepad.h:1003:42
 	makeExtern< const char * (*)(struct SDL_Gamepad *) , SDL_GetGamepadSerial , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadSerial","SDL_GetGamepadSerial")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1017:36
+// from SDL3/SDL_gamepad.h:1018:36
 	makeExtern< Uint64 (*)(struct SDL_Gamepad *) , SDL_GetGamepadSteamHandle , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadSteamHandle","SDL_GetGamepadSteamHandle")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1031:57
+// from SDL3/SDL_gamepad.h:1032:57
 	makeExtern< enum SDL_JoystickConnectionState (*)(struct SDL_Gamepad *) , SDL_GetGamepadConnectionState , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadConnectionState","SDL_GetGamepadConnectionState")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1053:44
+// from SDL3/SDL_gamepad.h:1054:44
 	makeExtern< enum SDL_PowerState (*)(struct SDL_Gamepad *,int *) , SDL_GetGamepadPowerInfo , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadPowerInfo","SDL_GetGamepadPowerInfo")
 		->args({"gamepad","percent"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1067:34
+// from SDL3/SDL_gamepad.h:1068:34
 	makeExtern< bool (*)(struct SDL_Gamepad *) , SDL_GamepadConnected , SimNode_ExtFuncCall >(lib,"SDL_GamepadConnected","SDL_GamepadConnected")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1089:44
+// from SDL3/SDL_gamepad.h:1090:44
 	makeExtern< struct SDL_Joystick * (*)(struct SDL_Gamepad *) , SDL_GetGamepadJoystick , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadJoystick","SDL_GetGamepadJoystick")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1106:34
+// from SDL3/SDL_gamepad.h:1107:34
 	makeExtern< void (*)(bool) , SDL_SetGamepadEventsEnabled , SimNode_ExtFuncCall >(lib,"SDL_SetGamepadEventsEnabled","SDL_SetGamepadEventsEnabled")
 		->args({"enabled"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1122:34
+// from SDL3/SDL_gamepad.h:1123:34
 	makeExtern< bool (*)() , SDL_GamepadEventsEnabled , SimNode_ExtFuncCall >(lib,"SDL_GamepadEventsEnabled","SDL_GamepadEventsEnabled")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1138:51
+// from SDL3/SDL_gamepad.h:1139:51
 	makeExtern< struct SDL_GamepadBinding ** (*)(struct SDL_Gamepad *,int *) , SDL_GetGamepadBindings , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadBindings","SDL_GetGamepadBindings")
 		->args({"gamepad","count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1151:34
+// from SDL3/SDL_gamepad.h:1152:34
 	makeExtern< void (*)() , SDL_UpdateGamepads , SimNode_ExtFuncCall >(lib,"SDL_UpdateGamepads","SDL_UpdateGamepads")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1171:45
+// from SDL3/SDL_gamepad.h:1172:45
 	makeExtern< enum SDL_GamepadType (*)(const char *) , SDL_GetGamepadTypeFromString , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadTypeFromString","SDL_GetGamepadTypeFromString")
 		->args({"str"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1187:42
+// from SDL3/SDL_gamepad.h:1188:42
 	makeExtern< const char * (*)(enum SDL_GamepadType) , SDL_GetGamepadStringForType , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadStringForType","SDL_GetGamepadStringForType")
 		->args({"type"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1211:45
+// from SDL3/SDL_gamepad.h:1212:45
 	makeExtern< enum SDL_GamepadAxis (*)(const char *) , SDL_GetGamepadAxisFromString , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadAxisFromString","SDL_GetGamepadAxisFromString")
 		->args({"str"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1227:42
+// from SDL3/SDL_gamepad.h:1228:42
 	makeExtern< const char * (*)(enum SDL_GamepadAxis) , SDL_GetGamepadStringForAxis , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadStringForAxis","SDL_GetGamepadStringForAxis")
 		->args({"axis"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1246:34
+// from SDL3/SDL_gamepad.h:1247:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,enum SDL_GamepadAxis) , SDL_GamepadHasAxis , SimNode_ExtFuncCall >(lib,"SDL_GamepadHasAxis","SDL_GamepadHasAxis")
 		->args({"gamepad","axis"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1274:36
+// from SDL3/SDL_gamepad.h:1275:36
 	makeExtern< short (*)(struct SDL_Gamepad *,enum SDL_GamepadAxis) , SDL_GetGamepadAxis , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadAxis","SDL_GetGamepadAxis")
 		->args({"gamepad","axis"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1294:47
+// from SDL3/SDL_gamepad.h:1295:47
 	makeExtern< enum SDL_GamepadButton (*)(const char *) , SDL_GetGamepadButtonFromString , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadButtonFromString","SDL_GetGamepadButtonFromString")
 		->args({"str"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1310:42
+// from SDL3/SDL_gamepad.h:1311:42
 	makeExtern< const char * (*)(enum SDL_GamepadButton) , SDL_GetGamepadStringForButton , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadStringForButton","SDL_GetGamepadStringForButton")
 		->args({"button"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1328:34
+// from SDL3/SDL_gamepad.h:1329:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,enum SDL_GamepadButton) , SDL_GamepadHasButton , SimNode_ExtFuncCall >(lib,"SDL_GamepadHasButton","SDL_GamepadHasButton")
 		->args({"gamepad","button"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1344:34
+// from SDL3/SDL_gamepad.h:1345:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,enum SDL_GamepadButton) , SDL_GetGamepadButton , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadButton","SDL_GetGamepadButton")
 		->args({"gamepad","button"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1359:52
+// from SDL3/SDL_gamepad.h:1360:52
 	makeExtern< enum SDL_GamepadButtonLabel (*)(enum SDL_GamepadType,enum SDL_GamepadButton) , SDL_GetGamepadButtonLabelForType , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadButtonLabelForType","SDL_GetGamepadButtonLabelForType")
 		->args({"type","button"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1374:52
+// from SDL3/SDL_gamepad.h:1375:52
 	makeExtern< enum SDL_GamepadButtonLabel (*)(struct SDL_Gamepad *,enum SDL_GamepadButton) , SDL_GetGamepadButtonLabel , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadButtonLabel","SDL_GetGamepadButtonLabel")
 		->args({"gamepad","button"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1388:33
+// from SDL3/SDL_gamepad.h:1389:33
 	makeExtern< int (*)(struct SDL_Gamepad *) , SDL_GetNumGamepadTouchpads , SimNode_ExtFuncCall >(lib,"SDL_GetNumGamepadTouchpads","SDL_GetNumGamepadTouchpads")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1405:33
+// from SDL3/SDL_gamepad.h:1406:33
 	makeExtern< int (*)(struct SDL_Gamepad *,int) , SDL_GetNumGamepadTouchpadFingers , SimNode_ExtFuncCall >(lib,"SDL_GetNumGamepadTouchpadFingers","SDL_GetNumGamepadTouchpadFingers")
 		->args({"gamepad","touchpad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1429:34
+// from SDL3/SDL_gamepad.h:1430:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,int,int,bool *,float *,float *,float *) , SDL_GetGamepadTouchpadFinger , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadTouchpadFinger","SDL_GetGamepadTouchpadFinger")
 		->args({"gamepad","touchpad","finger","down","x","y","pressure"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1446:34
+// from SDL3/SDL_gamepad.h:1447:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,enum SDL_SensorType) , SDL_GamepadHasSensor , SimNode_ExtFuncCall >(lib,"SDL_GamepadHasSensor","SDL_GamepadHasSensor")
 		->args({"gamepad","type"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1464:34
+// from SDL3/SDL_gamepad.h:1465:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,enum SDL_SensorType,bool) , SDL_SetGamepadSensorEnabled , SimNode_ExtFuncCall >(lib,"SDL_SetGamepadSensorEnabled","SDL_SetGamepadSensorEnabled")
 		->args({"gamepad","type","enabled"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1479:34
+// from SDL3/SDL_gamepad.h:1480:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,enum SDL_SensorType) , SDL_GamepadSensorEnabled , SimNode_ExtFuncCall >(lib,"SDL_GamepadSensorEnabled","SDL_GamepadSensorEnabled")
 		->args({"gamepad","type"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1492:35
+// from SDL3/SDL_gamepad.h:1493:35
 	makeExtern< float (*)(struct SDL_Gamepad *,enum SDL_SensorType) , SDL_GetGamepadSensorDataRate , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadSensorDataRate","SDL_GetGamepadSensorDataRate")
 		->args({"gamepad","type"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1511:34
+// from SDL3/SDL_gamepad.h:1512:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,enum SDL_SensorType,float *,int) , SDL_GetGamepadSensorData , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadSensorData","SDL_GetGamepadSensorData")
 		->args({"gamepad","type","data","num_values"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1535:34
+// from SDL3/SDL_gamepad.h:1536:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,unsigned short,unsigned short,unsigned int) , SDL_RumbleGamepad , SimNode_ExtFuncCall >(lib,"SDL_RumbleGamepad","SDL_RumbleGamepad")
 		->args({"gamepad","low_frequency_rumble","high_frequency_rumble","duration_ms"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1565:34
+// from SDL3/SDL_gamepad.h:1566:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,unsigned short,unsigned short,unsigned int) , SDL_RumbleGamepadTriggers , SimNode_ExtFuncCall >(lib,"SDL_RumbleGamepadTriggers","SDL_RumbleGamepadTriggers")
 		->args({"gamepad","left_rumble","right_rumble","duration_ms"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1587:34
+// from SDL3/SDL_gamepad.h:1588:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,unsigned char,unsigned char,unsigned char) , SDL_SetGamepadLED , SimNode_ExtFuncCall >(lib,"SDL_SetGamepadLED","SDL_SetGamepadLED")
 		->args({"gamepad","red","green","blue"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1602:34
+// from SDL3/SDL_gamepad.h:1603:34
 	makeExtern< bool (*)(struct SDL_Gamepad *,const void *,int) , SDL_SendGamepadEffect , SimNode_ExtFuncCall >(lib,"SDL_SendGamepadEffect","SDL_SendGamepadEffect")
 		->args({"gamepad","data","size"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1616:34
+// from SDL3/SDL_gamepad.h:1617:34
 	makeExtern< void (*)(struct SDL_Gamepad *) , SDL_CloseGamepad , SimNode_ExtFuncCall >(lib,"SDL_CloseGamepad","SDL_CloseGamepad")
 		->args({"gamepad"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1632:42
+// from SDL3/SDL_gamepad.h:1633:42
 	makeExtern< const char * (*)(struct SDL_Gamepad *,enum SDL_GamepadButton) , SDL_GetGamepadAppleSFSymbolsNameForButton , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadAppleSFSymbolsNameForButton","SDL_GetGamepadAppleSFSymbolsNameForButton")
 		->args({"gamepad","button"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gamepad.h:1647:42
+// from SDL3/SDL_gamepad.h:1648:42
 	makeExtern< const char * (*)(struct SDL_Gamepad *,enum SDL_GamepadAxis) , SDL_GetGamepadAppleSFSymbolsNameForAxis , SimNode_ExtFuncCall >(lib,"SDL_GetGamepadAppleSFSymbolsNameForAxis","SDL_GetGamepadAppleSFSymbolsNameForAxis")
 		->args({"gamepad","axis"})
 		->addToModule(*this, SideEffects::worstDefault);
@@ -4456,80 +4459,80 @@ makeExtern<decltype(&SDL_ShowFileDialogWithProperties), SDL_ShowFileDialogWithPr
 // from SDL3/SDL_keyboard.h:126:42
 	makeExtern< struct SDL_Window * (*)() , SDL_GetKeyboardFocus , SimNode_ExtFuncCall >(lib,"SDL_GetKeyboardFocus","SDL_GetKeyboardFocus")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:159:42
+// from SDL3/SDL_keyboard.h:166:42
 	makeExtern< const bool * (*)(int *) , SDL_GetKeyboardState , SimNode_ExtFuncCall >(lib,"SDL_GetKeyboardState","SDL_GetKeyboardState")
 		->args({"numkeys"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:172:34
+// from SDL3/SDL_keyboard.h:179:34
 	makeExtern< void (*)() , SDL_ResetKeyboard , SimNode_ExtFuncCall >(lib,"SDL_ResetKeyboard","SDL_ResetKeyboard")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:186:40
+// from SDL3/SDL_keyboard.h:193:40
 	makeExtern< unsigned short (*)() , SDL_GetModState , SimNode_ExtFuncCall >(lib,"SDL_GetModState","SDL_GetModState")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:207:34
+// from SDL3/SDL_keyboard.h:214:34
 	makeExtern< void (*)(unsigned short) , SDL_SetModState , SimNode_ExtFuncCall >(lib,"SDL_SetModState","SDL_SetModState")
 		->args({"modstate"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:231:41
+// from SDL3/SDL_keyboard.h:238:41
 	makeExtern< unsigned int (*)(enum SDL_Scancode,unsigned short,bool) , SDL_GetKeyFromScancode , SimNode_ExtFuncCall >(lib,"SDL_GetKeyFromScancode","SDL_GetKeyFromScancode")
 		->args({"scancode","modstate","key_event"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:252:42
+// from SDL3/SDL_keyboard.h:259:42
 	makeExtern< enum SDL_Scancode (*)(unsigned int,unsigned short *) , SDL_GetScancodeFromKey , SimNode_ExtFuncCall >(lib,"SDL_GetScancodeFromKey","SDL_GetScancodeFromKey")
 		->args({"key","modstate"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:270:34
+// from SDL3/SDL_keyboard.h:277:34
 	makeExtern< bool (*)(enum SDL_Scancode,const char *) , SDL_SetScancodeName , SimNode_ExtFuncCall >(lib,"SDL_SetScancodeName","SDL_SetScancodeName")
 		->args({"scancode","name"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:296:42
+// from SDL3/SDL_keyboard.h:303:42
 	makeExtern< const char * (*)(enum SDL_Scancode) , SDL_GetScancodeName , SimNode_ExtFuncCall >(lib,"SDL_GetScancodeName","SDL_GetScancodeName")
 		->args({"scancode"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:313:42
+// from SDL3/SDL_keyboard.h:320:42
 	makeExtern< enum SDL_Scancode (*)(const char *) , SDL_GetScancodeFromName , SimNode_ExtFuncCall >(lib,"SDL_GetScancodeFromName","SDL_GetScancodeFromName")
 		->args({"name"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:333:42
+// from SDL3/SDL_keyboard.h:340:42
 	makeExtern< const char * (*)(unsigned int) , SDL_GetKeyName , SimNode_ExtFuncCall >(lib,"SDL_GetKeyName","SDL_GetKeyName")
 		->args({"key"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:350:41
+// from SDL3/SDL_keyboard.h:357:41
 	makeExtern< unsigned int (*)(const char *) , SDL_GetKeyFromName , SimNode_ExtFuncCall >(lib,"SDL_GetKeyFromName","SDL_GetKeyFromName")
 		->args({"name"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:378:34
+// from SDL3/SDL_keyboard.h:385:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_StartTextInput , SimNode_ExtFuncCall >(lib,"SDL_StartTextInput","SDL_StartTextInput")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:473:34
+// from SDL3/SDL_keyboard.h:480:34
 	makeExtern< bool (*)(struct SDL_Window *,unsigned int) , SDL_StartTextInputWithProperties , SimNode_ExtFuncCall >(lib,"SDL_StartTextInputWithProperties","SDL_StartTextInputWithProperties")
 		->args({"window","props"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:493:34
+// from SDL3/SDL_keyboard.h:500:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_TextInputActive , SimNode_ExtFuncCall >(lib,"SDL_TextInputActive","SDL_TextInputActive")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:511:34
+// from SDL3/SDL_keyboard.h:518:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_StopTextInput , SimNode_ExtFuncCall >(lib,"SDL_StopTextInput","SDL_StopTextInput")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:527:34
+// from SDL3/SDL_keyboard.h:534:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_ClearComposition , SimNode_ExtFuncCall >(lib,"SDL_ClearComposition","SDL_ClearComposition")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:550:34
+// from SDL3/SDL_keyboard.h:557:34
 	makeExtern< bool (*)(struct SDL_Window *,const struct SDL_Rect *,int) , SDL_SetTextInputArea , SimNode_ExtFuncCall >(lib,"SDL_SetTextInputArea","SDL_SetTextInputArea")
 		->args({"window","rect","cursor"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:571:34
+// from SDL3/SDL_keyboard.h:578:34
 	makeExtern< bool (*)(struct SDL_Window *,struct SDL_Rect *,int *) , SDL_GetTextInputArea , SimNode_ExtFuncCall >(lib,"SDL_GetTextInputArea","SDL_GetTextInputArea")
 		->args({"window","rect","cursor"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:586:34
+// from SDL3/SDL_keyboard.h:593:34
 	makeExtern< bool (*)() , SDL_HasScreenKeyboardSupport , SimNode_ExtFuncCall >(lib,"SDL_HasScreenKeyboardSupport","SDL_HasScreenKeyboardSupport")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_keyboard.h:600:34
+// from SDL3/SDL_keyboard.h:607:34
 	makeExtern< bool (*)(struct SDL_Window *) , SDL_ScreenKeyboardShown , SimNode_ExtFuncCall >(lib,"SDL_ScreenKeyboardShown","SDL_ScreenKeyboardShown")
 		->args({"window"})
 		->addToModule(*this, SideEffects::worstDefault);
@@ -4639,42 +4642,42 @@ makeExtern<decltype(&SDL_SetRelativeMouseTransform), SDL_SetRelativeMouseTransfo
 	makeExtern< enum SDL_PenDeviceType (*)(unsigned int) , SDL_GetPenDeviceType , SimNode_ExtFuncCall >(lib,"SDL_GetPenDeviceType","SDL_GetPenDeviceType")
 		->args({"instance_id"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1101:34
+// from SDL3/SDL_events.h:1106:34
 	makeExtern< void (*)() , SDL_PumpEvents , SimNode_ExtFuncCall >(lib,"SDL_PumpEvents","SDL_PumpEvents")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1159:33
+// from SDL3/SDL_events.h:1164:33
 	makeExtern< int (*)(union SDL_Event *,int,enum SDL_EventAction,unsigned int,unsigned int) , SDL_PeepEvents , SimNode_ExtFuncCall >(lib,"SDL_PeepEvents","SDL_PeepEvents")
 		->args({"events","numevents","action","minType","maxType"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1178:34
+// from SDL3/SDL_events.h:1183:34
 	makeExtern< bool (*)(unsigned int) , SDL_HasEvent , SimNode_ExtFuncCall >(lib,"SDL_HasEvent","SDL_HasEvent")
 		->args({"type"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1199:34
+// from SDL3/SDL_events.h:1204:34
 	makeExtern< bool (*)(unsigned int,unsigned int) , SDL_HasEvents , SimNode_ExtFuncCall >(lib,"SDL_HasEvents","SDL_HasEvents")
 		->args({"minType","maxType"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1227:34
+// from SDL3/SDL_events.h:1232:34
 	makeExtern< void (*)(unsigned int) , SDL_FlushEvent , SimNode_ExtFuncCall >(lib,"SDL_FlushEvent","SDL_FlushEvent")
 		->args({"type"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1254:34
+// from SDL3/SDL_events.h:1259:34
 	makeExtern< void (*)(unsigned int,unsigned int) , SDL_FlushEvents , SimNode_ExtFuncCall >(lib,"SDL_FlushEvents","SDL_FlushEvents")
 		->args({"minType","maxType"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1305:34
+// from SDL3/SDL_events.h:1310:34
 	makeExtern< bool (*)(union SDL_Event *) , SDL_PollEvent , SimNode_ExtFuncCall >(lib,"SDL_PollEvent","SDL_PollEvent")
 		->args({"event"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1329:34
+// from SDL3/SDL_events.h:1334:34
 	makeExtern< bool (*)(union SDL_Event *) , SDL_WaitEvent , SimNode_ExtFuncCall >(lib,"SDL_WaitEvent","SDL_WaitEvent")
 		->args({"event"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1359:34
+// from SDL3/SDL_events.h:1364:34
 	makeExtern< bool (*)(union SDL_Event *,int) , SDL_WaitEventTimeout , SimNode_ExtFuncCall >(lib,"SDL_WaitEventTimeout","SDL_WaitEventTimeout")
 		->args({"event","timeoutMS"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1393:34
+// from SDL3/SDL_events.h:1398:34
 	makeExtern< bool (*)(union SDL_Event *) , SDL_PushEvent , SimNode_ExtFuncCall >(lib,"SDL_PushEvent","SDL_PushEvent")
 		->args({"event"})
 		->addToModule(*this, SideEffects::worstDefault);
@@ -4683,23 +4686,23 @@ makeExtern<decltype(&SDL_GetEventFilter), SDL_GetEventFilter, SimNode_ExtFuncCal
 makeExtern<decltype(&SDL_AddEventWatch), SDL_AddEventWatch, SimNode_ExtFuncCall>(lib,"SDL_AddEventWatch","SDL_AddEventWatchAddress")->args({"filter","userdata"})->addToModule(*this, SideEffects::worstDefault);
 makeExtern<decltype(&SDL_RemoveEventWatch), SDL_RemoveEventWatch, SimNode_ExtFuncCall>(lib,"SDL_RemoveEventWatch","SDL_RemoveEventWatchAddress")->args({"filter","userdata"})->addToModule(*this, SideEffects::worstDefault);
 makeExtern<decltype(&SDL_FilterEvents), SDL_FilterEvents, SimNode_ExtFuncCall>(lib,"SDL_FilterEvents","SDL_FilterEventsAddress")->args({"filter","userdata"})->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1560:34
+// from SDL3/SDL_events.h:1565:34
 	makeExtern< void (*)(unsigned int,bool) , SDL_SetEventEnabled , SimNode_ExtFuncCall >(lib,"SDL_SetEventEnabled","SDL_SetEventEnabled")
 		->args({"type","enabled"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1574:34
+// from SDL3/SDL_events.h:1579:34
 	makeExtern< bool (*)(unsigned int) , SDL_EventEnabled , SimNode_ExtFuncCall >(lib,"SDL_EventEnabled","SDL_EventEnabled")
 		->args({"type"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1590:36
+// from SDL3/SDL_events.h:1595:36
 	makeExtern< unsigned int (*)(int) , SDL_RegisterEvents , SimNode_ExtFuncCall >(lib,"SDL_RegisterEvents","SDL_RegisterEvents")
 		->args({"numevents"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1606:42
+// from SDL3/SDL_events.h:1611:42
 	makeExtern< struct SDL_Window * (*)(const union SDL_Event *) , SDL_GetWindowFromEvent , SimNode_ExtFuncCall >(lib,"SDL_GetWindowFromEvent","SDL_GetWindowFromEvent")
 		->args({"event"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_events.h:1638:33
+// from SDL3/SDL_events.h:1643:33
 	makeExtern< int (*)(const union SDL_Event *,char *,int) , SDL_GetEventDescription , SimNode_ExtFuncCall >(lib,"SDL_GetEventDescription","SDL_GetEventDescription")
 		->args({"event","buf","buflen"})
 		->addToModule(*this, SideEffects::worstDefault);
@@ -4905,219 +4908,219 @@ makeExtern<decltype(&SDL_EnumerateDirectory), SDL_EnumerateDirectory, SimNode_Ex
 	makeExtern< void (*)(struct SDL_GPURenderPass *,const struct SDL_GPUBufferBinding *,enum SDL_GPUIndexElementSize) , SDL_BindGPUIndexBuffer , SimNode_ExtFuncCall >(lib,"SDL_BindGPUIndexBuffer","SDL_BindGPUIndexBuffer")
 		->args({"render_pass","binding","index_element_size"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3408:34
+// from SDL3/SDL_gpu.h:3411:34
 	makeExtern< void (*)(struct SDL_GPURenderPass *,unsigned int,const struct SDL_GPUTextureSamplerBinding *,unsigned int) , SDL_BindGPUVertexSamplers , SimNode_ExtFuncCall >(lib,"SDL_BindGPUVertexSamplers","SDL_BindGPUVertexSamplers")
 		->args({"render_pass","first_slot","texture_sampler_bindings","num_bindings"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3432:34
+// from SDL3/SDL_gpu.h:3438:34
 	makeExtern< void (*)(struct SDL_GPURenderPass *,unsigned int,struct SDL_GPUTexture *const *,unsigned int) , SDL_BindGPUVertexStorageTextures , SimNode_ExtFuncCall >(lib,"SDL_BindGPUVertexStorageTextures","SDL_BindGPUVertexStorageTextures")
 		->args({"render_pass","first_slot","storage_textures","num_bindings"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3456:34
+// from SDL3/SDL_gpu.h:3462:34
 	makeExtern< void (*)(struct SDL_GPURenderPass *,unsigned int,struct SDL_GPUBuffer *const *,unsigned int) , SDL_BindGPUVertexStorageBuffers , SimNode_ExtFuncCall >(lib,"SDL_BindGPUVertexStorageBuffers","SDL_BindGPUVertexStorageBuffers")
 		->args({"render_pass","first_slot","storage_buffers","num_bindings"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3481:34
+// from SDL3/SDL_gpu.h:3490:34
 	makeExtern< void (*)(struct SDL_GPURenderPass *,unsigned int,const struct SDL_GPUTextureSamplerBinding *,unsigned int) , SDL_BindGPUFragmentSamplers , SimNode_ExtFuncCall >(lib,"SDL_BindGPUFragmentSamplers","SDL_BindGPUFragmentSamplers")
 		->args({"render_pass","first_slot","texture_sampler_bindings","num_bindings"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3505:34
+// from SDL3/SDL_gpu.h:3517:34
 	makeExtern< void (*)(struct SDL_GPURenderPass *,unsigned int,struct SDL_GPUTexture *const *,unsigned int) , SDL_BindGPUFragmentStorageTextures , SimNode_ExtFuncCall >(lib,"SDL_BindGPUFragmentStorageTextures","SDL_BindGPUFragmentStorageTextures")
 		->args({"render_pass","first_slot","storage_textures","num_bindings"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3529:34
+// from SDL3/SDL_gpu.h:3541:34
 	makeExtern< void (*)(struct SDL_GPURenderPass *,unsigned int,struct SDL_GPUBuffer *const *,unsigned int) , SDL_BindGPUFragmentStorageBuffers , SimNode_ExtFuncCall >(lib,"SDL_BindGPUFragmentStorageBuffers","SDL_BindGPUFragmentStorageBuffers")
 		->args({"render_pass","first_slot","storage_buffers","num_bindings"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3560:34
+// from SDL3/SDL_gpu.h:3572:34
 	makeExtern< void (*)(struct SDL_GPURenderPass *,unsigned int,unsigned int,unsigned int,int,unsigned int) , SDL_DrawGPUIndexedPrimitives , SimNode_ExtFuncCall >(lib,"SDL_DrawGPUIndexedPrimitives","SDL_DrawGPUIndexedPrimitives")
 		->args({"render_pass","num_indices","num_instances","first_index","vertex_offset","first_instance"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3588:34
+// from SDL3/SDL_gpu.h:3600:34
 	makeExtern< void (*)(struct SDL_GPURenderPass *,unsigned int,unsigned int,unsigned int,unsigned int) , SDL_DrawGPUPrimitives , SimNode_ExtFuncCall >(lib,"SDL_DrawGPUPrimitives","SDL_DrawGPUPrimitives")
 		->args({"render_pass","num_vertices","num_instances","first_vertex","first_instance"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3611:34
+// from SDL3/SDL_gpu.h:3623:34
 	makeExtern< void (*)(struct SDL_GPURenderPass *,struct SDL_GPUBuffer *,unsigned int,unsigned int) , SDL_DrawGPUPrimitivesIndirect , SimNode_ExtFuncCall >(lib,"SDL_DrawGPUPrimitivesIndirect","SDL_DrawGPUPrimitivesIndirect")
 		->args({"render_pass","buffer","offset","draw_count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3633:34
+// from SDL3/SDL_gpu.h:3645:34
 	makeExtern< void (*)(struct SDL_GPURenderPass *,struct SDL_GPUBuffer *,unsigned int,unsigned int) , SDL_DrawGPUIndexedPrimitivesIndirect , SimNode_ExtFuncCall >(lib,"SDL_DrawGPUIndexedPrimitivesIndirect","SDL_DrawGPUIndexedPrimitivesIndirect")
 		->args({"render_pass","buffer","offset","draw_count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3649:34
+// from SDL3/SDL_gpu.h:3661:34
 	makeExtern< void (*)(struct SDL_GPURenderPass *) , SDL_EndGPURenderPass , SimNode_ExtFuncCall >(lib,"SDL_EndGPURenderPass","SDL_EndGPURenderPass")
 		->args({"render_pass"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3691:50
+// from SDL3/SDL_gpu.h:3703:50
 	makeExtern< struct SDL_GPUComputePass * (*)(struct SDL_GPUCommandBuffer *,const struct SDL_GPUStorageTextureReadWriteBinding *,unsigned int,const struct SDL_GPUStorageBufferReadWriteBinding *,unsigned int) , SDL_BeginGPUComputePass , SimNode_ExtFuncCall >(lib,"SDL_BeginGPUComputePass","SDL_BeginGPUComputePass")
 		->args({"command_buffer","storage_texture_bindings","num_storage_texture_bindings","storage_buffer_bindings","num_storage_buffer_bindings"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3706:34
+// from SDL3/SDL_gpu.h:3718:34
 	makeExtern< void (*)(struct SDL_GPUComputePass *,struct SDL_GPUComputePipeline *) , SDL_BindGPUComputePipeline , SimNode_ExtFuncCall >(lib,"SDL_BindGPUComputePipeline","SDL_BindGPUComputePipeline")
 		->args({"compute_pass","compute_pipeline"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3729:34
+// from SDL3/SDL_gpu.h:3744:34
 	makeExtern< void (*)(struct SDL_GPUComputePass *,unsigned int,const struct SDL_GPUTextureSamplerBinding *,unsigned int) , SDL_BindGPUComputeSamplers , SimNode_ExtFuncCall >(lib,"SDL_BindGPUComputeSamplers","SDL_BindGPUComputeSamplers")
 		->args({"compute_pass","first_slot","texture_sampler_bindings","num_bindings"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3753:34
+// from SDL3/SDL_gpu.h:3771:34
 	makeExtern< void (*)(struct SDL_GPUComputePass *,unsigned int,struct SDL_GPUTexture *const *,unsigned int) , SDL_BindGPUComputeStorageTextures , SimNode_ExtFuncCall >(lib,"SDL_BindGPUComputeStorageTextures","SDL_BindGPUComputeStorageTextures")
 		->args({"compute_pass","first_slot","storage_textures","num_bindings"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3777:34
+// from SDL3/SDL_gpu.h:3795:34
 	makeExtern< void (*)(struct SDL_GPUComputePass *,unsigned int,struct SDL_GPUBuffer *const *,unsigned int) , SDL_BindGPUComputeStorageBuffers , SimNode_ExtFuncCall >(lib,"SDL_BindGPUComputeStorageBuffers","SDL_BindGPUComputeStorageBuffers")
 		->args({"compute_pass","first_slot","storage_buffers","num_bindings"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3803:34
+// from SDL3/SDL_gpu.h:3821:34
 	makeExtern< void (*)(struct SDL_GPUComputePass *,unsigned int,unsigned int,unsigned int) , SDL_DispatchGPUCompute , SimNode_ExtFuncCall >(lib,"SDL_DispatchGPUCompute","SDL_DispatchGPUCompute")
 		->args({"compute_pass","groupcount_x","groupcount_y","groupcount_z"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3827:34
+// from SDL3/SDL_gpu.h:3845:34
 	makeExtern< void (*)(struct SDL_GPUComputePass *,struct SDL_GPUBuffer *,unsigned int) , SDL_DispatchGPUComputeIndirect , SimNode_ExtFuncCall >(lib,"SDL_DispatchGPUComputeIndirect","SDL_DispatchGPUComputeIndirect")
 		->args({"compute_pass","buffer","offset"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3842:34
+// from SDL3/SDL_gpu.h:3860:34
 	makeExtern< void (*)(struct SDL_GPUComputePass *) , SDL_EndGPUComputePass , SimNode_ExtFuncCall >(lib,"SDL_EndGPUComputePass","SDL_EndGPUComputePass")
 		->args({"compute_pass"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3862:36
+// from SDL3/SDL_gpu.h:3880:36
 	makeExtern< void * (*)(struct SDL_GPUDevice *,struct SDL_GPUTransferBuffer *,bool) , SDL_MapGPUTransferBuffer , SimNode_ExtFuncCall >(lib,"SDL_MapGPUTransferBuffer","SDL_MapGPUTransferBuffer")
 		->args({"device","transfer_buffer","cycle"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3875:34
+// from SDL3/SDL_gpu.h:3893:34
 	makeExtern< void (*)(struct SDL_GPUDevice *,struct SDL_GPUTransferBuffer *) , SDL_UnmapGPUTransferBuffer , SimNode_ExtFuncCall >(lib,"SDL_UnmapGPUTransferBuffer","SDL_UnmapGPUTransferBuffer")
 		->args({"device","transfer_buffer"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3895:47
+// from SDL3/SDL_gpu.h:3913:47
 	makeExtern< struct SDL_GPUCopyPass * (*)(struct SDL_GPUCommandBuffer *) , SDL_BeginGPUCopyPass , SimNode_ExtFuncCall >(lib,"SDL_BeginGPUCopyPass","SDL_BeginGPUCopyPass")
 		->args({"command_buffer"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3915:34
+// from SDL3/SDL_gpu.h:3933:34
 	makeExtern< void (*)(struct SDL_GPUCopyPass *,const struct SDL_GPUTextureTransferInfo *,const struct SDL_GPUTextureRegion *,bool) , SDL_UploadToGPUTexture , SimNode_ExtFuncCall >(lib,"SDL_UploadToGPUTexture","SDL_UploadToGPUTexture")
 		->args({"copy_pass","source","destination","cycle"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3935:34
+// from SDL3/SDL_gpu.h:3953:34
 	makeExtern< void (*)(struct SDL_GPUCopyPass *,const struct SDL_GPUTransferBufferLocation *,const struct SDL_GPUBufferRegion *,bool) , SDL_UploadToGPUBuffer , SimNode_ExtFuncCall >(lib,"SDL_UploadToGPUBuffer","SDL_UploadToGPUBuffer")
 		->args({"copy_pass","source","destination","cycle"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3962:34
+// from SDL3/SDL_gpu.h:3980:34
 	makeExtern< void (*)(struct SDL_GPUCopyPass *,const struct SDL_GPUTextureLocation *,const struct SDL_GPUTextureLocation *,unsigned int,unsigned int,unsigned int,bool) , SDL_CopyGPUTextureToTexture , SimNode_ExtFuncCall >(lib,"SDL_CopyGPUTextureToTexture","SDL_CopyGPUTextureToTexture")
 		->args({"copy_pass","source","destination","w","h","d","cycle"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:3986:34
+// from SDL3/SDL_gpu.h:4004:34
 	makeExtern< void (*)(struct SDL_GPUCopyPass *,const struct SDL_GPUBufferLocation *,const struct SDL_GPUBufferLocation *,unsigned int,bool) , SDL_CopyGPUBufferToBuffer , SimNode_ExtFuncCall >(lib,"SDL_CopyGPUBufferToBuffer","SDL_CopyGPUBufferToBuffer")
 		->args({"copy_pass","source","destination","size","cycle"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4006:34
+// from SDL3/SDL_gpu.h:4024:34
 	makeExtern< void (*)(struct SDL_GPUCopyPass *,const struct SDL_GPUTextureRegion *,const struct SDL_GPUTextureTransferInfo *) , SDL_DownloadFromGPUTexture , SimNode_ExtFuncCall >(lib,"SDL_DownloadFromGPUTexture","SDL_DownloadFromGPUTexture")
 		->args({"copy_pass","source","destination"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4023:34
+// from SDL3/SDL_gpu.h:4041:34
 	makeExtern< void (*)(struct SDL_GPUCopyPass *,const struct SDL_GPUBufferRegion *,const struct SDL_GPUTransferBufferLocation *) , SDL_DownloadFromGPUBuffer , SimNode_ExtFuncCall >(lib,"SDL_DownloadFromGPUBuffer","SDL_DownloadFromGPUBuffer")
 		->args({"copy_pass","source","destination"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4035:34
+// from SDL3/SDL_gpu.h:4053:34
 	makeExtern< void (*)(struct SDL_GPUCopyPass *) , SDL_EndGPUCopyPass , SimNode_ExtFuncCall >(lib,"SDL_EndGPUCopyPass","SDL_EndGPUCopyPass")
 		->args({"copy_pass"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4048:34
+// from SDL3/SDL_gpu.h:4066:34
 	makeExtern< void (*)(struct SDL_GPUCommandBuffer *,struct SDL_GPUTexture *) , SDL_GenerateMipmapsForGPUTexture , SimNode_ExtFuncCall >(lib,"SDL_GenerateMipmapsForGPUTexture","SDL_GenerateMipmapsForGPUTexture")
 		->args({"command_buffer","texture"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4062:34
+// from SDL3/SDL_gpu.h:4080:34
 	makeExtern< void (*)(struct SDL_GPUCommandBuffer *,const struct SDL_GPUBlitInfo *) , SDL_BlitGPUTexture , SimNode_ExtFuncCall >(lib,"SDL_BlitGPUTexture","SDL_BlitGPUTexture")
 		->args({"command_buffer","info"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4082:34
+// from SDL3/SDL_gpu.h:4100:34
 	makeExtern< bool (*)(struct SDL_GPUDevice *,struct SDL_Window *,enum SDL_GPUSwapchainComposition) , SDL_WindowSupportsGPUSwapchainComposition , SimNode_ExtFuncCall >(lib,"SDL_WindowSupportsGPUSwapchainComposition","SDL_WindowSupportsGPUSwapchainComposition")
 		->args({"device","window","swapchain_composition"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4101:34
+// from SDL3/SDL_gpu.h:4119:34
 	makeExtern< bool (*)(struct SDL_GPUDevice *,struct SDL_Window *,enum SDL_GPUPresentMode) , SDL_WindowSupportsGPUPresentMode , SimNode_ExtFuncCall >(lib,"SDL_WindowSupportsGPUPresentMode","SDL_WindowSupportsGPUPresentMode")
 		->args({"device","window","present_mode"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4133:34
+// from SDL3/SDL_gpu.h:4151:34
 	makeExtern< bool (*)(struct SDL_GPUDevice *,struct SDL_Window *) , SDL_ClaimWindowForGPUDevice , SimNode_ExtFuncCall >(lib,"SDL_ClaimWindowForGPUDevice","SDL_ClaimWindowForGPUDevice")
 		->args({"device","window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4147:34
+// from SDL3/SDL_gpu.h:4165:34
 	makeExtern< void (*)(struct SDL_GPUDevice *,struct SDL_Window *) , SDL_ReleaseWindowFromGPUDevice , SimNode_ExtFuncCall >(lib,"SDL_ReleaseWindowFromGPUDevice","SDL_ReleaseWindowFromGPUDevice")
 		->args({"device","window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4174:34
+// from SDL3/SDL_gpu.h:4192:34
 	makeExtern< bool (*)(struct SDL_GPUDevice *,struct SDL_Window *,enum SDL_GPUSwapchainComposition,enum SDL_GPUPresentMode) , SDL_SetGPUSwapchainParameters , SimNode_ExtFuncCall >(lib,"SDL_SetGPUSwapchainParameters","SDL_SetGPUSwapchainParameters")
 		->args({"device","window","swapchain_composition","present_mode"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4205:34
+// from SDL3/SDL_gpu.h:4223:34
 	makeExtern< bool (*)(struct SDL_GPUDevice *,unsigned int) , SDL_SetGPUAllowedFramesInFlight , SimNode_ExtFuncCall >(lib,"SDL_SetGPUAllowedFramesInFlight","SDL_SetGPUAllowedFramesInFlight")
 		->args({"device","allowed_frames_in_flight"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4220:50
+// from SDL3/SDL_gpu.h:4238:50
 	makeExtern< enum SDL_GPUTextureFormat (*)(struct SDL_GPUDevice *,struct SDL_Window *) , SDL_GetGPUSwapchainTextureFormat , SimNode_ExtFuncCall >(lib,"SDL_GetGPUSwapchainTextureFormat","SDL_GetGPUSwapchainTextureFormat")
 		->args({"device","window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4272:34
+// from SDL3/SDL_gpu.h:4290:34
 	makeExtern< bool (*)(struct SDL_GPUCommandBuffer *,struct SDL_Window *,struct SDL_GPUTexture **,unsigned int *,unsigned int *) , SDL_AcquireGPUSwapchainTexture , SimNode_ExtFuncCall >(lib,"SDL_AcquireGPUSwapchainTexture","SDL_AcquireGPUSwapchainTexture")
 		->args({"command_buffer","window","swapchain_texture","swapchain_texture_width","swapchain_texture_height"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4296:34
+// from SDL3/SDL_gpu.h:4314:34
 	makeExtern< bool (*)(struct SDL_GPUDevice *,struct SDL_Window *) , SDL_WaitForGPUSwapchain , SimNode_ExtFuncCall >(lib,"SDL_WaitForGPUSwapchain","SDL_WaitForGPUSwapchain")
 		->args({"device","window"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4342:34
+// from SDL3/SDL_gpu.h:4360:34
 	makeExtern< bool (*)(struct SDL_GPUCommandBuffer *,struct SDL_Window *,struct SDL_GPUTexture **,unsigned int *,unsigned int *) , SDL_WaitAndAcquireGPUSwapchainTexture , SimNode_ExtFuncCall >(lib,"SDL_WaitAndAcquireGPUSwapchainTexture","SDL_WaitAndAcquireGPUSwapchainTexture")
 		->args({"command_buffer","window","swapchain_texture","swapchain_texture_width","swapchain_texture_height"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4370:34
+// from SDL3/SDL_gpu.h:4388:34
 	makeExtern< bool (*)(struct SDL_GPUCommandBuffer *) , SDL_SubmitGPUCommandBuffer , SimNode_ExtFuncCall >(lib,"SDL_SubmitGPUCommandBuffer","SDL_SubmitGPUCommandBuffer")
 		->args({"command_buffer"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4397:44
+// from SDL3/SDL_gpu.h:4415:44
 	makeExtern< struct SDL_GPUFence * (*)(struct SDL_GPUCommandBuffer *) , SDL_SubmitGPUCommandBufferAndAcquireFence , SimNode_ExtFuncCall >(lib,"SDL_SubmitGPUCommandBufferAndAcquireFence","SDL_SubmitGPUCommandBufferAndAcquireFence")
 		->args({"command_buffer"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4422:34
+// from SDL3/SDL_gpu.h:4440:34
 	makeExtern< bool (*)(struct SDL_GPUCommandBuffer *) , SDL_CancelGPUCommandBuffer , SimNode_ExtFuncCall >(lib,"SDL_CancelGPUCommandBuffer","SDL_CancelGPUCommandBuffer")
 		->args({"command_buffer"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4436:34
+// from SDL3/SDL_gpu.h:4454:34
 	makeExtern< bool (*)(struct SDL_GPUDevice *) , SDL_WaitForGPUIdle , SimNode_ExtFuncCall >(lib,"SDL_WaitForGPUIdle","SDL_WaitForGPUIdle")
 		->args({"device"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4455:34
+// from SDL3/SDL_gpu.h:4473:34
 	makeExtern< bool (*)(struct SDL_GPUDevice *,bool,struct SDL_GPUFence *const *,unsigned int) , SDL_WaitForGPUFences , SimNode_ExtFuncCall >(lib,"SDL_WaitForGPUFences","SDL_WaitForGPUFences")
 		->args({"device","wait_all","fences","num_fences"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4472:34
+// from SDL3/SDL_gpu.h:4490:34
 	makeExtern< bool (*)(struct SDL_GPUDevice *,struct SDL_GPUFence *) , SDL_QueryGPUFence , SimNode_ExtFuncCall >(lib,"SDL_QueryGPUFence","SDL_QueryGPUFence")
 		->args({"device","fence"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4488:34
+// from SDL3/SDL_gpu.h:4506:34
 	makeExtern< void (*)(struct SDL_GPUDevice *,struct SDL_GPUFence *) , SDL_ReleaseGPUFence , SimNode_ExtFuncCall >(lib,"SDL_ReleaseGPUFence","SDL_ReleaseGPUFence")
 		->args({"device","fence"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4504:36
+// from SDL3/SDL_gpu.h:4522:36
 	makeExtern< unsigned int (*)(enum SDL_GPUTextureFormat) , SDL_GPUTextureFormatTexelBlockSize , SimNode_ExtFuncCall >(lib,"SDL_GPUTextureFormatTexelBlockSize","SDL_GPUTextureFormatTexelBlockSize")
 		->args({"format"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4519:34
+// from SDL3/SDL_gpu.h:4537:34
 	makeExtern< bool (*)(struct SDL_GPUDevice *,enum SDL_GPUTextureFormat,enum SDL_GPUTextureType,unsigned int) , SDL_GPUTextureSupportsFormat , SimNode_ExtFuncCall >(lib,"SDL_GPUTextureSupportsFormat","SDL_GPUTextureSupportsFormat")
 		->args({"device","format","type","usage"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4535:34
+// from SDL3/SDL_gpu.h:4553:34
 	makeExtern< bool (*)(struct SDL_GPUDevice *,enum SDL_GPUTextureFormat,enum SDL_GPUSampleCount) , SDL_GPUTextureSupportsSampleCount , SimNode_ExtFuncCall >(lib,"SDL_GPUTextureSupportsSampleCount","SDL_GPUTextureSupportsSampleCount")
 		->args({"device","format","sample_count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4551:36
+// from SDL3/SDL_gpu.h:4569:36
 	makeExtern< unsigned int (*)(enum SDL_GPUTextureFormat,unsigned int,unsigned int,unsigned int) , SDL_CalculateGPUTextureFormatSize , SimNode_ExtFuncCall >(lib,"SDL_CalculateGPUTextureFormatSize","SDL_CalculateGPUTextureFormatSize")
 		->args({"format","width","height","depth_or_layer_count"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4566:45
+// from SDL3/SDL_gpu.h:4584:45
 	makeExtern< enum SDL_PixelFormat (*)(enum SDL_GPUTextureFormat) , SDL_GetPixelFormatFromGPUTextureFormat , SimNode_ExtFuncCall >(lib,"SDL_GetPixelFormatFromGPUTextureFormat","SDL_GetPixelFormatFromGPUTextureFormat")
 		->args({"format"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_gpu.h:4578:50
+// from SDL3/SDL_gpu.h:4596:50
 	makeExtern< enum SDL_GPUTextureFormat (*)(enum SDL_PixelFormat) , SDL_GetGPUTextureFormatFromPixelFormat , SimNode_ExtFuncCall >(lib,"SDL_GetGPUTextureFormatFromPixelFormat","SDL_GetGPUTextureFormatFromPixelFormat")
 		->args({"format"})
 		->addToModule(*this, SideEffects::worstDefault);
@@ -5317,26 +5320,26 @@ makeExtern<decltype(&SDL_hid_get_indexed_string), SDL_hid_get_indexed_string, Si
 	makeExtern< void (*)(bool) , SDL_hid_ble_scan , SimNode_ExtFuncCall >(lib,"SDL_hid_ble_scan","SDL_hid_ble_scan")
 		->args({"active"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_hints.h:4870:34
+// from SDL3/SDL_hints.h:4883:34
 	makeExtern< bool (*)(const char *,const char *,enum SDL_HintPriority) , SDL_SetHintWithPriority , SimNode_ExtFuncCall >(lib,"SDL_SetHintWithPriority","SDL_SetHintWithPriority")
 		->args({"name","value","priority"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_hints.h:4892:34
+// from SDL3/SDL_hints.h:4905:34
 	makeExtern< bool (*)(const char *,const char *) , SDL_SetHint , SimNode_ExtFuncCall >(lib,"SDL_SetHint","SDL_SetHint")
 		->args({"name","value"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_hints.h:4912:34
+// from SDL3/SDL_hints.h:4925:34
 	makeExtern< bool (*)(const char *) , SDL_ResetHint , SimNode_ExtFuncCall >(lib,"SDL_ResetHint","SDL_ResetHint")
 		->args({"name"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_hints.h:4927:34
+// from SDL3/SDL_hints.h:4940:34
 	makeExtern< void (*)() , SDL_ResetHints , SimNode_ExtFuncCall >(lib,"SDL_ResetHints","SDL_ResetHints")
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_hints.h:4942:41
+// from SDL3/SDL_hints.h:4955:41
 	makeExtern< const char * (*)(const char *) , SDL_GetHint , SimNode_ExtFuncCall >(lib,"SDL_GetHint","SDL_GetHint")
 		->args({"name"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_hints.h:4959:34
+// from SDL3/SDL_hints.h:4972:34
 	makeExtern< bool (*)(const char *,bool) , SDL_GetHintBoolean , SimNode_ExtFuncCall >(lib,"SDL_GetHintBoolean","SDL_GetHintBoolean")
 		->args({"name","default_value"})
 		->addToModule(*this, SideEffects::worstDefault);
@@ -5369,11 +5372,11 @@ makeExtern<decltype(&SDL_RunOnMainThread), SDL_RunOnMainThread, SimNode_ExtFuncC
 	makeExtern< bool (*)(const char *,const char *,const char *) , SDL_SetAppMetadata , SimNode_ExtFuncCall >(lib,"SDL_SetAppMetadata","SDL_SetAppMetadata")
 		->args({"appname","appversion","appidentifier"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_init.h:468:34
+// from SDL3/SDL_init.h:469:34
 	makeExtern< bool (*)(const char *,const char *) , SDL_SetAppMetadataProperty , SimNode_ExtFuncCall >(lib,"SDL_SetAppMetadataProperty","SDL_SetAppMetadataProperty")
 		->args({"name","value"})
 		->addToModule(*this, SideEffects::worstDefault);
-// from SDL3/SDL_init.h:499:42
+// from SDL3/SDL_init.h:500:42
 	makeExtern< const char * (*)(const char *) , SDL_GetAppMetadataProperty , SimNode_ExtFuncCall >(lib,"SDL_GetAppMetadataProperty","SDL_GetAppMetadataProperty")
 		->args({"name"})
 		->addToModule(*this, SideEffects::worstDefault);

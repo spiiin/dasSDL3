@@ -30,6 +30,7 @@ class InventoryContracts(unittest.TestCase):
 #define SDL_REMOVED 1
 #undef SDL_REMOVED
 typedef struct SDL_Buffer { int length; float data[4]; } SDL_Buffer;
+typedef struct SDL_Choice { union { int i; float f; } value; } SDL_Choice;
 typedef void (*SDL_Notify)(void *user, int status);
 typedef unsigned long long Uint64;
 enum SDL_Mode { SDL_MODE_A=0, SDL_MODE_B=4 };
@@ -79,6 +80,7 @@ int unrelated_function(void);
         self.assertTrue(symbols["macro:SDL_SUM"]["function_like"])
         self.assertEqual(symbols["macro:SDL_HIGH_BIT"]["definition"], "(1ULL << 63)")
         self.assertEqual(symbols["record:SDL_Buffer"]["fields"][1]["c_type"], "float[4]")
+        self.assertRegex(symbols["record:SDL_Choice"]["fields"][0]["c_type"], r" at SDL_detail\.h:\d+:\d+\)")
         self.assertEqual(len([s for s in data["symbols"] if s["id"] == "function:SDL_First"]), 1)
         self.assertNotIn(str(self.include), json.dumps(data))
         for symbol in data["symbols"]:

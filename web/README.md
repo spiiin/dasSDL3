@@ -2,7 +2,7 @@
 
 Single-thread wasm32 interpreter profile: Hello, moving square, keyboard/mouse, BMP
 textures, streaming texture, render target, indexed geometry and queued audio. Uses the same SDL boost functions and sdl_try as desktop; SDL main
-callbacks replace the blocking loop. SDL 3.4.16, daScript pinned submodule,
+callbacks replace the blocking loop. SDL 3.4.22, daScript pinned submodule,
 Emscripten 5.0.3, single thread, SIMD and native Wasm exceptions.
 
 ## Build on Windows
@@ -17,7 +17,7 @@ web\build.cmd
 
 CMake 3.24+, Ninja and Python are needed. If Ninja is not in PATH, pass
 `-DCMAKE_MAKE_PROGRAM=C:/path/to/ninja.exe` to build.cmd. The first configure
-fetches SDL release-3.4.16; an existing matching checkout can be supplied with
+fetches SDL release-3.4.22; an existing matching checkout can be supplied with
 `-DFETCHCONTENT_SOURCE_DIR_SDL3=C:/path/to/SDL`. Windows developer binaries are
 not required by the web build; LLVM/dasClangBind are not linked into the browser.
 Upstream library/runtime output paths are redirected into build/web.
@@ -59,7 +59,7 @@ The native runner owns Program/Context/ModuleGroup until SDL_AppQuit. Events are
 borrowed synchronously. There are no retained stack blocks. app_quit runs also
 for partial app_init failure, once valid entry points have been checked.
 Resources across frames live in the example's state and are released in quit.
-SDL 3.4.16 leaves an AudioContext open after playback closure because its backend
+SDL 3.4.22 leaves an AudioContext open after playback closure because its backend
 creates an unused recording placeholder. After full SDL_Quit, the web host closes
 any remaining context. This host-only compatibility cleanup never closes devices
 during a running session and does not modify upstream SDL.
@@ -97,7 +97,7 @@ Firefox required an unsandboxed test launch on the development machine.
 Safari/WebKit, physical speaker output, Web GPU and Web AOT remain unvalidated.
 
 Current SDL policy: 66 generated raw functions, 7 opaque types, 11 records, seven enums
-and 412 constants. The upstream daScript OpenGL module is linked separately; its
+and 413 constants. The upstream daScript OpenGL module is linked separately; its
 GL declarations do not count as SDL coverage. Necessary ref/copy adapters reuse the desktop headers.
 This is a bootstrap subset, not a complete Web declaration census.
 
@@ -159,7 +159,7 @@ The existing example runner remains an interpreter; native Windows bindings and
 SDK configuration are unchanged.
 
 The Web policy also includes `SDL_Scancode` and `SDL_SetTextureScaleMode` with the
-complete SDL 3.4.16 `SDL_ScaleMode` enum. Generated snapshots remain target-specific.
+complete SDL 3.4.22 `SDL_ScaleMode` enum. Generated snapshots remain target-specific.
 No NES algorithms or application state were added to the binding.
 
 The adjacent dasNES consumer validates strict wasm32 AOT without interpreter

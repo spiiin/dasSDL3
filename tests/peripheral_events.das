@@ -34,23 +34,23 @@ def main(smoke : bool) : int {
     verify(!SDL_ReadTouchFingerEvent(wrong, outTouchFinger) && outTouchFinger.timestamp == 0ul)
     var outPenProximity : SDL_PenProximityEvent
     let rawPenProximity = SDLTestPeripheralEvent(SDL_EVENT_PEN_PROXIMITY_IN)
-    verify(SDL_ReadPenProximityEvent(rawPenProximity, outPenProximity))
+    verify(SDL_ReadPenProximityEvent(rawPenProximity, outPenProximity) && outPenProximity.device_type == SDL_PenDeviceType.PEN_DEVICE_TYPE_DIRECT)
     verify(!SDL_ReadPenProximityEvent(wrong, outPenProximity) && outPenProximity.timestamp == 0ul)
     var outPenMotion : SDL_PenMotionEvent
     let rawPenMotion = SDLTestPeripheralEvent(SDL_EVENT_PEN_MOTION)
-    verify(SDL_ReadPenMotionEvent(rawPenMotion, outPenMotion))
+    verify(SDL_ReadPenMotionEvent(rawPenMotion, outPenMotion) && outPenMotion.device_type == SDL_PenDeviceType.PEN_DEVICE_TYPE_DIRECT)
     verify(!SDL_ReadPenMotionEvent(wrong, outPenMotion) && outPenMotion.timestamp == 0ul)
     var outPenTouch : SDL_PenTouchEvent
     let rawPenTouch = SDLTestPeripheralEvent(SDL_EVENT_PEN_DOWN)
-    verify(SDL_ReadPenTouchEvent(rawPenTouch, outPenTouch))
+    verify(SDL_ReadPenTouchEvent(rawPenTouch, outPenTouch) && outPenTouch.device_type == SDL_PenDeviceType.PEN_DEVICE_TYPE_INDIRECT)
     verify(!SDL_ReadPenTouchEvent(wrong, outPenTouch) && outPenTouch.timestamp == 0ul)
     var outPenButton : SDL_PenButtonEvent
     let rawPenButton = SDLTestPeripheralEvent(SDL_EVENT_PEN_BUTTON_DOWN)
-    verify(SDL_ReadPenButtonEvent(rawPenButton, outPenButton))
+    verify(SDL_ReadPenButtonEvent(rawPenButton, outPenButton) && outPenButton.device_type == SDL_PenDeviceType.PEN_DEVICE_TYPE_INDIRECT)
     verify(!SDL_ReadPenButtonEvent(wrong, outPenButton) && outPenButton.timestamp == 0ul)
     var outPenAxis : SDL_PenAxisEvent
     let rawPenAxis = SDLTestPeripheralEvent(SDL_EVENT_PEN_AXIS)
-    verify(SDL_ReadPenAxisEvent(rawPenAxis, outPenAxis))
+    verify(SDL_ReadPenAxisEvent(rawPenAxis, outPenAxis) && outPenAxis.device_type == SDL_PenDeviceType.PEN_DEVICE_TYPE_DIRECT)
     verify(!SDL_ReadPenAxisEvent(wrong, outPenAxis) && outPenAxis.timestamp == 0ul)
     var outSensor : SDL_SensorEvent
     let rawSensor = SDLTestPeripheralEvent(SDL_EVENT_SENSOR_UPDATE)

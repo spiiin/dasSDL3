@@ -1,6 +1,6 @@
 # SDL 3.4 Surface and Renderer
 
-Pinned SDL 3.4.16 adds seven Surface and thirteen Render functions to the binding.
+Pinned SDL 3.4.22 adds seven Surface and thirteen Render functions to the binding.
 Surface is now **65/65 raw**. Render is **101 raw + 1 fixed-text adapter / 102**;
 SDL_RenderDebugTextFormat remains intentionally adapted, not a script C-varargs bridge.
 Both generators include SDL_TextureAddressMode, SDL_GPURenderState and all fields

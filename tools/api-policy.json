@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "sdl_version": "3.4.16",
+  "sdl_version": "3.4.22",
   "profiles": {
     "windows-x64-msvc": {
       "target": "x86_64-pc-windows-msvc",

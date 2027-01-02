@@ -1,4 +1,4 @@
-# Keyboard and mouse (SDL 3.4.16)
+# Keyboard and mouse (SDL 3.4.22)
 
 ID 0 denotes the global keyboard or mouse in SDL 3.4. Name queries return
 "Keyboard" / "Mouse", and the copied boost getters return Ok. This differs from

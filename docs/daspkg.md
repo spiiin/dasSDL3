@@ -153,7 +153,7 @@ The input must also provide the built PUGIXML module in its standard SDK path.
 
 Local binary/source staging remains available. A root .das_package and a
 consumer-SDK CMake entry point are now prepared for direct repository installs.
-The core package contains SDL 3.4.16 statically
+The core package contains SDL 3.4.22 statically
 linked into dasSDL3.shared_module and 63 core boost scripts.
 The interpreter discovers .das_module in the consumer's modules/dasSDL3;
 scripts use ordinary require dassdl3/..., without an SDL-specific host or
@@ -256,9 +256,9 @@ Set-Location C:/src/dasSDL3/build/source-demo
 C:/src/dasSDL3/third_party/daScript/bin/daslang.exe -dasroot C:/src/dasSDL3/third_party/daScript main.das
 ~~~
 
-With no SDL3_DIR supplied, CMake uses FetchContent to obtain SDL release-3.4.16
+With no SDL3_DIR supplied, CMake uses FetchContent to obtain SDL release-3.4.22
 from the official Git repository and builds it statically. This requires network
-access and Git. With SDL3_DIR it requires exactly 3.4.16 and the static target.
+access and Git. With SDL3_DIR it requires exactly 3.4.22 and the static target.
 The default source integration test reuses the existing SDL build. A separate
 opt-in network test downloads and builds SDL from scratch (see below).
 Ninja compile concurrency is capped at six even when daspkg passes --parallel.
@@ -350,7 +350,7 @@ types and native SDL calling conventions remain unchanged.
 The optional network test creates a new package consumer and removes inherited
 SDL3/FETCHCONTENT environment overrides and CMAKE_PREFIX_PATH. It invokes the
 same upstream daspkg install as a normal consumer, with no SDL3_DIR. CMake
-downloads the official SDL release-3.4.16 Git tag and builds the static library
+downloads the official SDL release-3.4.22 Git tag and builds the static library
 in the installed package's own _build/_deps directory.
 
 From a VS x64 developer shell:

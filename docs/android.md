@@ -1,6 +1,6 @@
 # Android arm64
 
-The core CMake target `dasSDL3` links the pinned daScript runtime and SDL 3.4.16.
+The core CMake target `dasSDL3` links the pinned daScript runtime and SDL 3.4.22.
 The example in `android/` builds an SDLActivity APK for `arm64-v8a`, minimum
 API 28 (Android 9), with a target SDK of 35. Its interpreter reads the packaged
 daslib and dasSDL3 script modules through SDL. Its strict AOT code is generated
@@ -48,7 +48,7 @@ RSA prompt on its unlocked screen. Check that ADB lists the phone as `device`.
 ```
 
 Omit `-Run` to build the APK only. Use `-Serial <adb-serial>` to select a
-particular phone, or `-SdlSource <SDL-3.4.16-source>` to reuse a local checkout.
+particular phone, or `-SdlSource <SDL-3.4.22-source>` to reuse a local checkout.
 The script uses the Gradle wrapper and Java sources from the same SDL release
 as the native library. It writes the signed debug APK to
 `build/android-apk/outputs/apk/debug/dasSDL3-smoke-debug.apk`.

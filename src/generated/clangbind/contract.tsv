@@ -395,7 +395,8 @@ V	SDL_GamepadType	SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT	GAMEPAD_TYPE_NINT
 V	SDL_GamepadType	SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT	GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT	9
 V	SDL_GamepadType	SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR	GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR	10
 V	SDL_GamepadType	SDL_GAMEPAD_TYPE_GAMECUBE	GAMEPAD_TYPE_GAMECUBE	11
-V	SDL_GamepadType	SDL_GAMEPAD_TYPE_COUNT	GAMEPAD_TYPE_COUNT	12
+V	SDL_GamepadType	SDL_GAMEPAD_TYPE_STEAM	GAMEPAD_TYPE_STEAM	12
+V	SDL_GamepadType	SDL_GAMEPAD_TYPE_COUNT	GAMEPAD_TYPE_COUNT	13
 E	SDL_GamepadButton	4	4
 V	SDL_GamepadButton	SDL_GAMEPAD_BUTTON_INVALID	GAMEPAD_BUTTON_INVALID	-1
 V	SDL_GamepadButton	SDL_GAMEPAD_BUTTON_SOUTH	GAMEPAD_BUTTON_SOUTH	0
@@ -612,6 +613,7 @@ V	SDL_Scancode	SDL_SCANCODE_OPER	SCANCODE_OPER	161
 V	SDL_Scancode	SDL_SCANCODE_CLEARAGAIN	SCANCODE_CLEARAGAIN	162
 V	SDL_Scancode	SDL_SCANCODE_CRSEL	SCANCODE_CRSEL	163
 V	SDL_Scancode	SDL_SCANCODE_EXSEL	SCANCODE_EXSEL	164
+V	SDL_Scancode	SDL_SCANCODE_FRONT	SCANCODE_FRONT	165
 V	SDL_Scancode	SDL_SCANCODE_KP_00	SCANCODE_KP_00	176
 V	SDL_Scancode	SDL_SCANCODE_KP_000	SCANCODE_KP_000	177
 V	SDL_Scancode	SDL_SCANCODE_THOUSANDSSEPARATOR	SCANCODE_THOUSANDSSEPARATOR	178
@@ -905,6 +907,7 @@ F	SDL_PenProximityEvent	timestamp	timestamp	8
 F	SDL_PenProximityEvent	windowID	windowID	16
 F	SDL_PenProximityEvent	which	which	20
 F	SDL_PenProximityEvent	pen_state	pen_state	24
+F	SDL_PenProximityEvent	device_type	device_type	28
 S	SDL_PenMotionEvent	40	8
 F	SDL_PenMotionEvent	timestamp	timestamp	8
 F	SDL_PenMotionEvent	windowID	windowID	16
@@ -912,7 +915,8 @@ F	SDL_PenMotionEvent	which	which	20
 F	SDL_PenMotionEvent	pen_state	pen_state	24
 F	SDL_PenMotionEvent	x	x	28
 F	SDL_PenMotionEvent	y	y	32
-S	SDL_PenTouchEvent	40	8
+F	SDL_PenMotionEvent	device_type	device_type	36
+S	SDL_PenTouchEvent	48	8
 F	SDL_PenTouchEvent	timestamp	timestamp	8
 F	SDL_PenTouchEvent	windowID	windowID	16
 F	SDL_PenTouchEvent	which	which	20
@@ -921,7 +925,8 @@ F	SDL_PenTouchEvent	x	x	28
 F	SDL_PenTouchEvent	y	y	32
 F	SDL_PenTouchEvent	eraser	eraser	36
 F	SDL_PenTouchEvent	down	down	37
-S	SDL_PenButtonEvent	40	8
+F	SDL_PenTouchEvent	device_type	device_type	40
+S	SDL_PenButtonEvent	48	8
 F	SDL_PenButtonEvent	timestamp	timestamp	8
 F	SDL_PenButtonEvent	windowID	windowID	16
 F	SDL_PenButtonEvent	which	which	20
@@ -930,6 +935,7 @@ F	SDL_PenButtonEvent	x	x	28
 F	SDL_PenButtonEvent	y	y	32
 F	SDL_PenButtonEvent	button	button	36
 F	SDL_PenButtonEvent	down	down	37
+F	SDL_PenButtonEvent	device_type	device_type	40
 S	SDL_PenAxisEvent	48	8
 F	SDL_PenAxisEvent	timestamp	timestamp	8
 F	SDL_PenAxisEvent	windowID	windowID	16
@@ -939,6 +945,7 @@ F	SDL_PenAxisEvent	x	x	28
 F	SDL_PenAxisEvent	y	y	32
 F	SDL_PenAxisEvent	axis	axis	36
 F	SDL_PenAxisEvent	value	value	40
+F	SDL_PenAxisEvent	device_type	device_type	44
 S	SDL_ClipboardEvent	32	8
 F	SDL_ClipboardEvent	timestamp	timestamp	8
 F	SDL_ClipboardEvent	owner	owner	16
@@ -2198,6 +2205,7 @@ K	SDLK_OPER	uint32_t	0x400000a1
 K	SDLK_CLEARAGAIN	uint32_t	0x400000a2
 K	SDLK_CRSEL	uint32_t	0x400000a3
 K	SDLK_EXSEL	uint32_t	0x400000a4
+K	SDLK_FRONT	uint32_t	0x400000a5
 K	SDLK_KP_00	uint32_t	0x400000b0
 K	SDLK_KP_000	uint32_t	0x400000b1
 K	SDLK_THOUSANDSSEPARATOR	uint32_t	0x400000b2
@@ -2542,6 +2550,7 @@ K	SDL_HINT_PEN_MOUSE_EVENTS	const char *	native-string-macro
 K	SDL_HINT_PEN_TOUCH_EVENTS	const char *	native-string-macro
 K	SDL_HINT_POLL_SENTINEL	const char *	native-string-macro
 K	SDL_HINT_PREFERRED_LOCALES	const char *	native-string-macro
+K	SDL_HINT_PS2_GS_COLOR_DEPTH	const char *	native-string-macro
 K	SDL_HINT_PS2_GS_HEIGHT	const char *	native-string-macro
 K	SDL_HINT_PS2_GS_MODE	const char *	native-string-macro
 K	SDL_HINT_PS2_GS_PROGRESSIVE	const char *	native-string-macro

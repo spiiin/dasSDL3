@@ -1,4 +1,4 @@
-# Stdinc: script priorities (SDL 3.4.16)
+# Stdinc: script priorities (SDL 3.4.22)
 
 All 169 pending Windows Stdinc functions have an explicit `script_disposition`
 in tools/api-policy.json. This is a priority decision, not an implementation or

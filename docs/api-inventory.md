@@ -1,6 +1,6 @@
 # Реестр API
 
-Профиль: SDL 3.4.16, target `x86_64-pc-windows-msvc`, C11.
+Профиль: SDL 3.4.22, target `x86_64-pc-windows-msvc`, C11.
 
 `tools/inventory_api.py` извлекает объявления через JSON AST Clang и активные
 макросы через preprocessor с source line markers. `tools/api-policy.json`

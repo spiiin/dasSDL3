@@ -1,6 +1,6 @@
 # API coverage
 
-Baseline: SDL 3.4.16, Windows x64/MSVC.
+Baseline: SDL 3.4.22, Windows x64/MSVC.
 
 | Function classification | Count |
 | --- | ---: |
@@ -27,7 +27,7 @@ They are not an instruction to wrap every libc or host operation.
 ## Script access
 
 The [record audit](record-field-accessibility.md) covers 122 complete records and
-840 fields: 586 direct, 84 adapted, 25 native callbacks, 38 event tags, 98 internal
+845 fields: 591 direct, 84 adapted, 25 native callbacks, 38 event tags, 98 internal
 and nine host-only. No pending/partial field entries remain in this profile.
 Native callback addresses are not script closures; internal fields remain private.
 

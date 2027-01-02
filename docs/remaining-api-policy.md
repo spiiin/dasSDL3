@@ -1,6 +1,6 @@
 # Remaining non-Stdinc functions: script priorities
 
-Reviewed against pinned SDL 3.4.16 headers and daScript
+Reviewed against pinned SDL 3.4.22 headers and daScript
 `35bf260c0d8a79b94c64005bd3d2435adcf7e261`, Windows x64/MSVC.
 All **19 pending functions outside Stdinc** now have an individual
 `script_disposition`, reason and contract in [api-policy.json](../tools/api-policy.json).

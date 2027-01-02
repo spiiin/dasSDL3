@@ -1,7 +1,7 @@
 # Installed core SDK
 
 Native macOS AppleClang (one arm64 or x86_64 architecture), or Windows x64
-MSVC /MD; Ninja single-config Release. Core SDL 3.4.16 and
+MSVC /MD; Ninja single-config Release. Core SDL 3.4.22 and
 pinned daScript are static; companion libraries are not part of this profile.
 The SDK contains C++ libraries/headers, daScript modules, standard library,
 licenses, CMake targets and a native AOT generator. No LLVM/Python is needed by

@@ -160,11 +160,11 @@ def main():
             raise RuntimeError("Cold install did not create its own SDL checkout and static library")
         git = ["git", "-c", f"safe.directory={checkout.as_posix()}", "-C", str(checkout)]
         head = run("sdl-head", git + ["rev-parse", "HEAD"], work).strip()
-        tag = run("sdl-tag", git + ["rev-parse", "release-3.4.16^{commit}"], work).strip()
+        tag = run("sdl-tag", git + ["rev-parse", "release-3.4.22^{commit}"], work).strip()
         origin = run("sdl-origin", git + ["remote", "get-url", "origin"], work).strip()
         if head != tag or origin != "https://github.com/libsdl-org/SDL.git":
             raise RuntimeError(f"Unexpected SDL source: {origin} {head} (tag {tag})")
-        print(f"Cold SDL fetch/build verified: release-3.4.16 {head}", flush=True)
+        print(f"Cold SDL fetch/build verified: release-3.4.22 {head}", flush=True)
     descriptor_text = (consumer / "modules/dasSDL3/.das_module").read_text(encoding="utf-8")
     imports = sorted(re.findall(r'register_native_path\("dassdl3", "([^"]+)"', descriptor_text))
     if not imports:

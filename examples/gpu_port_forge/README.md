@@ -199,7 +199,7 @@ python tools/prepare_forge_advanced.py --upstream C:/src/sdl_forge
 cascade maps, normal modes, animated lines, and fog modes. The Python companion
 checks asset hashes and independently evaluates the three fog equations on
 161 unoccluded ground rays. Optional original-C comparisons use the same SDL
-3.4.16 build and the original C/HLSL sources without modifications:
+3.4.22 build and the original C/HLSL sources without modifications:
 
 ```powershell
 # Run in a Visual Studio developer shell. Choose a fresh build directory.

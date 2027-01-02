@@ -1,6 +1,6 @@
 # Direct native GPU API
 
-SDL 3.4.16, Windows x64: all 95 active SDL_gpu.h functions are now selected
+SDL 3.4.22, Windows x64: all 95 active SDL_gpu.h functions are now selected
 in tools/bindings.json. Both generator backends emit the original signatures.
 The two GDK-only suspend/resume declarations are inactive in this profile and
 are not included. Declaration coverage and runtime evidence are tracked

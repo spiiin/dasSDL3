@@ -1,4 +1,4 @@
-# Script accessibility audit (SDL 3.4.16, Windows x64)
+# Script accessibility audit (SDL 3.4.22, Windows x64)
 
 This package leaves raw function signatures and resource ownership unchanged.
 Current function census is in [api-coverage.md](api-coverage.md); constants and

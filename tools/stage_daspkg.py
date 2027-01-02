@@ -130,7 +130,7 @@ def main():
         "version": (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
         "profile": {"macos": "macos-appleclang-release", "windows": "windows-x64-msvc-release-md-avx2",
                     "linux": "linux-x86_64-release"}[args.platform],
-        "sdl": "3.4.16", "binding_reference_revision": "ebac0ffe46ab30de6c9536f4b0af7a33ede45902",
+        "sdl": "3.4.22", "binding_reference_revision": "ebac0ffe46ab30de6c9536f4b0af7a33ede45902",
         "sdk_runtime_sha256": hashlib.sha256(
             (args.sdk / runtime).read_bytes()).hexdigest() if args.sdk else None,
         "module_sha256": hashlib.sha256(source.read_bytes()).hexdigest() if source else None,

@@ -34,8 +34,8 @@ error and platform limitations.
 - [CppGenBind / baseline parity](clangbind-parity.md)
 - [Генерация типов и строгий AOT](clangbind-types-aot.md)
 - [SDL record-field accessibility audit](record-field-accessibility.md)
-- [Script accessibility audit (SDL 3.4.16, Windows x64)](script-accessibility.md)
-- [Stdinc: script priorities (SDL 3.4.16)](stdinc-policy.md)
+- [Script accessibility audit (SDL 3.4.22, Windows x64)](script-accessibility.md)
+- [Stdinc: script priorities (SDL 3.4.22)](stdinc-policy.md)
 - [Remaining non-Stdinc functions: script priorities](remaining-api-policy.md)
 
 ## Windows, rendering and pixels
@@ -67,7 +67,7 @@ error and platform limitations.
 - [Event queue](event-queue.md)
 - [Events callbacks](event-callbacks.md)
 - [IME candidates, clipboard MIME lists and user pointers](event-list-payloads.md)
-- [Keyboard and mouse (SDL 3.4.16)](keyboard-mouse.md)
+- [Keyboard and mouse (SDL 3.4.22)](keyboard-mouse.md)
 - [Joystick and gamepad](joystick-gamepad.md)
 - [Touch, Pen, Sensor, Haptic and HIDAPI](peripherals.md)
 - [Common API and display/render/pinch events](common-api.md)

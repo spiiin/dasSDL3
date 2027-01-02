@@ -1,6 +1,6 @@
 # SDL API inventory (generated)
 
-SDL 3.4.16; profile `windows-x64-msvc`.
+SDL 3.4.22; profile `windows-x64-msvc`.
 
 Active declarations/macros only; inactive platform branches are NOT counted. Record and typedef entries are distinct declarations.
 
@@ -271,9 +271,9 @@ These decisions do not change raw coverage or remove declarations from its denom
 Declaration counts (including explicitly excluded scaffolding):
 
 - enum: 96
-- enumerator: 1163
+- enumerator: 1165
 - function: 1263
-- macro: 1816
+- macro: 1818
 - record: 168
 - typedef: 355
 

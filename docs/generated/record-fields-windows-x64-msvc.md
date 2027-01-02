@@ -1,6 +1,6 @@
 # SDL record field accessibility (generated)
 
-SDL 3.4.16; windows-x64-msvc; 122 named complete native records, 840 top-level fields.
+SDL 3.4.22; windows-x64-msvc; 122 named complete native records, 845 top-level fields.
 
 Direct means listed in bindings.json; other decisions are explicit in tools/record-field-policy.json.
 Adapter evidence is static registration/source verification, not a new runtime guarantee.
@@ -9,7 +9,7 @@ Opaque forward declarations, nested anonymous-union interiors, project records a
 | Status | Fields |
 | --- | ---: |
 | adapted | 84 |
-| direct | 586 |
+| direct | 591 |
 | host_only | 9 |
 | internal | 98 |
 | native_callback | 25 |
