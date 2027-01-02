@@ -36,8 +36,10 @@ if(DASSDL3_WITH_SHADERCROSS)
 endif()
 
 add_executable(dasSDL3_macos_aot_tool "${CMAKE_SOURCE_DIR}/tests/clangbind_parity/aot_tool.cpp")
-target_link_libraries(dasSDL3_macos_aot_tool PRIVATE dasSDL3)
+target_link_libraries(dasSDL3_macos_aot_tool PRIVATE
+    dasSDL3 ${DASSDL3_DASCRIPT_MODULES})
 target_compile_definitions(dasSDL3_macos_aot_tool PRIVATE
+    DASSDL3_AOT_DASCRIPT_MODULES=1
     DASSDL3_DAS_ROOT="${CMAKE_SOURCE_DIR}/third_party/daScript"
     DASSDL3_MODULE_ROOT="${CMAKE_SOURCE_DIR}/dassdl3")
 add_executable(dasSDL3_macos_aot_runner "${CMAKE_SOURCE_DIR}/tests/clangbind_parity/aot_runner.cpp")

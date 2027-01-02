@@ -87,6 +87,17 @@ cmake --build build/ninja --target dasSDL3_runner --parallel 6
 
 For an existing checkout, run `git submodule update --init --recursive` first. CMake downloads the pinned SDL source through FetchContent. The default build uses committed binding snapshots and needs **neither LLVM nor Python**.
 
+dasSDL3 disables daScript's optional native modules by default; to use one,
+set its `DAS_<MODULE>_DISABLED` option to `OFF` before dasSDL3 is configured.
+The host AOT emitters, `dasSDL3_macos_aot_tool`,
+`dasSDL3_windows_aot_tool` and `dasSDL3_android_aot_tool`, register every
+module their build enables. `-DDASSDL3_BUILD_WINDOWS_AOT_TOOL=ON` builds the
+Windows one. An app that adds dasSDL3 as a subdirectory gets its libraries
+alone, and compiles its scripts with an emitter from a build of its own.
+An emitter reads daslang's source tree and `dassdl3/` where its build had
+them; `--das-root <folder>` and `--module-root <folder>` name copies
+elsewhere, of the same commits.
+
 SDL and daScript are linked statically; no SDL3.dll is needed. The development runner uses script modules and the standard library from the source checkout. For applications outside the repository, use the [installed SDK](docs/sdk.md).
 
 ## Linux

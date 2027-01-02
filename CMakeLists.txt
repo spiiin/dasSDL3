@@ -76,6 +76,9 @@ if(DASSDL3_WITH_IMGUI AND (IOS OR ANDROID))
     set(DAS_LIVE_HOST_DISABLED OFF)
 endif()
 add_subdirectory(third_party/daScript EXCLUDE_FROM_ALL)
+# The static daScript modules this build enables, for the host AOT emitters.
+get_directory_property(DASSDL3_DASCRIPT_MODULES
+    DIRECTORY third_party/daScript DEFINITION DAS_MODULES_LIBS)
 if(IOS OR ANDROID)
     if(CMAKE_GENERATOR STREQUAL "Xcode")
         # Xcode enables these diagnostics even though Ninja does not.
