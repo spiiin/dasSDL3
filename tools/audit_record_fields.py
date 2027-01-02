@@ -3,7 +3,6 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
-import re
 
 ROOT = Path(__file__).resolve().parents[1]
 STATUSES = {"adapted", "native_callback", "partial", "pending", "host_only", "internal", "tag"}
@@ -48,9 +47,7 @@ def audit(data, spec, policy, root=ROOT):
                 if key not in decisions:
                     raise RuntimeError("Unreviewed field: " + key)
                 decision = decisions.pop(key)
-            # Anonymous union spelling contains a machine-local absolute header path.
-            c_type = re.sub(r"at [^)]*[\\/](SDL_[A-Za-z0-9_]+\.h:\d+:\d+)", r"at \1", field["c_type"])
-            rows.append({"record": record["name"], "field": field["name"], "c_type": c_type,
+            rows.append({"record": record["name"], "field": field["name"], "c_type": field["c_type"],
                          "callback": "(*" in field["c_type"], **decision})
     if decisions:
         raise RuntimeError("Stale field decisions: " + ", ".join(sorted(decisions)))

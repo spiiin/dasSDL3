@@ -1,6 +1,6 @@
 # SDL Properties
 
-SDL 3.4.16: 20 generated functions and one partial enumeration adapter. Native
+SDL 3.4.22: 20 generated functions and one partial enumeration adapter. Native
 SDL_SetPointerPropertyWithCleanup is available; see [callback lifetime and failure cleanup](native-callbacks.md). SDL_PropertyType is a typed
 enum; SDL_PropertiesID retains its Uint32 representation. No new ID registry.
 

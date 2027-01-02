@@ -20,7 +20,8 @@ def main():
     parser.add_argument("--das-root", type=Path, required=True)
     parser.add_argument("--cli-module", type=Path)
     parser.add_argument("--source", action="store_true")
-    parser.add_argument("--fetch-sdl", action="store_true", help="Cold network install; no prebuilt SDL")
+    parser.add_argument("--fetch-sdl", nargs="?", const="upstream", choices=("upstream", "spiiin"),
+                        help="Cold network install; no prebuilt SDL")
     parser.add_argument("--sdl-dir", type=Path)
     parser.add_argument("--release", action="store_true")
     parser.add_argument("--skip-missing-dependencies", action="store_true",
@@ -45,6 +46,10 @@ def main():
     env = dict(os.environ, SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy")
     env.pop("DASSDL3_VALIDATE_SDK_FINGERPRINT", None)
     if args.fetch_sdl:
+        env.pop("DASSDL3_SDL_SOURCE", None)
+        env.pop("DASSDL3_SDL_REF", None)
+        if args.fetch_sdl == "spiiin":
+            env["DASSDL3_SDL_SOURCE"] = "https://github.com/spiiin/SDL.git"
         for key in list(env):
             if key.upper().startswith(("SDL3_", "FETCHCONTENT_")) or key.upper() == "CMAKE_PREFIX_PATH":
                 del env[key]
@@ -160,11 +165,13 @@ def main():
             raise RuntimeError("Cold install did not create its own SDL checkout and static library")
         git = ["git", "-c", f"safe.directory={checkout.as_posix()}", "-C", str(checkout)]
         head = run("sdl-head", git + ["rev-parse", "HEAD"], work).strip()
-        tag = run("sdl-tag", git + ["rev-parse", "release-3.4.16^{commit}"], work).strip()
+        owner, ref = ("spiiin", "origin/dassdl3-3.4.22") if args.fetch_sdl == "spiiin" else (
+            "libsdl-org", "release-3.4.22")
+        expected = run("sdl-ref", git + ["rev-parse", ref + "^{commit}"], work).strip()
         origin = run("sdl-origin", git + ["remote", "get-url", "origin"], work).strip()
-        if head != tag or origin != "https://github.com/libsdl-org/SDL.git":
-            raise RuntimeError(f"Unexpected SDL source: {origin} {head} (tag {tag})")
-        print(f"Cold SDL fetch/build verified: release-3.4.16 {head}", flush=True)
+        if head != expected or origin != f"https://github.com/{owner}/SDL.git":
+            raise RuntimeError(f"Unexpected SDL source: {origin} {head} (expected {owner} {ref} {expected})")
+        print(f"Cold SDL fetch/build verified: {owner} {ref} {head}", flush=True)
     descriptor_text = (consumer / "modules/dasSDL3/.das_module").read_text(encoding="utf-8")
     imports = sorted(re.findall(r'register_native_path\("dassdl3", "([^"]+)"', descriptor_text))
     if not imports:

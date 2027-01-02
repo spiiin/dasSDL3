@@ -153,7 +153,7 @@ The input must also provide the built PUGIXML module in its standard SDK path.
 
 Local binary/source staging remains available. A root .das_package and a
 consumer-SDK CMake entry point are now prepared for direct repository installs.
-The core package contains SDL 3.4.16 statically
+The core package contains SDL 3.4.22 statically
 linked into dasSDL3.shared_module and 63 core boost scripts.
 The interpreter discovers .das_module in the consumer's modules/dasSDL3;
 scripts use ordinary require dassdl3/..., without an SDL-specific host or
@@ -256,9 +256,9 @@ Set-Location C:/src/dasSDL3/build/source-demo
 C:/src/dasSDL3/third_party/daScript/bin/daslang.exe -dasroot C:/src/dasSDL3/third_party/daScript main.das
 ~~~
 
-With no SDL3_DIR supplied, CMake uses FetchContent to obtain SDL release-3.4.16
-from the official Git repository and builds it statically. This requires network
-access and Git. With SDL3_DIR it requires exactly 3.4.16 and the static target.
+With no SDL3_DIR supplied, CMake uses FetchContent to obtain SDL release-3.4.22
+from the official Git repository by default and builds it statically. This requires network
+access and Git. With SDL3_DIR it requires exactly 3.4.22 and the static target.
 The default source integration test reuses the existing SDL build. A separate
 opt-in network test downloads and builds SDL from scratch (see below).
 Ninja compile concurrency is capped at six even when daspkg passes --parallel.
@@ -347,28 +347,33 @@ types and native SDL calling conventions remain unchanged.
 
 ## Cold SDL download and build
 
-The optional network test creates a new package consumer and removes inherited
-SDL3/FETCHCONTENT environment overrides and CMAKE_PREFIX_PATH. It invokes the
-same upstream daspkg install as a normal consumer, with no SDL3_DIR. CMake
-downloads the official SDL release-3.4.16 Git tag and builds the static library
-in the installed package's own _build/_deps directory.
+For a fresh source install without `SDL3_DIR`, set `$env:DASSDL3_SDL_SOURCE = "https://github.com/spiiin/SDL.git"`
+before running daspkg to fetch [the fork](../README.md#choosing-the-sdl-source).
+Set `$env:DASSDL3_SDL_REF` to specify a branch, tag or full commit ID.
+Both variables initialize the CMake cache on first configuration.
+Unset both variables for the official tag. An explicit `SDL3_DIR`
+always selects the prebuilt static library.
+
+The optional network tests create fresh package consumers and remove inherited
+SDL source overrides and CMAKE_PREFIX_PATH. Each invokes daspkg without SDL3_DIR
+and builds the static library in the installed package's own _build/_deps directory.
 
 From a VS x64 developer shell:
 
 ~~~powershell
 cmake -S src/package -B build/daspkg-native -DDASSDL3_DASPKG_NETWORK_TESTS=ON
-ctest --test-dir build/daspkg-native -R "^sdl3_daspkg_source_fetch$" --output-on-failure
+ctest --test-dir build/daspkg-native -R "^sdl3_daspkg_source_fetch(_fork)?$" --output-on-failure
 ~~~
 
-This test is off by default in a fresh CMake configuration and carries the
-network label. It requires Git and GitHub access and can take several minutes.
+These tests are off by default and carry the network label. They require Git
+and GitHub access and can take several minutes.
 Once enabled, exclude network tests from ordinary runs with ctest -LE network,
 or configure DASSDL3_DASPKG_NETWORK_TESTS=OFF again.
 
 In addition to the source-package SDK rejection/install/check/relocation tests,
-it verifies that the installed project contains its own SDL Git checkout and
-SDL3-static.lib, that HEAD is the pinned release tag, and that origin is the
-official SDL repository. The resolved commit is printed in the test log.
+each test verifies that the installed project contains its own SDL Git checkout
+and static library. The tests check origin and HEAD against the official tag
+and the fork branch respectively. The resolved commit is printed in the test log.
 The daScript SDK itself is still the previously built reference SDK; this test
 does not bootstrap a compiler or SDK on a clean machine.
 

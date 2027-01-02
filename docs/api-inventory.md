@@ -1,6 +1,6 @@
 # Реестр API
 
-Профиль: SDL 3.4.16, target `x86_64-pc-windows-msvc`, C11.
+Профиль: SDL 3.4.22, target `x86_64-pc-windows-msvc`, C11.
 
 `tools/inventory_api.py` извлекает объявления через JSON AST Clang и активные
 макросы через preprocessor с source line markers. `tools/api-policy.json`
@@ -9,7 +9,7 @@
 
 Результаты: [сводка](generated/api-windows-x64-msvc.md) и
 [машинный реестр](generated/api-windows-x64-msvc.json). Снимок содержит hashes
-всех 85 заголовков, исходные позиции, категории из header comments, сигнатуры,
+всех 86 заголовков, исходные позиции, категории из header comments, сигнатуры,
 поля records, callback typedefs и определения макросов без вычисления их
 значений. Это census, не ещё один генератор native bindings и не ABI validator.
 

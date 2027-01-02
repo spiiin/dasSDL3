@@ -2,7 +2,7 @@
 
 Single-thread wasm32 interpreter profile: Hello, moving square, keyboard/mouse, BMP
 textures, streaming texture, render target, indexed geometry and queued audio. Uses the same SDL boost functions and sdl_try as desktop; SDL main
-callbacks replace the blocking loop. SDL 3.4.16, daScript pinned submodule,
+callbacks replace the blocking loop. SDL 3.4.22, daScript pinned submodule,
 Emscripten 5.0.3, single thread, SIMD and native Wasm exceptions.
 
 ## Build on Windows
@@ -17,7 +17,8 @@ web\build.cmd
 
 CMake 3.24+, Ninja and Python are needed. If Ninja is not in PATH, pass
 `-DCMAKE_MAKE_PROGRAM=C:/path/to/ninja.exe` to build.cmd. The first configure
-fetches SDL release-3.4.16; an existing matching checkout can be supplied with
+fetches SDL release-3.4.22 by default. Pass `-DDASSDL3_SDL_SOURCE=spiiin` to build.cmd
+for the [SDL fork](../README.md#choosing-the-sdl-source). Supply a local checkout with
 `-DFETCHCONTENT_SOURCE_DIR_SDL3=C:/path/to/SDL`. Windows developer binaries are
 not required by the web build; LLVM/dasClangBind are not linked into the browser.
 Upstream library/runtime output paths are redirected into build/web.
@@ -72,6 +73,13 @@ No SDL_GPU WebGPU backend exists in pinned SDL. These pages use SDL Renderer
 through WebGL; they are not ports of the native GPU examples. Browser
 filesystem persistence, full event variants and workers are future work. The example
 runner remains interpreted; AOT consumers can use the wasm32 header described below.
+
+## SDL 3.4.22 validation
+
+The wasm32 snapshot and Release build were regenerated with Emscripten 5.0.3.
+Headless Edge passed 35 checks across `tests/web/test_browser.py`,
+`test_lifecycle.py` and `test_opengl.py` (15, 14 and 6 respectively).
+The Firefox results below apply to the previous release.
 
 ## SDL 3.4.16 validation (2026-09-26)
 
@@ -159,7 +167,7 @@ The existing example runner remains an interpreter; native Windows bindings and
 SDK configuration are unchanged.
 
 The Web policy also includes `SDL_Scancode` and `SDL_SetTextureScaleMode` with the
-complete SDL 3.4.16 `SDL_ScaleMode` enum. Generated snapshots remain target-specific.
+complete SDL 3.4.22 `SDL_ScaleMode` enum. Generated snapshots remain target-specific.
 No NES algorithms or application state were added to the binding.
 
 The adjacent dasNES consumer validates strict wasm32 AOT without interpreter

@@ -1465,6 +1465,8 @@ static_assert(int64_t(SDL_SCANCODE_CRSEL) == 163LL);
 addIEx("SCANCODE_CRSEL","SDL_SCANCODE_CRSEL",int64_t(SDL_SCANCODE_CRSEL),das::LineInfo());
 static_assert(int64_t(SDL_SCANCODE_EXSEL) == 164LL);
 addIEx("SCANCODE_EXSEL","SDL_SCANCODE_EXSEL",int64_t(SDL_SCANCODE_EXSEL),das::LineInfo());
+static_assert(int64_t(SDL_SCANCODE_FRONT) == 165LL);
+addIEx("SCANCODE_FRONT","SDL_SCANCODE_FRONT",int64_t(SDL_SCANCODE_FRONT),das::LineInfo());
 static_assert(int64_t(SDL_SCANCODE_KP_00) == 176LL);
 addIEx("SCANCODE_KP_00","SDL_SCANCODE_KP_00",int64_t(SDL_SCANCODE_KP_00),das::LineInfo());
 static_assert(int64_t(SDL_SCANCODE_KP_000) == 177LL);
@@ -1807,10 +1809,12 @@ static_assert(int64_t(SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT) == 9LL);
 addIEx("GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT","SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT",int64_t(SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT),das::LineInfo());
 static_assert(int64_t(SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR) == 10LL);
 addIEx("GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR","SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR",int64_t(SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR),das::LineInfo());
-static_assert(int64_t(SDL_GAMEPAD_TYPE_COUNT) == 12LL);
-addIEx("GAMEPAD_TYPE_COUNT","SDL_GAMEPAD_TYPE_COUNT",int64_t(SDL_GAMEPAD_TYPE_COUNT),das::LineInfo());
 static_assert(int64_t(SDL_GAMEPAD_TYPE_GAMECUBE) == 11LL);
 addIEx("GAMEPAD_TYPE_GAMECUBE","SDL_GAMEPAD_TYPE_GAMECUBE",int64_t(SDL_GAMEPAD_TYPE_GAMECUBE),das::LineInfo());
+static_assert(int64_t(SDL_GAMEPAD_TYPE_STEAM) == 12LL);
+addIEx("GAMEPAD_TYPE_STEAM","SDL_GAMEPAD_TYPE_STEAM",int64_t(SDL_GAMEPAD_TYPE_STEAM),das::LineInfo());
+static_assert(int64_t(SDL_GAMEPAD_TYPE_COUNT) == 13LL);
+addIEx("GAMEPAD_TYPE_COUNT","SDL_GAMEPAD_TYPE_COUNT",int64_t(SDL_GAMEPAD_TYPE_COUNT),das::LineInfo());
 } };
 DAS_BIND_ENUM_CAST(SDL_GamepadButton);
 DAS_BASE_BIND_ENUM_GEN(SDL_GamepadButton,SDL_GamepadButton);
@@ -3357,6 +3361,7 @@ struct SDL_PenProximityEventAnnotation : ManagedStructureAnnotation<SDL_PenProxi
         addField<DAS_BIND_MANAGED_FIELD(windowID)>("windowID", "windowID");
         addField<DAS_BIND_MANAGED_FIELD(which)>("which", "which");
         addField<DAS_BIND_MANAGED_FIELD(pen_state)>("pen_state", "pen_state");
+        addField<DAS_BIND_MANAGED_FIELD(device_type)>("device_type", "device_type");
     }
 };
 struct SDL_PenMotionEventAnnotation : ManagedStructureAnnotation<SDL_PenMotionEvent, false> {
@@ -3367,6 +3372,7 @@ struct SDL_PenMotionEventAnnotation : ManagedStructureAnnotation<SDL_PenMotionEv
         addField<DAS_BIND_MANAGED_FIELD(pen_state)>("pen_state", "pen_state");
         addField<DAS_BIND_MANAGED_FIELD(x)>("x", "x");
         addField<DAS_BIND_MANAGED_FIELD(y)>("y", "y");
+        addField<DAS_BIND_MANAGED_FIELD(device_type)>("device_type", "device_type");
     }
 };
 struct SDL_PenTouchEventAnnotation : ManagedStructureAnnotation<SDL_PenTouchEvent, false> {
@@ -3379,6 +3385,7 @@ struct SDL_PenTouchEventAnnotation : ManagedStructureAnnotation<SDL_PenTouchEven
         addField<DAS_BIND_MANAGED_FIELD(y)>("y", "y");
         addField<DAS_BIND_MANAGED_FIELD(eraser)>("eraser", "eraser");
         addField<DAS_BIND_MANAGED_FIELD(down)>("down", "down");
+        addField<DAS_BIND_MANAGED_FIELD(device_type)>("device_type", "device_type");
     }
 };
 struct SDL_PenButtonEventAnnotation : ManagedStructureAnnotation<SDL_PenButtonEvent, false> {
@@ -3391,6 +3398,7 @@ struct SDL_PenButtonEventAnnotation : ManagedStructureAnnotation<SDL_PenButtonEv
         addField<DAS_BIND_MANAGED_FIELD(y)>("y", "y");
         addField<DAS_BIND_MANAGED_FIELD(button)>("button", "button");
         addField<DAS_BIND_MANAGED_FIELD(down)>("down", "down");
+        addField<DAS_BIND_MANAGED_FIELD(device_type)>("device_type", "device_type");
     }
 };
 struct SDL_PenAxisEventAnnotation : ManagedStructureAnnotation<SDL_PenAxisEvent, false> {
@@ -3403,6 +3411,7 @@ struct SDL_PenAxisEventAnnotation : ManagedStructureAnnotation<SDL_PenAxisEvent,
         addField<DAS_BIND_MANAGED_FIELD(y)>("y", "y");
         addField<DAS_BIND_MANAGED_FIELD(axis)>("axis", "axis");
         addField<DAS_BIND_MANAGED_FIELD(value)>("value", "value");
+        addField<DAS_BIND_MANAGED_FIELD(device_type)>("device_type", "device_type");
     }
 };
 struct SDL_SensorEventAnnotation : ManagedStructureAnnotation<SDL_SensorEvent, false> {

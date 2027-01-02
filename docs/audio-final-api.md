@@ -4,7 +4,7 @@ The remaining nine Audio functions are generated: SDL_SetAudioStreamGetCallback,
 SDL_SetAudioStreamPutCallback, SDL_OpenAudioDeviceStream,
 SDL_SetAudioPostmixCallback, SDL_LoadWAV_IO, SDL_MixAudio,
 SDL_ConvertAudioSamples, SDL_GetAudioFormatName and SDL_GetSilenceValueForFormat.
-Audio raw declaration coverage is 56/58 for SDL 3.4.16 (56/56 in the original 3.2.18 package). SDL_AudioFormat is now a
+Audio raw declaration coverage is 56/58 for SDL 3.4.22 (56/56 in the original 3.2.18 package). SDL_AudioFormat is now a
 selected enum, and SDL_AudioSpec exposes its format field in addition to channels
 and freq. Existing uint format constants and factories remain usable. Require
 `dassdl3/sdl3_audio_final` for the thin boost layer, including the enum factory

@@ -731,6 +731,7 @@ addConstant(*this, "SDLK_OPER", static_cast<uint32_t>(SDLK_OPER));
 addConstant(*this, "SDLK_CLEARAGAIN", static_cast<uint32_t>(SDLK_CLEARAGAIN));
 addConstant(*this, "SDLK_CRSEL", static_cast<uint32_t>(SDLK_CRSEL));
 addConstant(*this, "SDLK_EXSEL", static_cast<uint32_t>(SDLK_EXSEL));
+addConstant(*this, "SDLK_FRONT", static_cast<uint32_t>(SDLK_FRONT));
 addConstant(*this, "SDLK_KP_00", static_cast<uint32_t>(SDLK_KP_00));
 addConstant(*this, "SDLK_KP_000", static_cast<uint32_t>(SDLK_KP_000));
 addConstant(*this, "SDLK_THOUSANDSSEPARATOR", static_cast<uint32_t>(SDLK_THOUSANDSSEPARATOR));
@@ -1075,6 +1076,7 @@ addConstant(*this, "SDL_HINT_PEN_MOUSE_EVENTS", static_cast<const char *>(SDL_HI
 addConstant(*this, "SDL_HINT_PEN_TOUCH_EVENTS", static_cast<const char *>(SDL_HINT_PEN_TOUCH_EVENTS));
 addConstant(*this, "SDL_HINT_POLL_SENTINEL", static_cast<const char *>(SDL_HINT_POLL_SENTINEL));
 addConstant(*this, "SDL_HINT_PREFERRED_LOCALES", static_cast<const char *>(SDL_HINT_PREFERRED_LOCALES));
+addConstant(*this, "SDL_HINT_PS2_GS_COLOR_DEPTH", static_cast<const char *>(SDL_HINT_PS2_GS_COLOR_DEPTH));
 addConstant(*this, "SDL_HINT_PS2_GS_HEIGHT", static_cast<const char *>(SDL_HINT_PS2_GS_HEIGHT));
 addConstant(*this, "SDL_HINT_PS2_GS_MODE", static_cast<const char *>(SDL_HINT_PS2_GS_MODE));
 addConstant(*this, "SDL_HINT_PS2_GS_PROGRESSIVE", static_cast<const char *>(SDL_HINT_PS2_GS_PROGRESSIVE));

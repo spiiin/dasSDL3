@@ -125,8 +125,8 @@ Thirteen additional tags are supported, all with `timestamp : uint64`:
 | Tags | Payload fields |
 | --- | --- |
 | `finger_down`, `finger_up`, `finger_motion`, `finger_canceled` | touch_id:uint64, finger_id:uint64, window_id:uint, position/delta:float2, pressure:float |
-| `pen_proximity_in`, `pen_proximity_out` | which:uint, window_id:uint, pen_state:uint |
-| `pen_motion` | which, window_id, pen_state:uint; position:float2 |
+| `pen_proximity_in`, `pen_proximity_out` | which:uint, window_id:uint, pen_state:uint, device_type:SDL_PenDeviceType |
+| `pen_motion` | which, window_id, pen_state:uint, device_type:SDL_PenDeviceType, position:float2 |
 | `pen_down`, `pen_up` | motion fields plus eraser:bool |
 | `pen_button_down`, `pen_button_up` | motion fields plus button:uint8 |
 | `pen_axis` | motion fields plus axis:SDL_PenAxis, value:float |
@@ -144,4 +144,4 @@ separate from the synthetic decode/queue checks.
 
 Eleven keyboard/mouse/audio/camera tags bring SdlEvent to 64 alternatives.
 See [payloads and validation limits](script-accessibility.md). IDs are copied
-values and do not own devices. Pen proximity also preserves pen_state.
+values and do not own devices. Every pen variant copies pen_state and device_type directly from the event, even after the device has been removed.

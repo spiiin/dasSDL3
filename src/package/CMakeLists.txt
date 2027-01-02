@@ -88,19 +88,14 @@ if(DASSDL3_VALIDATE_SDK_FINGERPRINT)
         message(FATAL_ERROR "SDK fingerprint mismatch. No validated snapshot matched:${_sdk_failures}\nSee docs/daspkg.md for supported SDKs.")
     endif()
 endif()
-# Reuse an explicit SDL install, or fetch the pinned source for the source package.
-option(DASSDL3_PACKAGE_FETCH_SDL "Fetch pinned SDL when no SDL3_DIR is supplied" OFF)
+# Reuse an explicit SDL install, or fetch SDL for the source package.
+option(DASSDL3_PACKAGE_FETCH_SDL "Fetch SDL when no SDL3_DIR is supplied" OFF)
 if(DASSDL3_PACKAGE_FETCH_SDL AND NOT SDL3_DIR AND NOT DEFINED ENV{SDL3_DIR})
-    include(FetchContent)
     set(SDL_SHARED OFF CACHE BOOL "" FORCE)
     set(SDL_STATIC ON CACHE BOOL "" FORCE)
-    set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
-    set(SDL_TESTS OFF CACHE BOOL "" FORCE)
-    FetchContent_Declare(SDL3 GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-        GIT_TAG release-3.4.16 GIT_SHALLOW TRUE)
-    FetchContent_MakeAvailable(SDL3)
+    include("${CMAKE_CURRENT_LIST_DIR}/FetchSDL3.cmake")
 else()
-    find_package(SDL3 3.4.16 EXACT CONFIG REQUIRED COMPONENTS SDL3-static)
+    find_package(SDL3 3.4.22 EXACT CONFIG REQUIRED COMPONENTS SDL3-static)
 endif()
 add_library(dasSDL3_package SHARED "${DASSDL3_SOURCE_DIR}/module_sdl3.cpp")
 target_include_directories(dasSDL3_package PRIVATE "${DASSDL3_SOURCE_DIR}" "${DASLANG_DIR}/include")
@@ -233,7 +228,11 @@ if(BUILD_TESTING)
             "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/test_daspkg.py"
             --module $<TARGET_FILE:dasSDL3_package> --das-root "${DASLANG_DIR}"
             --fetch-sdl ${_cli_args})
-        set_tests_properties(sdl3_daspkg_source_fetch PROPERTIES TIMEOUT 900
+        add_test(NAME sdl3_daspkg_source_fetch_fork COMMAND "${Python3_EXECUTABLE}"
+            "${CMAKE_CURRENT_SOURCE_DIR}/../../tests/test_daspkg.py"
+            --module $<TARGET_FILE:dasSDL3_package> --das-root "${DASLANG_DIR}"
+            --fetch-sdl spiiin ${_cli_args})
+        set_tests_properties(sdl3_daspkg_source_fetch sdl3_daspkg_source_fetch_fork PROPERTIES TIMEOUT 900
             RUN_SERIAL TRUE LABELS "network")
     endif()
     set(DASSDL3_RELEASE_LLVM_DIR "" CACHE PATH "Optional pinned LLVM tools for release test")

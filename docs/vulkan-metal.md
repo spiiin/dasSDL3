@@ -1,6 +1,6 @@
 # Vulkan / Metal window interop
 
-Pinned SDL 3.4.16, Windows x64/MSVC. Seven Vulkan and three Metal raw declarations
+Pinned SDL 3.4.22, Windows x64/MSVC. Seven Vulkan and three Metal raw declarations
 are generated from SDL_vulkan.h and SDL_metal.h. Generators now accept explicit
 entry headers in bindings.json; the web profile still defaults to SDL.h.
 This is SDL window interop, not a Vulkan or Metal rendering framework.

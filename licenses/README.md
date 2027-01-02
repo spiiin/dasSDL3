@@ -10,7 +10,7 @@ a notice does not mean that its component is linked into every executable.
 
 | Component | License / selection | Scope |
 |---|---|---|
-| SDL 3.4.16 | zlib; bundled notices in SDL/ (including Khronos MIT/Apache-2.0) | Core |
+| SDL 3.4.22 | zlib; bundled notices in SDL/ (including Khronos MIT/Apache-2.0) | Core |
 | SDL's HIDAPI | BSD alternative selected | Core |
 | SDL's stb_image | MIT alternative selected | Core |
 | daScript (pinned revision in manifest.json) | BSD-3-Clause | Runtime, scripts, bindings |

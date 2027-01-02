@@ -182,6 +182,7 @@ def main(smoke : bool) : int {
     verify(SDL_HINT_PEN_TOUCH_EVENTS == "SDL_PEN_TOUCH_EVENTS")
     verify(SDL_HINT_POLL_SENTINEL == "SDL_POLL_SENTINEL")
     verify(SDL_HINT_PREFERRED_LOCALES == "SDL_PREFERRED_LOCALES")
+    verify(SDL_HINT_PS2_GS_COLOR_DEPTH == "SDL_PS2_GS_COLOR_DEPTH")
     verify(SDL_HINT_PS2_GS_HEIGHT == "SDL_PS2_GS_HEIGHT")
     verify(SDL_HINT_PS2_GS_MODE == "SDL_PS2_GS_MODE")
     verify(SDL_HINT_PS2_GS_PROGRESSIVE == "SDL_PS2_GS_PROGRESSIVE")
@@ -559,6 +560,6 @@ def main(smoke : bool) : int {
     verify(SDL_PROP_WINDOW_X11_DISPLAY_POINTER == "SDL.window.x11.display")
     verify(SDL_PROP_WINDOW_X11_SCREEN_NUMBER == "SDL.window.x11.screen")
     verify(SDL_PROP_WINDOW_X11_WINDOW_NUMBER == "SDL.window.x11.window")
-    print("552 SDL hint/property string constants passed.\n")
+    print("553 SDL hint/property string constants passed.\n")
     return 0
 }

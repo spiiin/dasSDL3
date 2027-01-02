@@ -19,11 +19,11 @@ The public API follows SDL objects and operations. Application rendering algorit
 
 ## Status
 
-The primary validated target is **Windows x64 / MSVC**. Dependencies are pinned to **SDL 3.4.16** and daScript commit `ebac0ffe46ab30de6c9536f4b0af7a33ede45902`.
+The primary validated target is **Windows x64 / MSVC**. Dependencies are pinned to **SDL 3.4.22** and daScript commit `ebac0ffe46ab30de6c9536f4b0af7a33ede45902`.
 
 The Windows inventory records **1,062 generated functions and 13 adapted functions out of 1,263**. The remaining 188 have explicit decisions: 169 Stdinc functions and 19 host, standard-library, C ABI or deferred operations. They are not counted as implemented. All 95 active Windows SDL GPU function declarations are generated.
 
-The record audit classifies **840 fields across 122 complete records**, with no remaining `pending` or `partial` field-access entries. Some fields deliberately remain native-only or SDL-internal; classification does not imply unrestricted script access.
+The record audit classifies **845 fields across 122 complete records**, with no remaining `pending` or `partial` field-access entries. Some fields deliberately remain native-only or SDL-internal; classification does not imply unrestricted script access.
 
 The Windows validation workflow covers interpreter execution, both binding generators, strict AOT and a separate installed-SDK consumer. Native macOS has interpreter/strict AOT, Metal, companion libraries, installed SDK, daspkg, standalone and live checks; Linux has the narrower regression profile described below. This is not a claim of complete SDL coverage or validation on every platform/device. See [coverage](docs/api-coverage.md), [remaining API decisions](docs/remaining-api-policy.md) and [record access](docs/record-field-accessibility.md).
 
@@ -88,6 +88,39 @@ cmake --build build/ninja --target dasSDL3_runner --parallel 6
 For an existing checkout, run `git submodule update --init --recursive` first. CMake downloads the pinned SDL source through FetchContent. The default build uses committed binding snapshots and needs **neither LLVM nor Python**.
 
 SDL and daScript are linked statically; no SDL3.dll is needed. The development runner uses script modules and the standard library from the source checkout. For applications outside the repository, use the [installed SDK](docs/sdk.md).
+
+### Choosing the SDL source
+
+By default, `-DDASSDL3_SDL_SOURCE=upstream` uses the official [release-3.4.22](https://github.com/libsdl-org/SDL/releases/tag/release-3.4.22) tag.
+To build with the [spiiin/SDL fork](https://github.com/spiiin/SDL/tree/dassdl3-3.4.22), use a separate build directory:
+
+```powershell
+cmake -S . -B build/sdl-fork -G Ninja -DCMAKE_BUILD_TYPE=Release -DDASSDL3_SDL_SOURCE=https://github.com/spiiin/SDL.git
+cmake --build build/sdl-fork --target dasSDL3_runner --parallel 6
+```
+
+Send SDL pull requests to `spiiin/SDL:dassdl3-3.4.22`. This branch starts at SDL 3.4.22.
+Re-run the configure command to pick up merged changes. `spiiin` is shorthand for the URL above.
+
+For another fork, set `DASSDL3_SDL_SOURCE` to its Git URL and `DASSDL3_SDL_REF` to
+a branch (e.g. `origin/my-fixes`), tag or full commit ID. A commit ID pins a
+reproducible revision and requires a full clone. With no explicit ref, other
+repositories use `release-3.4.22`. Clear a cached ref with `-U DASSDL3_SDL_REF`
+when switching back to the defaults.
+
+For a local checkout, `-DFETCHCONTENT_SOURCE_DIR_SDL3=<absolute-path>` takes
+precedence over both settings. Use `-U FETCHCONTENT_SOURCE_DIR_SDL3` to clear it.
+
+The library and the [binding generators](docs/clangbind-production.md) use the same SDL checkout.
+Implementation-only patches work with the committed snapshots. If public headers change,
+check and regenerate the affected snapshots before distributing the bindings.
+The same selector works for Web, the C++ test app and [daspkg source installs](docs/daspkg.md#cold-sdl-download-and-build).
+
+When upgrading from SDL 3.4.16, rebuild native modules and application AOT code
+with the new headers. The pen touch and button records grew on Windows x64.
+All [pen event variants](docs/event-variants.md#touch-pen-and-standalone-sensor)
+now carry `device_type`. The binding also exposes Steam gamepads, the Front key
+and `SDL_HINT_PS2_GS_COLOR_DEPTH`.
 
 ## Linux
 

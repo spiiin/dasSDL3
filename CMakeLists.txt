@@ -105,7 +105,6 @@ if(MSVC)
         PROPERTIES COMPILE_OPTIONS /wd4706)
 endif()
 
-include(FetchContent)
 if(ANDROID)
     # SDLActivity loads SDL3 for JNI before loading the application's libmain.
     set(SDL_SHARED ON CACHE BOOL "" FORCE)
@@ -114,13 +113,7 @@ else()
     set(SDL_SHARED OFF CACHE BOOL "" FORCE)
     set(SDL_STATIC ON CACHE BOOL "" FORCE)
 endif()
-set(SDL_TEST_LIBRARY OFF CACHE BOOL "" FORCE)
-set(SDL_TESTS OFF CACHE BOOL "" FORCE)
-FetchContent_Declare(SDL3
-    GIT_REPOSITORY https://github.com/libsdl-org/SDL.git
-    GIT_TAG release-3.4.16
-    GIT_SHALLOW TRUE)
-FetchContent_MakeAvailable(SDL3)
+include(src/package/FetchSDL3.cmake)
 if(DASSDL3_WITH_IMAGE)
     # Deterministic built-in codec profile; no external codec DLLs.
     set(BUILD_SHARED_LIBS OFF)

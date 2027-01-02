@@ -1,4 +1,4 @@
-# Script accessibility audit (SDL 3.4.16, Windows x64)
+# Script accessibility audit (SDL 3.4.22, Windows x64)
 
 This package leaves raw function signatures and resource ownership unchanged.
 Current function census is in [api-coverage.md](api-coverage.md); constants and
@@ -7,8 +7,8 @@ is [record-field-accessibility.md](record-field-accessibility.md).
 
 ## String constants
 
-All 552 active SDL_HINT_* and SDL_PROP_* string macros in the Windows header
-inventory are exported (543 newly accessible, eight IO keys moved from manual registration, one HID key already generated). The five
+All 553 active SDL_HINT_* and SDL_PROP_* string macros in the Windows header
+inventory are exported (including SDL_HINT_PS2_GS_COLOR_DEPTH). The five
 GAMEPAD_CAP aliases resolve to the corresponding JOYSTICK_CAP strings. Thirteen
 SDL_oldnames compatibility/deprecation markers stay excluded. Enum priorities
 are existing enum values, not string hints. Exporting a platform-specific key
@@ -17,7 +17,7 @@ ordinary strings; no builder, owner or property registry is introduced.
 
 Both generators use native const char * expressions. CppGenBind preserves type
 checks, pinned header hashes and metadata parity. tests/string_constants.das
-checks the actual values of all 552 macros, including aliases, in interpreter/AOT.
+checks the actual values of all 553 macros, including aliases, in interpreter/AOT.
 The strings are native static constants; callers must not modify their storage.
 
 ## Audio channel maps
@@ -52,7 +52,7 @@ validate physical hotplug delivery or camera permission UI.
 Compared every exposed native record against the pinned inventory. Four real
 SDL 3.4 omissions are now exported: SDL_GPUDepthStencilTargetInfo.mip_level/layer,
 SDL_GPUMultisampleState.enable_alpha_to_coverage and SDL_PenProximityEvent.pen_state.
-The owned PenProximityEvent also preserves pen_state. Field tests establish
+All five pen event records expose device_type as SDL_PenDeviceType. The owned event variants copy it together with pen_state. Field tests establish
 script access/layout; they do not establish GPU rendering/backend support.
 
 Remaining intentional or specialized omissions:

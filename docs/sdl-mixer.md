@@ -7,7 +7,7 @@ This binds SDL3's MIX_* API, not SDL2's Mix_Chunk/Mix_Music/channel model.
 ## Version, codec profile and generation
 
 Pinned [SDL_mixer 3.2.4](https://github.com/libsdl-org/SDL_mixer/tree/release-3.2.4),
-zlib license, requires SDL >= 3.4.0; uses the project's shared SDL 3.4.16 target.
+zlib license, requires SDL >= 3.4.0; uses the project's shared SDL 3.4.22 target.
 Release archive SHA256:
 `182a07c745375e113dc740d43964ff21b0be29f29f59876c4dbc4db3d32f6901`.
 Static profile: built-in WAVE/AIFF/AU/VOC, dr_flac, dr_mp3, stb_vorbis, raw PCM

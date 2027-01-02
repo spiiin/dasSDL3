@@ -1779,6 +1779,7 @@
       "SDL_SCANCODE_CLEARAGAIN": "SCANCODE_CLEARAGAIN",
       "SDL_SCANCODE_CRSEL": "SCANCODE_CRSEL",
       "SDL_SCANCODE_EXSEL": "SCANCODE_EXSEL",
+      "SDL_SCANCODE_FRONT": "SCANCODE_FRONT",
       "SDL_SCANCODE_KP_00": "SCANCODE_KP_00",
       "SDL_SCANCODE_KP_000": "SCANCODE_KP_000",
       "SDL_SCANCODE_THOUSANDSSEPARATOR": "SCANCODE_THOUSANDSSEPARATOR",
@@ -1941,8 +1942,9 @@
       "SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT": "GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_LEFT",
       "SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT": "GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_RIGHT",
       "SDL_GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR": "GAMEPAD_TYPE_NINTENDO_SWITCH_JOYCON_PAIR",
-      "SDL_GAMEPAD_TYPE_COUNT": "GAMEPAD_TYPE_COUNT",
-      "SDL_GAMEPAD_TYPE_GAMECUBE": "GAMEPAD_TYPE_GAMECUBE"
+      "SDL_GAMEPAD_TYPE_GAMECUBE": "GAMEPAD_TYPE_GAMECUBE",
+      "SDL_GAMEPAD_TYPE_STEAM": "GAMEPAD_TYPE_STEAM",
+      "SDL_GAMEPAD_TYPE_COUNT": "GAMEPAD_TYPE_COUNT"
     },
     "SDL_GamepadButton": {
       "SDL_GAMEPAD_BUTTON_INVALID": "GAMEPAD_BUTTON_INVALID",
@@ -2827,7 +2829,8 @@
       "timestamp",
       "windowID",
       "which",
-      "pen_state"
+      "pen_state",
+      "device_type"
     ],
     "SDL_PenMotionEvent": [
       "timestamp",
@@ -2835,7 +2838,8 @@
       "which",
       "pen_state",
       "x",
-      "y"
+      "y",
+      "device_type"
     ],
     "SDL_PenTouchEvent": [
       "timestamp",
@@ -2845,7 +2849,8 @@
       "x",
       "y",
       "eraser",
-      "down"
+      "down",
+      "device_type"
     ],
     "SDL_PenButtonEvent": [
       "timestamp",
@@ -2855,7 +2860,8 @@
       "x",
       "y",
       "button",
-      "down"
+      "down",
+      "device_type"
     ],
     "SDL_PenAxisEvent": [
       "timestamp",
@@ -2865,7 +2871,8 @@
       "x",
       "y",
       "axis",
-      "value"
+      "value",
+      "device_type"
     ],
     "SDL_SensorEvent": [
       "timestamp",
@@ -3524,6 +3531,7 @@
     "SDLK_CLEARAGAIN": "uint32_t",
     "SDLK_CRSEL": "uint32_t",
     "SDLK_EXSEL": "uint32_t",
+    "SDLK_FRONT": "uint32_t",
     "SDLK_KP_00": "uint32_t",
     "SDLK_KP_000": "uint32_t",
     "SDLK_THOUSANDSSEPARATOR": "uint32_t",
@@ -3868,6 +3876,7 @@
     "SDL_HINT_PEN_TOUCH_EVENTS": "const char *",
     "SDL_HINT_POLL_SENTINEL": "const char *",
     "SDL_HINT_PREFERRED_LOCALES": "const char *",
+    "SDL_HINT_PS2_GS_COLOR_DEPTH": "const char *",
     "SDL_HINT_PS2_GS_HEIGHT": "const char *",
     "SDL_HINT_PS2_GS_MODE": "const char *",
     "SDL_HINT_PS2_GS_PROGRESSIVE": "const char *",

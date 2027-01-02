@@ -615,6 +615,8 @@ static_assert(int64_t(SDL_SCANCODE_CRSEL) == 163LL);
 addIEx("SCANCODE_CRSEL","SDL_SCANCODE_CRSEL",int64_t(SDL_SCANCODE_CRSEL),das::LineInfo());
 static_assert(int64_t(SDL_SCANCODE_EXSEL) == 164LL);
 addIEx("SCANCODE_EXSEL","SDL_SCANCODE_EXSEL",int64_t(SDL_SCANCODE_EXSEL),das::LineInfo());
+static_assert(int64_t(SDL_SCANCODE_FRONT) == 165LL);
+addIEx("SCANCODE_FRONT","SDL_SCANCODE_FRONT",int64_t(SDL_SCANCODE_FRONT),das::LineInfo());
 static_assert(int64_t(SDL_SCANCODE_KP_00) == 176LL);
 addIEx("SCANCODE_KP_00","SDL_SCANCODE_KP_00",int64_t(SDL_SCANCODE_KP_00),das::LineInfo());
 static_assert(int64_t(SDL_SCANCODE_KP_000) == 177LL);

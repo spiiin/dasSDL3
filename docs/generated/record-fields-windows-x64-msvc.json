@@ -1,11 +1,11 @@
 {
-  "sdl_version": "3.4.16",
+  "sdl_version": "3.4.22",
   "profile": "windows-x64-msvc",
   "record_count": 122,
-  "field_count": 840,
+  "field_count": 845,
   "counts": {
     "adapted": 84,
-    "direct": 586,
+    "direct": 591,
     "host_only": 9,
     "internal": 98,
     "native_callback": 25,
@@ -3512,7 +3512,7 @@
     {
       "record": "SDL_GamepadBinding",
       "field": "input",
-      "c_type": "union (unnamed union at SDL_gamepad.h:270:5)",
+      "c_type": "union (unnamed union at SDL_gamepad.h:271:5)",
       "callback": false,
       "status": "adapted",
       "reason": "Tagged native union accessors read the active input/output alternative.",
@@ -3534,7 +3534,7 @@
     {
       "record": "SDL_GamepadBinding",
       "field": "output",
-      "c_type": "union (unnamed union at SDL_gamepad.h:290:5)",
+      "c_type": "union (unnamed union at SDL_gamepad.h:291:5)",
       "callback": false,
       "status": "adapted",
       "reason": "Tagged native union accessors read the active input/output alternative.",
@@ -5555,6 +5555,13 @@
     },
     {
       "record": "SDL_PenAxisEvent",
+      "field": "device_type",
+      "c_type": "SDL_PenDeviceType",
+      "callback": false,
+      "status": "direct"
+    },
+    {
+      "record": "SDL_PenAxisEvent",
       "field": "pen_state",
       "c_type": "SDL_PenInputFlags",
       "callback": false,
@@ -5636,6 +5643,13 @@
     },
     {
       "record": "SDL_PenButtonEvent",
+      "field": "device_type",
+      "c_type": "SDL_PenDeviceType",
+      "callback": false,
+      "status": "direct"
+    },
+    {
+      "record": "SDL_PenButtonEvent",
       "field": "down",
       "c_type": "bool",
       "callback": false,
@@ -5710,6 +5724,13 @@
     },
     {
       "record": "SDL_PenMotionEvent",
+      "field": "device_type",
+      "c_type": "SDL_PenDeviceType",
+      "callback": false,
+      "status": "direct"
+    },
+    {
+      "record": "SDL_PenMotionEvent",
       "field": "pen_state",
       "c_type": "SDL_PenInputFlags",
       "callback": false,
@@ -5777,6 +5798,13 @@
     },
     {
       "record": "SDL_PenProximityEvent",
+      "field": "device_type",
+      "c_type": "SDL_PenDeviceType",
+      "callback": false,
+      "status": "direct"
+    },
+    {
+      "record": "SDL_PenProximityEvent",
       "field": "pen_state",
       "c_type": "SDL_PenInputFlags",
       "callback": false,
@@ -5825,6 +5853,13 @@
       "record": "SDL_PenProximityEvent",
       "field": "windowID",
       "c_type": "SDL_WindowID",
+      "callback": false,
+      "status": "direct"
+    },
+    {
+      "record": "SDL_PenTouchEvent",
+      "field": "device_type",
+      "c_type": "SDL_PenDeviceType",
       "callback": false,
       "status": "direct"
     },

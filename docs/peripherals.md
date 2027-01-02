@@ -1,10 +1,11 @@
 # Touch, Pen, Sensor, Haptic and HIDAPI
 
-Pinned SDL 3.2.18, Windows x64/MSVC. All 71 native functions are generated:
-Touch 4/4, Sensor 14/14, Haptic 31/31, HIDAPI 22/22. Pen has no functions in this
-release; its input is delivered through events. These counts describe declarations,
-not certification of physical devices. The native enums, effect records, feature
-flags, special mouse/touch IDs and SDL_STANDARD_GRAVITY are also available.
+The Windows x64/MSVC profile generates all 73 functions in these SDL 3.4.22
+headers (Touch 4, Sensor 14, Haptic 31, HIDAPI 23 and Pen 1).
+`SDL_GetPenDeviceType` queries the device by ID. Event decoding copies the
+device type from the event itself. These counts cover declarations only.
+Native enums, effect records, feature flags, special mouse/touch IDs and
+SDL_STANDARD_GRAVITY are also available.
 
 `require dassdl3/sdl3_peripherals_boost` adds copy/array/ref adapters and Result
 ownership scopes. [Example 72](../examples/72_peripherals.das) enumerates devices
@@ -92,11 +93,14 @@ uses them, and do not mutate borrowed arrays during a native call.
 
 ## Events and verification
 
-[Event variants](event-variants.md) adds all 13 touch/pen/standalone-sensor tags,
-SdlEvent currently has 53 alternatives including the later IME/MIME lists. Sensor data[6] and both timestamps are owned
-inline values; touch coordinates are not clamped, pen coordinates remain pixels.
+[Event variants](event-variants.md) covers all 13 touch, pen and standalone sensor tags.
+Sensor data[6] and both timestamps are owned inline values. Touch coordinates
+remain unclamped and pen coordinates remain in pixels. All eight pen tags
+preserve `device_type` and `pen_state` when events are copied.
 
-[peripherals.das](../tests/peripherals.das) directly calls all 71 raw functions.
+[sdl34_remaining.das](../tests/sdl34_remaining.das) checks `SDL_GetPenDeviceType`
+and `SDL_hid_get_properties`.
+[peripherals.das](../tests/peripherals.das) directly calls the original 71 raw functions.
 It distinguishes successful enumeration/init from invalid-device errors, checks
 six haptic payload constructors against native readers, owns copied Unicode HID
 metadata across source mutation, and checks failed creation skips scope bodies.

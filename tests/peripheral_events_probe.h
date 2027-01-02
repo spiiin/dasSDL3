@@ -22,11 +22,13 @@ inline SDL_Event peripheral_event(uint32_t type) {
         e.pproximity.windowID=42;
         e.pproximity.which=0xf1234567u;
         e.pproximity.pen_state=SDL_PEN_INPUT_DOWN|SDL_PEN_INPUT_ERASER_TIP;
+        e.pproximity.device_type=SDL_PEN_DEVICE_TYPE_INDIRECT;
         break;
     case SDL_EVENT_PEN_MOTION:
         e.pmotion.windowID=42;
         e.pmotion.which=0xf1234567u;
         e.pmotion.pen_state=SDL_PEN_INPUT_DOWN|SDL_PEN_INPUT_ERASER_TIP;
+        e.pmotion.device_type=SDL_PEN_DEVICE_TYPE_INDIRECT;
         e.pmotion.x=12.5f;
         e.pmotion.y=-2.5f;
         break;
@@ -35,6 +37,7 @@ inline SDL_Event peripheral_event(uint32_t type) {
         e.ptouch.windowID=42;
         e.ptouch.which=0xf1234567u;
         e.ptouch.pen_state=SDL_PEN_INPUT_ERASER_TIP;
+        e.ptouch.device_type=SDL_PEN_DEVICE_TYPE_INDIRECT;
         e.ptouch.x=12.5f;
         e.ptouch.y=-2.5f;
         e.ptouch.eraser=true;
@@ -45,6 +48,7 @@ inline SDL_Event peripheral_event(uint32_t type) {
         e.pbutton.windowID=42;
         e.pbutton.which=0xf1234567u;
         e.pbutton.pen_state=SDL_PEN_INPUT_BUTTON_2;
+        e.pbutton.device_type=SDL_PEN_DEVICE_TYPE_INDIRECT;
         e.pbutton.x=12.5f;
         e.pbutton.y=-2.5f;
         e.pbutton.button=2;
@@ -54,6 +58,7 @@ inline SDL_Event peripheral_event(uint32_t type) {
         e.paxis.windowID=42;
         e.paxis.which=0xf1234567u;
         e.paxis.pen_state=SDL_PEN_INPUT_DOWN;
+        e.paxis.device_type=SDL_PEN_DEVICE_TYPE_INDIRECT;
         e.paxis.x=12.5f;
         e.paxis.y=-2.5f;
         e.paxis.axis=SDL_PEN_AXIS_XTILT;

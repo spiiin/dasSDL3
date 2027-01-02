@@ -134,23 +134,27 @@ struct TouchFingerEvent {
 struct PenProximityEvent {
     timestamp : uint64
     window_id, which, pen_state : uint
+    device_type : SDL_PenDeviceType
 }
 struct PenMotionEvent {
     timestamp : uint64
     window_id, which, pen_state : uint
     position : float2
+    device_type : SDL_PenDeviceType
 }
 struct PenTouchEvent {
     timestamp : uint64
     window_id, which, pen_state : uint
     position : float2
     eraser : bool
+    device_type : SDL_PenDeviceType
 }
 struct PenButtonEvent {
     timestamp : uint64
     window_id, which, pen_state : uint
     position : float2
     button : uint8
+    device_type : SDL_PenDeviceType
 }
 struct PenAxisEvent {
     timestamp : uint64
@@ -158,6 +162,7 @@ struct PenAxisEvent {
     position : float2
     axis : SDL_PenAxis
     value : float
+    device_type : SDL_PenDeviceType
 }
 struct SensorEvent {
     timestamp : uint64
@@ -462,34 +467,34 @@ def public decode_event(event : SDL_Event) : SdlEvent {
     if (kind == SDL_EVENT_PEN_PROXIMITY_IN || kind == SDL_EVENT_PEN_PROXIMITY_OUT) {
         var v : SDL_PenProximityEvent
         SDL_ReadPenProximityEvent(event, v)
-        let value = PenProximityEvent(timestamp = timestamp, window_id = v.windowID, which = v.which, pen_state = v.pen_state)
+        let value = PenProximityEvent(timestamp = timestamp, window_id = v.windowID, which = v.which, pen_state = v.pen_state, device_type = v.device_type)
         if (kind == SDL_EVENT_PEN_PROXIMITY_IN) {return <- SdlEvent(pen_proximity_in = value)}
         return <- SdlEvent(pen_proximity_out = value)
     }
     if (kind == SDL_EVENT_PEN_MOTION) {
         var v : SDL_PenMotionEvent
         SDL_ReadPenMotionEvent(event, v)
-        let value = PenMotionEvent(timestamp = timestamp, window_id = v.windowID, which = v.which, pen_state = v.pen_state, position = float2(v.x, v.y))
+        let value = PenMotionEvent(timestamp = timestamp, window_id = v.windowID, which = v.which, pen_state = v.pen_state, device_type = v.device_type, position = float2(v.x, v.y))
         return <- SdlEvent(pen_motion = value)
     }
     if (kind == SDL_EVENT_PEN_DOWN || kind == SDL_EVENT_PEN_UP) {
         var v : SDL_PenTouchEvent
         SDL_ReadPenTouchEvent(event, v)
-        let value = PenTouchEvent(timestamp = timestamp, window_id = v.windowID, which = v.which, pen_state = v.pen_state, position = float2(v.x, v.y), eraser = v.eraser)
+        let value = PenTouchEvent(timestamp = timestamp, window_id = v.windowID, which = v.which, pen_state = v.pen_state, device_type = v.device_type, position = float2(v.x, v.y), eraser = v.eraser)
         if (kind == SDL_EVENT_PEN_DOWN) {return <- SdlEvent(pen_down = value)}
         return <- SdlEvent(pen_up = value)
     }
     if (kind == SDL_EVENT_PEN_BUTTON_DOWN || kind == SDL_EVENT_PEN_BUTTON_UP) {
         var v : SDL_PenButtonEvent
         SDL_ReadPenButtonEvent(event, v)
-        let value = PenButtonEvent(timestamp = timestamp, window_id = v.windowID, which = v.which, pen_state = v.pen_state, position = float2(v.x, v.y), button = v.button)
+        let value = PenButtonEvent(timestamp = timestamp, window_id = v.windowID, which = v.which, pen_state = v.pen_state, device_type = v.device_type, position = float2(v.x, v.y), button = v.button)
         if (kind == SDL_EVENT_PEN_BUTTON_DOWN) {return <- SdlEvent(pen_button_down = value)}
         return <- SdlEvent(pen_button_up = value)
     }
     if (kind == SDL_EVENT_PEN_AXIS) {
         var v : SDL_PenAxisEvent
         SDL_ReadPenAxisEvent(event, v)
-        let value = PenAxisEvent(timestamp = timestamp, window_id = v.windowID, which = v.which, pen_state = v.pen_state, position = float2(v.x, v.y), axis = v.axis, value = v.value)
+        let value = PenAxisEvent(timestamp = timestamp, window_id = v.windowID, which = v.which, pen_state = v.pen_state, device_type = v.device_type, position = float2(v.x, v.y), axis = v.axis, value = v.value)
         return <- SdlEvent(pen_axis = value)
     }
     if (kind == SDL_EVENT_SENSOR_UPDATE) {

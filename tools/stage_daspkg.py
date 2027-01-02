@@ -89,6 +89,7 @@ def main():
                 shutil.copy2(ROOT / "src/libraries" / name, output / "src/libraries" / name)
         (output / "cmake").mkdir()
         shutil.copy2(ROOT / "src/package/CMakeLists.txt", output / "cmake/native.cmake")
+        shutil.copy2(ROOT / "src/package/FetchSDL3.cmake", output / "cmake/FetchSDL3.cmake")
         (output / "CMakeLists.txt").write_text(
             'cmake_minimum_required(VERSION 3.24)\n'
             'project(dasSDL3SourcePackage LANGUAGES C CXX)\n'
@@ -130,7 +131,7 @@ def main():
         "version": (ROOT / "VERSION").read_text(encoding="utf-8").strip(),
         "profile": {"macos": "macos-appleclang-release", "windows": "windows-x64-msvc-release-md-avx2",
                     "linux": "linux-x86_64-release"}[args.platform],
-        "sdl": "3.4.16", "binding_reference_revision": "ebac0ffe46ab30de6c9536f4b0af7a33ede45902",
+        "sdl": "3.4.22", "binding_reference_revision": "ebac0ffe46ab30de6c9536f4b0af7a33ede45902",
         "sdk_runtime_sha256": hashlib.sha256(
             (args.sdk / runtime).read_bytes()).hexdigest() if args.sdk else None,
         "module_sha256": hashlib.sha256(source.read_bytes()).hexdigest() if source else None,

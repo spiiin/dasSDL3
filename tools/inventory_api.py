@@ -72,6 +72,12 @@ def ast_inventory(tree, include, contents):
     symbols = {}
     last_file = None
 
+    def type_name(node):
+        # Clang embeds the checkout path in unnamed struct/union locations
+        # and may mix native separators with those from the #include.
+        spelling = node["type"]["qualType"].replace("\\", "/")
+        return spelling.replace(f"at {include.as_posix()}/SDL3/", "at ")
+
     def visit(node, inherited=None):
         nonlocal last_file
         loc = node.get("loc", {})
@@ -92,17 +98,17 @@ def ast_inventory(tree, include, contents):
             line = loc.get("line") or contents[header][:offset].count(b"\n") + 1
             item = {"name": name, "kind": kind, "header": header, "line": line}
             if "type" in node:
-                item["c_type"] = node["type"]["qualType"]
+                item["c_type"] = type_name(node)
             if kind == "function":
                 item["variadic"] = bool(node.get("variadic"))
                 item["arguments"] = [
-                    {"name": child.get("name", ""), "c_type": child["type"]["qualType"]}
+                    {"name": child.get("name", ""), "c_type": type_name(child)}
                     for child in node.get("inner", []) if child.get("kind") == "ParmVarDecl"]
             if kind == "record":
                 item["complete"] = bool(node.get("completeDefinition"))
                 item["tag"] = node.get("tagUsed", "struct")
                 item["fields"] = [
-                    {"name": child.get("name", ""), "c_type": child["type"]["qualType"]}
+                    {"name": child.get("name", ""), "c_type": type_name(child)}
                     for child in node.get("inner", []) if child.get("kind") == "FieldDecl"]
             if kind == "typedef":
                 item["callback"] = "(*" in item["c_type"] or "(__attribute__" in item["c_type"] and "*" in item["c_type"]

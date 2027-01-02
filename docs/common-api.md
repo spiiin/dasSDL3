@@ -1,6 +1,6 @@
 # Common API and display/render/pinch events
 
-Pinned SDL 3.4.16, Windows x64/MSVC. Seven new generated functions: MessageBox
+Pinned SDL 3.4.22, Windows x64/MSVC. Seven new generated functions: MessageBox
 (two), OpenURL, GetPlatform, GetRevision, GUIDToString and StringToGUID.
 Use `require dassdl3/sdl3_common_boost` for the thin Result/Option adapters.
 Raw declarations retain SDL signatures and pointer preconditions.

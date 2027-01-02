@@ -1,6 +1,6 @@
 # Fullscreen, window surfaces and remaining window operations
 
-SDL 3.4.16, Windows x64/MSVC (package originally added against 3.2.18). Adds 25 generated Video functions and three
+SDL 3.4.22, Windows x64/MSVC (package originally added against 3.2.18). Adds 25 generated Video functions and three
 Surface functions (CreateSurface, FillSurfaceRect, MapSurfaceRGBA). Video now has
 89/109 generated functions; its remaining 20 are GL/EGL, explicitly deferred to P8.
 SetWindowHitTest is covered in [callback contracts](rect-clipboard-hittest.md).
